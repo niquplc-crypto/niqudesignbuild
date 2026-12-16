@@ -101,10 +101,14 @@
 .field input:not([type="checkbox"]), .field select, .field textarea { width: 100%; min-height: 40px; padding: 9px 10px; border: 1px solid var(--line); border-radius: 0; outline-color: #9f7556; background: #fffdf9; color: var(--ink); font: 12px var(--sans); }
 .field textarea { resize: vertical; line-height: 1.6; }
 .image-upload small { color: var(--muted); font-size: 9px; }
+.gallery-upload-feedback { min-height: 0; margin: -7px 0 0; color: var(--green); font-size: 10px; line-height: 1.6; }
+.gallery-upload-feedback:empty { display: none; }
+.gallery-upload-feedback.is-error { color: #9c3d31; }
 .field-checkbox { flex-direction: row; align-items: center; grid-column: 1 / -1; }
 .field-checkbox input { width: 16px; height: 16px; accent-color: var(--green); }
 .editor-error { color: #91382e; font-size: 11px; line-height: 1.6; }
 .editor-actions { position: sticky; bottom: -25px; margin: 22px calc(clamp(18px, 5vw, 48px) * -1) -25px; padding: 16px clamp(18px, 5vw, 48px); display: flex; justify-content: end; gap: 10px; border-top: 1px solid var(--line); background: var(--paper); }
+.editor-close:disabled, .editor-actions .button:disabled { opacity: .5; cursor: wait; }
 
 @media (max-width: 780px) {
   .admin-main { width: 90%; padding-top: 48px; }

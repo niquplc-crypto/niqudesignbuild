@@ -301,6 +301,14 @@ body { height: 100dvh; }
 .page-frame > .home-view .hero-bottom p { font-size: 13px; }
 .page-frame > .home-view .hero-note { left: 8%; right: auto; bottom: 20px; }
 .page-dock { position: absolute; z-index: 4; left: 50%; bottom: 10px; transform: translateX(-50%); display: flex; align-items: center; gap: 12px; min-height: 42px; padding: 4px 8px; border: 1px solid rgba(29,39,36,.12); border-radius: 30px; background: rgba(245,242,235,.96); color: var(--ink); box-shadow: 0 5px 22px rgba(20,30,25,.1); }
+.home-shortcuts { position: absolute; z-index: 4; top: 50%; right: clamp(16px, 5vw, 64px); width: min(190px, 42vw); display: flex; flex-direction: column; gap: 7px; transform: translate(12px, -50%); opacity: 0; pointer-events: none; transition: opacity .22s ease, transform .22s ease; }
+.home-shortcuts[hidden] { display: none !important; }
+.home-shortcuts.is-visible { transform: translate(0, -50%); opacity: 1; pointer-events: auto; }
+.home-shortcut { min-height: 42px; padding: 0 13px; display: flex; align-items: center; gap: 10px; border: 1px solid rgba(255,255,255,.55); background: rgba(247,248,246,.94); color: var(--ink); box-shadow: 0 8px 26px rgba(20,30,25,.16); backdrop-filter: blur(12px); font-size: 10px; transition: background .2s, transform .2s; }
+.home-shortcut:hover, .home-shortcut:focus-visible { transform: translateX(-4px); background: white; }
+.home-shortcut-index { color: var(--copper); font-size: 8px; letter-spacing: .08em; }
+.home-shortcut-label { flex: 1; white-space: nowrap; }
+.studio-page-description { max-width: 620px; margin: 10px 0 0; color: var(--muted); font-size: 12px; line-height: 1.65; }
 .dock-arrow { width: 31px; height: 31px; border: 0; border-radius: 50%; background: transparent; color: var(--ink); font-size: 17px; }
 .dock-arrow:hover:not(:disabled) { background: var(--paper-deep); }
 .dock-arrow:disabled { opacity: .3; cursor: default; }
@@ -963,6 +971,10 @@ body { height: 100dvh; }
   .page-frame > .home-view .hero h1 {
     font-size: clamp(68px, 19vw, 100px);
   }
+  .home-shortcuts { top: auto; right: 8px; bottom: 54px; width: auto; max-width: calc(100% - 16px); flex-direction: row; justify-content: flex-end; gap: 4px; transform: translateY(10px); }
+  .home-shortcuts.is-visible { transform: translateY(0); }
+  .home-shortcut { min-height: 36px; padding: 0 9px; gap: 5px; font-size: 9px; }
+  .home-shortcut-index { display: none; }
 }
 
 .people-view {

@@ -13,6 +13,7 @@ const pageIds = pageSections.map((section) => section.id);
 const pageCurrent = document.querySelector("#page-current");
 const pagePrev = document.querySelector("#page-prev");
 const pageNext = document.querySelector("#page-next");
+const homeShortcuts = document.querySelector("#home-shortcuts");
 let projects = [];
 let galleryProjects = [];
 let galleryStart = 0;
@@ -20,6 +21,8 @@ let galleryVisibleCount = 0;
 let galleryPaused = false;
 let galleryTimer = null;
 let activePage = 0;
+let homeShortcutsTimer = null;
+let homeTouchStartY = null;
 
 function escapeHtml(value) {
   return String(value ?? "").replace(/[&<>"']/g, (character) => ({
@@ -46,6 +49,17 @@ function renderSiteContent(settings) {
   if (settings.heroImage) heroImage.src = mediaUrl(settings.heroImage);
   else heroImage.removeAttribute("src");
   heroImage.alt = settings.heroImageAlt;
+  const heroEyebrow = document.querySelector("#hero-eyebrow-text");
+  heroEyebrow.textContent = settings.heroEyebrow;
+  heroEyebrow.parentElement.hidden = !settings.heroEyebrow.trim();
+  setMultilineText(document.querySelector("#hero-title"), settings.heroTitle);
+  const heroDescription = document.querySelector("#hero-description");
+  setMultilineText(heroDescription, settings.heroDescription);
+  heroDescription.hidden = !settings.heroDescription.trim();
+  setMultilineText(document.querySelector("#studio-title"), settings.studioTitle);
+  const studioDescription = document.querySelector("#studio-description");
+  setMultilineText(studioDescription, settings.studioDescription);
+  studioDescription.hidden = !settings.studioDescription.trim();
   renderStudioGallery(settings.studioGallery);
 
   const formUrl = settings.contactFormUrl.trim();
@@ -500,6 +514,7 @@ function navigateToPage(id, updateHistory = true) {
   const nextIndex = pageIds.indexOf(id);
   if (nextIndex < 0) return;
 
+  hideHomeShortcuts();
   navigation.classList.remove("is-open");
   menuToggle.setAttribute("aria-expanded", "false");
   menuToggle.setAttribute("aria-label", "Open menu");
@@ -523,6 +538,42 @@ function navigateToPage(id, updateHistory = true) {
   }
   if (id === "work") restartGalleryTimer();
 }
+
+function showHomeShortcuts() {
+  if (activePage !== 0 || !homeShortcuts) return;
+  window.clearTimeout(homeShortcutsTimer);
+  homeShortcuts.hidden = false;
+  homeShortcuts.classList.add("is-visible");
+  homeShortcutsTimer = window.setTimeout(hideHomeShortcuts, 9000);
+}
+
+function hideHomeShortcuts() {
+  window.clearTimeout(homeShortcutsTimer);
+  homeShortcutsTimer = null;
+  homeShortcuts.classList.remove("is-visible");
+  homeShortcuts.hidden = true;
+}
+
+window.addEventListener("wheel", (event) => {
+  if (Math.abs(event.deltaY) > 8) showHomeShortcuts();
+}, { passive: true });
+
+window.addEventListener("touchstart", (event) => {
+  homeTouchStartY = activePage === 0 ? event.touches[0]?.clientY ?? null : null;
+}, { passive: true });
+
+window.addEventListener("touchmove", (event) => {
+  const currentY = event.touches[0]?.clientY;
+  if (homeTouchStartY === null || activePage !== 0 || !Number.isFinite(currentY)) return;
+  if (Math.abs(homeTouchStartY - currentY) > 24) {
+    homeTouchStartY = null;
+    showHomeShortcuts();
+  }
+}, { passive: true });
+
+window.addEventListener("touchend", () => {
+  homeTouchStartY = null;
+}, { passive: true });
 
 document.addEventListener("click", (event) => {
   const link = event.target.closest('a[href^="#"]');

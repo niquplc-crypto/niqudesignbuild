@@ -8,10 +8,10 @@
     <title>Content manager — NIQU Group</title>
     <link rel="icon" href="https://lvq0qthrpqzsv7zb.public.blob.vercel-storage.com/niqu/media-library/brand/niqu-brand-icon.png">
     <link rel="stylesheet" href="/styles.css?v=8">
-    <link rel="stylesheet" href="/admin/admin.css?v=11">
+    <link rel="stylesheet" href="/admin/admin.css?v=12">
     <script src="/project-store.js?v=6" defer></script>
     <script src="/site-content-store.js?v=3" defer></script>
-    <script src="/admin/admin.js?v=8" defer></script>
+    <script src="/admin/admin.js?v=9" defer></script>
   </head>
   <body class="admin-page">
     <a class="skip-link" href="#project-list">Skip to project register</a>
@@ -64,7 +64,7 @@
       </div>
       <aside class="local-notice" role="note">
         <span class="notice-mark" aria-hidden="true">i</span>
-        <p><strong>Live content manager.</strong> Projects, site content and staff profiles are saved in Neon. Uploaded images are stored in public Vercel Blob. Changes publish for all visitors.</p>
+        <p><strong>Live content manager.</strong> Projects, site content, staff profiles, and uploaded images are stored in Vercel Blob. Changes publish for all visitors.</p>
       </aside>
       <div class="admin-toolbar">
         <label class="admin-search"><span aria-hidden="true">⌕</span><span class="sr-only">Search register</span><input id="register-search" type="search" placeholder="Search project, client, address, scope…" autocomplete="off"></label>
@@ -191,7 +191,7 @@
             <p class="admin-intro">Admin credentials are managed in Vercel.</p>
           </div>
         </div>
-        <p class="admin-intro">Set <code>ADMIN_PASSWORD</code> and a random <code>ADMIN_SESSION_SECRET</code> in Vercel for Production and Preview. Set <code>DATABASE_URL</code> and the Blob read/write token there as well, then redeploy.</p>
+        <p class="admin-intro">Set <code>ADMIN_PASSWORD</code>, a random <code>ADMIN_SESSION_SECRET</code>, and <code>BLOB_READ_WRITE_TOKEN</code> in Vercel for Production and Preview, then redeploy.</p>
       </section>
     </main>
 
@@ -239,6 +239,8 @@
           <label class="field field-wide">Cover image URL<input name="cover" maxlength="2000" placeholder="https://..."></label>
           <label class="field field-wide image-upload">Or add a cover image from this device<input id="cover-upload" type="file" accept="image/*"><small>Optimized and uploaded to public Vercel Blob.</small></label>
           <label class="field field-wide">Gallery image URLs<textarea name="gallery" rows="2" placeholder="https://..."></textarea></label>
+          <label class="field field-wide image-upload">Or upload gallery images<input id="gallery-upload" type="file" accept="image/*" multiple><small>Choose one or more images. They will be optimized, uploaded to public Vercel Blob, and added to the gallery URL list.</small></label>
+          <p class="gallery-upload-feedback field-wide" id="gallery-upload-feedback" role="status" aria-live="polite"></p>
           <label class="field field-checkbox"><input name="featured" type="checkbox"> Feature this project on the website</label>
         </div>
         <p class="editor-error" id="editor-error" role="alert" hidden></p>

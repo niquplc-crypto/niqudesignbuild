@@ -11,7 +11,12 @@ const editorError = document.querySelector("#editor-error");
 const feedback = document.querySelector("#register-feedback");
 const emptyMessage = document.querySelector("#register-empty");
 const fileInput = document.querySelector("#cover-upload");
+const galleryFileInput = document.querySelector("#gallery-upload");
+const galleryUploadFeedback = document.querySelector("#gallery-upload-feedback");
 const editorTitle = document.querySelector("#editor-title");
+const projectSaveButton = projectForm.querySelector('[type="submit"]');
+const editorCloseButton = editor.querySelector(".editor-close");
+const cancelProjectEditButton = document.querySelector("#cancel-edit");
 const siteContentForm = document.querySelector("#site-content-form");
 const siteContentFeedback = document.querySelector("#site-content-feedback");
 const heroImageUpload = document.querySelector("#hero-image-upload");
@@ -40,6 +45,7 @@ let projects = [];
 let projectsReady = false;
 let editingId = null;
 let uploadedCover = "";
+let pendingProjectUploads = 0;
 let sortDirection = 1;
 let siteSettings = null;
 let staffProfiles = [];
@@ -241,6 +247,9 @@ function openEditor(project) {
   editorError.hidden = true;
   uploadedCover = "";
   fileInput.value = "";
+  galleryFileInput.value = "";
+  galleryUploadFeedback.textContent = "";
+  galleryUploadFeedback.classList.remove("is-error");
   editingId = project ? project.id : null;
   editorTitle.textContent = project ? "Edit project" : "Add a project";
 
@@ -302,6 +311,16 @@ async function uploadImage(file) {
     throw new Error("Blob upload returned an invalid image URL.");
   }
   return data.url;
+}
+
+function changeProjectUploadCount(change) {
+  pendingProjectUploads = Math.max(0, pendingProjectUploads + change);
+  const isUploading = pendingProjectUploads > 0;
+  fileInput.disabled = isUploading;
+  galleryFileInput.disabled = isUploading;
+  projectSaveButton.disabled = isUploading;
+  editorCloseButton.disabled = isUploading;
+  cancelProjectEditButton.disabled = isUploading;
 }
 
 function imageUrl(path) {
@@ -574,10 +593,17 @@ tableBody.addEventListener("click", async (event) => {
 });
 
 document.querySelector("#add-project").addEventListener("click", () => openEditor(null));
-document.querySelector(".editor-close").addEventListener("click", () => editor.close());
-document.querySelector("#cancel-edit").addEventListener("click", () => editor.close());
+editorCloseButton.addEventListener("click", () => {
+  if (!pendingProjectUploads) editor.close();
+});
+cancelProjectEditButton.addEventListener("click", () => {
+  if (!pendingProjectUploads) editor.close();
+});
+editor.addEventListener("cancel", (event) => {
+  if (pendingProjectUploads) event.preventDefault();
+});
 editor.addEventListener("click", (event) => {
-  if (event.target === editor) editor.close();
+  if (event.target === editor && !pendingProjectUploads) editor.close();
 });
 searchField.addEventListener("input", renderTable);
 categoryField.addEventListener("change", renderTable);
@@ -598,7 +624,7 @@ document.querySelector(".register-table").addEventListener("click", (event) => {
 
 projectForm.addEventListener("submit", async (event) => {
   event.preventDefault();
-  if (!projectsReady || !projectForm.reportValidity()) return;
+  if (!projectsReady || pendingProjectUploads || !projectForm.reportValidity()) return;
   const existing = projects.find((item) => item.id === editingId);
   const project = formProject(existing);
   const previous = projects;
@@ -618,6 +644,7 @@ fileInput.addEventListener("change", async () => {
   const file = fileInput.files?.[0];
   if (!file) return;
   editorError.hidden = true;
+  changeProjectUploadCount(1);
   try {
     uploadedCover = await uploadImage(file);
     projectForm.elements.namedItem("cover").value = "";
@@ -625,7 +652,49 @@ fileInput.addEventListener("change", async () => {
   } catch (error) {
     editorError.textContent = error.message;
     editorError.hidden = false;
+  } finally {
     fileInput.value = "";
+    changeProjectUploadCount(-1);
+  }
+});
+
+galleryFileInput.addEventListener("change", async () => {
+  const files = Array.from(galleryFileInput.files || []);
+  if (!files.length) return;
+  galleryUploadFeedback.classList.remove("is-error");
+  galleryUploadFeedback.textContent = `Uploading ${files.length} gallery ${files.length === 1 ? "image" : "images"}…`;
+  changeProjectUploadCount(1);
+  const uploadedUrls = [];
+  const failedUploads = [];
+  try {
+    for (const [index, file] of files.entries()) {
+      try {
+        uploadedUrls.push(await uploadImage(file));
+      } catch (error) {
+        failedUploads.push(`${file.name}: ${error.message}`);
+      }
+      galleryUploadFeedback.textContent = `Processed ${index + 1} of ${files.length} gallery images…`;
+    }
+
+    if (uploadedUrls.length) {
+      const galleryField = projectForm.elements.namedItem("gallery");
+      const currentUrls = galleryField.value.split(/[\n,]+/).map((url) => url.trim()).filter(Boolean);
+      galleryField.value = [...currentUrls, ...uploadedUrls].join("\n");
+    }
+
+    if (failedUploads.length) {
+      galleryUploadFeedback.classList.add("is-error");
+      galleryUploadFeedback.textContent = `Uploaded ${uploadedUrls.length} of ${files.length}. ${failedUploads.join(" ")}`;
+    } else {
+      galleryUploadFeedback.textContent = `${uploadedUrls.length} ${uploadedUrls.length === 1 ? "image" : "images"} uploaded. Save the project to add them to its gallery.`;
+    }
+  } catch (error) {
+    console.error(error);
+    galleryUploadFeedback.classList.add("is-error");
+    galleryUploadFeedback.textContent = `Could not prepare gallery images: ${error.message}`;
+  } finally {
+    galleryFileInput.value = "";
+    changeProjectUploadCount(-1);
   }
 });
 
@@ -805,7 +874,7 @@ window.SiteContentStore.load()
     document.querySelector("#export-site-content").disabled = false;
     document.querySelector("#import-site-content").disabled = false;
     document.querySelector("#add-studio-image").disabled = false;
-    if (source === "starter") {
+    if (source === "repository") {
       setSiteFeedback(siteContentFeedback, "Checked-in content is active. Saving changes will store JSON in Vercel Blob.");
       setSiteFeedback(staffFeedback, `${staffProfiles.length} starter profiles loaded.`);
     }
@@ -903,7 +972,7 @@ window.ProjectStore.load()
     document.querySelector("#add-project").disabled = false;
     document.querySelector("#export-register").disabled = false;
     document.querySelector("#import-register").disabled = false;
-    if (source === "starter") {
+    if (source === "repository") {
       showFeedback("Checked-in project data is active. Saving changes will store JSON in Vercel Blob.");
     }
     renderTable();
