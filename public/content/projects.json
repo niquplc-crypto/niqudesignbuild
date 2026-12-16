@@ -10,8 +10,13 @@
     "location": "Awash, Ethiopia",
     "scale": "G+5 · 500 m² plot",
     "status": "Under construction",
-    "cover": "https://lvq0qthrpqzsv7zb.public.blob.vercel-storage.com/niqu/media-library/2024/12/3d01-1.jpg",
-    "gallery": ["https://lvq0qthrpqzsv7zb.public.blob.vercel-storage.com/niqu/media-library/2024/12/3d02.jpg", "https://lvq0qthrpqzsv7zb.public.blob.vercel-storage.com/niqu/media-library/2024/12/3d03.jpg", "https://lvq0qthrpqzsv7zb.public.blob.vercel-storage.com/niqu/media-library/2024/12/1st-floor.jpg", "https://lvq0qthrpqzsv7zb.public.blob.vercel-storage.com/niqu/media-library/2024/12/2nd-and-5th.jpg"],
+    "cover": "https://lvq0qthrpqzsv7zb.public.blob.vercel-storage.com/niqu/media-library-optimized/media/2024/12/3d01-1.webp",
+    "gallery": [
+      "https://lvq0qthrpqzsv7zb.public.blob.vercel-storage.com/niqu/media-library-optimized/media/2024/12/3d02.webp",
+      "https://lvq0qthrpqzsv7zb.public.blob.vercel-storage.com/niqu/media-library-optimized/media/2024/12/3d03.webp",
+      "https://lvq0qthrpqzsv7zb.public.blob.vercel-storage.com/niqu/media-library-optimized/media/2024/12/1st-floor.webp",
+      "https://lvq0qthrpqzsv7zb.public.blob.vercel-storage.com/niqu/media-library-optimized/media/2024/12/2nd-and-5th.webp"
+    ],
     "summary": "A riverside mixed-use building shaped around commerce, work and gathering, with generous views toward the Awash River.",
     "description": "Designed for Derartu Tulu NL COL, the six-level complex brings commercial space, offices and a meeting hall together on a 500 m² riverside site. Its open commercial concept makes the lower floors welcoming and flexible, while the upper levels support offices and larger gatherings.",
     "featured": true
@@ -29,7 +34,12 @@
     "scale": "7,000-seat hall · 10 hectares",
     "status": "Design development",
     "cover": "https://lvq0qthrpqzsv7zb.public.blob.vercel-storage.com/niqu/media-library/2024/12/053.png",
-    "gallery": ["https://lvq0qthrpqzsv7zb.public.blob.vercel-storage.com/niqu/media-library/2024/12/a35.jpg", "https://lvq0qthrpqzsv7zb.public.blob.vercel-storage.com/niqu/media-library/2024/12/3d-plan-01-01.jpg", "https://lvq0qthrpqzsv7zb.public.blob.vercel-storage.com/niqu/media-library/2024/12/59.png", "https://lvq0qthrpqzsv7zb.public.blob.vercel-storage.com/niqu/media-library/2024/12/all-ingibara-pdf-small_page_01.jpg"],
+    "gallery": [
+      "https://lvq0qthrpqzsv7zb.public.blob.vercel-storage.com/niqu/media-library-optimized/media/2024/12/a35.webp",
+      "https://lvq0qthrpqzsv7zb.public.blob.vercel-storage.com/niqu/media-library-optimized/media/2024/12/3d-plan-01-01.webp",
+      "https://lvq0qthrpqzsv7zb.public.blob.vercel-storage.com/niqu/media-library/2024/12/59.png",
+      "https://lvq0qthrpqzsv7zb.public.blob.vercel-storage.com/niqu/media-library/2024/12/all-ingibara-pdf-small_page_01.jpg"
+    ],
     "summary": "A university landmark and generous public landscape designed to bring graduation, culture and community together.",
     "description": "Initiated by Injibara University and developed in collaboration with Perfectplan, the project is planned to welcome up to 7,000 students. A main hall, conference and exhibition spaces, meeting rooms and management offices are set within an expansive landscaped site. Skylights, cross-ventilation and locally available stone respond to the climate and place.",
     "featured": true
@@ -45,8 +55,13 @@
     "location": "Shire Enda Selassie, Ethiopia",
     "scale": "G+3 · 630 m²",
     "status": "Design",
-    "cover": "https://lvq0qthrpqzsv7zb.public.blob.vercel-storage.com/niqu/media-library/2024/12/f1_photo-1.jpg",
-    "gallery": ["https://lvq0qthrpqzsv7zb.public.blob.vercel-storage.com/niqu/media-library/2024/12/f1_photo-2.jpg", "https://lvq0qthrpqzsv7zb.public.blob.vercel-storage.com/niqu/media-library/2024/12/f1_photo-3.jpg", "https://lvq0qthrpqzsv7zb.public.blob.vercel-storage.com/niqu/media-library/2024/12/f1_photo-4.jpg", "https://lvq0qthrpqzsv7zb.public.blob.vercel-storage.com/niqu/media-library/2024/12/fr.jpg"],
+    "cover": "https://lvq0qthrpqzsv7zb.public.blob.vercel-storage.com/niqu/media-library-optimized/media/2024/12/f1_photo-1.webp",
+    "gallery": [
+      "https://lvq0qthrpqzsv7zb.public.blob.vercel-storage.com/niqu/media-library-optimized/media/2024/12/f1_photo-2.webp",
+      "https://lvq0qthrpqzsv7zb.public.blob.vercel-storage.com/niqu/media-library-optimized/media/2024/12/f1_photo-3.webp",
+      "https://lvq0qthrpqzsv7zb.public.blob.vercel-storage.com/niqu/media-library-optimized/media/2024/12/f1_photo-4.webp",
+      "https://lvq0qthrpqzsv7zb.public.blob.vercel-storage.com/niqu/media-library-optimized/media/2024/12/fr.webp"
+    ],
     "summary": "A considered hotel transformation that pairs a contemporary guest experience with the character of its natural setting.",
     "description": "A design modification for an existing structure, planned around hotel rooms, a restaurant and service spaces. The facade uses local materials and carefully controlled openings to make the most of natural light, ventilation and the surrounding landscape.",
     "featured": true
@@ -61,8 +76,13 @@
     "location": "Ethiopia",
     "scale": "G+4 · 510 m² plot",
     "status": "Designed 2021",
-    "cover": "https://lvq0qthrpqzsv7zb.public.blob.vercel-storage.com/niqu/media-library/2024/12/op-14_scene-4.denoiser.jpg",
-    "gallery": ["https://lvq0qthrpqzsv7zb.public.blob.vercel-storage.com/niqu/media-library/2024/12/ed01-2.jpg", "https://lvq0qthrpqzsv7zb.public.blob.vercel-storage.com/niqu/media-library/2024/12/ed02-1.jpg", "https://lvq0qthrpqzsv7zb.public.blob.vercel-storage.com/niqu/media-library/2024/12/ground-floor-1.jpg", "https://lvq0qthrpqzsv7zb.public.blob.vercel-storage.com/niqu/media-library/2024/12/3rd_terrace-floor.jpg"],
+    "cover": "https://lvq0qthrpqzsv7zb.public.blob.vercel-storage.com/niqu/media-library-optimized/media/2024/12/op-14_scene-4.denoiser.webp",
+    "gallery": [
+      "https://lvq0qthrpqzsv7zb.public.blob.vercel-storage.com/niqu/media-library-optimized/media/2024/12/ed01-2.webp",
+      "https://lvq0qthrpqzsv7zb.public.blob.vercel-storage.com/niqu/media-library-optimized/media/2024/12/ed02-1.webp",
+      "https://lvq0qthrpqzsv7zb.public.blob.vercel-storage.com/niqu/media-library-optimized/media/2024/12/ground-floor-1.webp",
+      "https://lvq0qthrpqzsv7zb.public.blob.vercel-storage.com/niqu/media-library-optimized/media/2024/12/3rd_terrace-floor.webp"
+    ],
     "summary": "A flexible business hub planned for offices, assembly, warehousing and the everyday movement of people and goods.",
     "description": "Designed and supervised from the ground up, the complex brings commercial offices, CCTV and furniture assembly, and warehouse functions together. Dedicated circulation supports people and loading vehicles, while a staff dining terrace offers a place to pause above the city.",
     "featured": false
@@ -78,8 +98,13 @@
     "location": "Zenebwork, Addis Ababa",
     "scale": "250 m²",
     "status": "Completed",
-    "cover": "https://lvq0qthrpqzsv7zb.public.blob.vercel-storage.com/niqu/media-library/2024/12/5877685860546232091-4.jpg",
-    "gallery": ["https://lvq0qthrpqzsv7zb.public.blob.vercel-storage.com/niqu/media-library/2024/12/5877685860546232090-4.jpg", "https://lvq0qthrpqzsv7zb.public.blob.vercel-storage.com/niqu/media-library/2024/12/5877685860546232092-4.jpg", "https://lvq0qthrpqzsv7zb.public.blob.vercel-storage.com/niqu/media-library/2024/12/5877685860546232093-5.jpg", "https://lvq0qthrpqzsv7zb.public.blob.vercel-storage.com/niqu/media-library/2024/12/5970049797966643551-1.jpg"],
+    "cover": "https://lvq0qthrpqzsv7zb.public.blob.vercel-storage.com/niqu/media-library-optimized/media/2024/12/5877685860546232091-4.webp",
+    "gallery": [
+      "https://lvq0qthrpqzsv7zb.public.blob.vercel-storage.com/niqu/media-library-optimized/media/2024/12/5877685860546232090-4.webp",
+      "https://lvq0qthrpqzsv7zb.public.blob.vercel-storage.com/niqu/media-library-optimized/media/2024/12/5877685860546232092-4.webp",
+      "https://lvq0qthrpqzsv7zb.public.blob.vercel-storage.com/niqu/media-library-optimized/media/2024/12/5877685860546232093-5.webp",
+      "https://lvq0qthrpqzsv7zb.public.blob.vercel-storage.com/niqu/media-library-optimized/media/2024/12/5970049797966643551-1.webp"
+    ],
     "summary": "A custom family home with a sculpted, light-catching facade and an unusually rich set of everyday amenities.",
     "description": "The residence brings together more than five bedrooms, multiple salons, a bar, gym, steam and sauna rooms, and a dedicated service terrace. A bespoke facade and lighting scheme give the home a distinct identity, while the basement reservoir and ground-level green space support daily life.",
     "featured": false
@@ -95,8 +120,13 @@
     "location": "Ayer Tena, Addis Ababa",
     "scale": "250 m²",
     "status": "Completed 2023",
-    "cover": "https://lvq0qthrpqzsv7zb.public.blob.vercel-storage.com/niqu/media-library/2024/12/5794227524929176443.jpg",
-    "gallery": ["https://lvq0qthrpqzsv7zb.public.blob.vercel-storage.com/niqu/media-library/2024/12/5794227524929176444.jpg", "https://lvq0qthrpqzsv7zb.public.blob.vercel-storage.com/niqu/media-library/2024/12/5794227524929176446.jpg", "https://lvq0qthrpqzsv7zb.public.blob.vercel-storage.com/niqu/media-library/2024/12/5794227524929176447.jpg", "https://lvq0qthrpqzsv7zb.public.blob.vercel-storage.com/niqu/media-library/2024/12/5814689165739146607.jpg"],
+    "cover": "https://lvq0qthrpqzsv7zb.public.blob.vercel-storage.com/niqu/media-library-optimized/media/2024/12/5794227524929176443.webp",
+    "gallery": [
+      "https://lvq0qthrpqzsv7zb.public.blob.vercel-storage.com/niqu/media-library-optimized/media/2024/12/5794227524929176444.webp",
+      "https://lvq0qthrpqzsv7zb.public.blob.vercel-storage.com/niqu/media-library-optimized/media/2024/12/5794227524929176446.webp",
+      "https://lvq0qthrpqzsv7zb.public.blob.vercel-storage.com/niqu/media-library-optimized/media/2024/12/5794227524929176447.webp",
+      "https://lvq0qthrpqzsv7zb.public.blob.vercel-storage.com/niqu/media-library-optimized/media/2024/12/5814689165739146607.webp"
+    ],
     "summary": "A contemporary city residence with a distinctive screen that brings shade, privacy and a crafted character to the terrace.",
     "description": "A 250 m² home shaped around contemporary living and a custom diamond-pattern facade. Developed with local facade designers, the double-layer screen shields the terrace from the afternoon sun while giving the residence its own distinctive expression. Construction was completed in 2023.",
     "featured": false
@@ -112,8 +142,13 @@
     "location": "Enewari, Shewa",
     "scale": "5,000 m²",
     "status": "Design",
-    "cover": "https://lvq0qthrpqzsv7zb.public.blob.vercel-storage.com/niqu/media-library/2024/12/ed01.jpg",
-    "gallery": ["https://lvq0qthrpqzsv7zb.public.blob.vercel-storage.com/niqu/media-library/2024/12/ed03.jpg", "https://lvq0qthrpqzsv7zb.public.blob.vercel-storage.com/niqu/media-library/2024/12/ed04.jpg", "https://lvq0qthrpqzsv7zb.public.blob.vercel-storage.com/niqu/media-library/2024/12/ed05.jpg", "https://lvq0qthrpqzsv7zb.public.blob.vercel-storage.com/niqu/media-library/2024/12/ed06.jpg"],
+    "cover": "https://lvq0qthrpqzsv7zb.public.blob.vercel-storage.com/niqu/media-library-optimized/media/2024/12/ed01.webp",
+    "gallery": [
+      "https://lvq0qthrpqzsv7zb.public.blob.vercel-storage.com/niqu/media-library-optimized/media/2024/12/ed03.webp",
+      "https://lvq0qthrpqzsv7zb.public.blob.vercel-storage.com/niqu/media-library-optimized/media/2024/12/ed04.webp",
+      "https://lvq0qthrpqzsv7zb.public.blob.vercel-storage.com/niqu/media-library-optimized/media/2024/12/ed05.webp",
+      "https://lvq0qthrpqzsv7zb.public.blob.vercel-storage.com/niqu/media-library-optimized/media/2024/12/ed06.webp"
+    ],
     "summary": "A cathedral-scale place of worship rooted in Ethiopian Orthodox tradition, landscape and local artistic heritage.",
     "description": "Planned for the Ethiopian Orthodox Church in Shewa, the project replaces a small corrugated-iron church with a larger community landmark. Its design makes room for the Meqdes, Kidist and Qiddush, integrates the surrounding landscape, and draws on the painting and artwork traditions of historic Ethiopian churches.",
     "featured": false
@@ -127,8 +162,13 @@
     "location": "Multiple locations",
     "scale": "Residential collection",
     "status": "Various stages",
-    "cover": "https://lvq0qthrpqzsv7zb.public.blob.vercel-storage.com/niqu/media-library/2024/12/rn01.jpg",
-    "gallery": ["https://lvq0qthrpqzsv7zb.public.blob.vercel-storage.com/niqu/media-library/2024/12/rn03.jpg", "https://lvq0qthrpqzsv7zb.public.blob.vercel-storage.com/niqu/media-library/2024/12/rn04.jpg", "https://lvq0qthrpqzsv7zb.public.blob.vercel-storage.com/niqu/media-library/2024/12/1.jpg", "https://lvq0qthrpqzsv7zb.public.blob.vercel-storage.com/niqu/media-library/2024/12/2.jpg"],
+    "cover": "https://lvq0qthrpqzsv7zb.public.blob.vercel-storage.com/niqu/media-library-optimized/media/2024/12/rn01.webp",
+    "gallery": [
+      "https://lvq0qthrpqzsv7zb.public.blob.vercel-storage.com/niqu/media-library-optimized/media/2024/12/rn03.webp",
+      "https://lvq0qthrpqzsv7zb.public.blob.vercel-storage.com/niqu/media-library-optimized/media/2024/12/rn04.webp",
+      "https://lvq0qthrpqzsv7zb.public.blob.vercel-storage.com/niqu/media-library-optimized/media/2024/12/1.webp",
+      "https://lvq0qthrpqzsv7zb.public.blob.vercel-storage.com/niqu/media-library-optimized/media/2024/12/2.webp"
+    ],
     "summary": "A collection of homes shaped around clear planning, modern lines and the particular needs of each client.",
     "description": "This portfolio brings together residential projects from different locations and stages of development. Each design starts with its clients, balancing simple, contemporary forms with the practical details that make a home personal and comfortable.",
     "featured": false
@@ -145,8 +185,13 @@
     "location": "Shire Endasilasie, Tigray",
     "scale": "B+G+5 · 350 m² plot",
     "status": "Design",
-    "cover": "https://lvq0qthrpqzsv7zb.public.blob.vercel-storage.com/niqu/media-library/2024/12/5778551405399885406.jpg",
-    "gallery": ["https://lvq0qthrpqzsv7zb.public.blob.vercel-storage.com/niqu/media-library/2024/12/5778551405399885404.jpg", "https://lvq0qthrpqzsv7zb.public.blob.vercel-storage.com/niqu/media-library/2024/12/5778551405399885405.jpg", "https://lvq0qthrpqzsv7zb.public.blob.vercel-storage.com/niqu/media-library/2024/12/5778551405399885407.jpg", "https://lvq0qthrpqzsv7zb.public.blob.vercel-storage.com/niqu/media-library/2024/12/5778551405399885410.jpg"],
+    "cover": "https://lvq0qthrpqzsv7zb.public.blob.vercel-storage.com/niqu/media-library-optimized/media/2024/12/5778551405399885406.webp",
+    "gallery": [
+      "https://lvq0qthrpqzsv7zb.public.blob.vercel-storage.com/niqu/media-library-optimized/media/2024/12/5778551405399885404.webp",
+      "https://lvq0qthrpqzsv7zb.public.blob.vercel-storage.com/niqu/media-library-optimized/media/2024/12/5778551405399885405.webp",
+      "https://lvq0qthrpqzsv7zb.public.blob.vercel-storage.com/niqu/media-library-optimized/media/2024/12/5778551405399885407.webp",
+      "https://lvq0qthrpqzsv7zb.public.blob.vercel-storage.com/niqu/media-library-optimized/media/2024/12/5778551405399885410.webp"
+    ],
     "summary": "A compact urban building that layers active commercial frontage with flexible homes and guest accommodation above.",
     "description": "Commissioned by Ato Goitom, the building combines ground-floor commerce with apartments and hotel or pension rooms above. Open balconies, naturally lit rooms and a clear sequence of public, semi-private and private spaces make a tight urban site work harder.",
     "featured": true
@@ -162,8 +207,11 @@
     "location": "Dembel area, Addis Ababa",
     "scale": "2B+G+25 · 900 m²",
     "status": "Design",
-    "cover": "https://lvq0qthrpqzsv7zb.public.blob.vercel-storage.com/niqu/media-library/2024/12/20201204_153413.jpg",
-    "gallery": ["https://lvq0qthrpqzsv7zb.public.blob.vercel-storage.com/niqu/media-library/2024/12/5906574957335395033-1.jpg", "https://lvq0qthrpqzsv7zb.public.blob.vercel-storage.com/niqu/media-library/2024/12/5978858909034724640.jpg"],
+    "cover": "https://lvq0qthrpqzsv7zb.public.blob.vercel-storage.com/niqu/media-library-optimized/media/2024/12/20201204_153413.webp",
+    "gallery": [
+      "https://lvq0qthrpqzsv7zb.public.blob.vercel-storage.com/niqu/media-library-optimized/media/2024/12/5906574957335395033-1.webp",
+      "https://lvq0qthrpqzsv7zb.public.blob.vercel-storage.com/niqu/media-library-optimized/media/2024/12/5978858909034724640.webp"
+    ],
     "summary": "A high-rise proposal bringing short-stay living, commercial activity and contemporary workspaces into one address.",
     "description": "Commissioned by MKAS Trading PLC, this 25-storey mixed-use proposal brings commercial, office and residential floors together above two basement levels. Separate access and elevator systems support the building's different uses, while natural light and ventilation are considered throughout.",
     "featured": true

@@ -30,6 +30,8 @@ The public portfolio and `/admin/` project register use the structured record de
 
 The administrator can search across project details, filter by category, sort by name, client, floor area, estimate, status or update date, and add, edit or delete records. The project register displays every matching project without pagination. Cover uploads are optimized in the browser, and project records can be imported or exported as JSON backups.
 
+Run `npm run optimize-images` with `BLOB_READ_WRITE_TOKEN` configured to resize stored JPEG assets to a maximum 1600px edge and convert them to WebP. The script updates the media manifest, checked-in content JSON, and live Blob JSON content when available.
+
 The site-content editor manages the home headline and intro, hero image, studio headline, description and values, plus contact email, phone and address. The staff editor manages profile names, professional expertise, optional email and profile photos, with add, edit and delete controls. Image uploads are optimized and saved to Vercel Blob. Site content and staff can be imported/exported as a JSON backup.
 
 ## Content storage and admin setup

@@ -6,7 +6,7 @@
     "heroEyebrow": "Think · Design · Build",
     "heroTitle": "ንቁ ዲዛይን እና ግንባታ",
     "heroDescription": "",
-    "heroImage": "https://lvq0qthrpqzsv7zb.public.blob.vercel-storage.com/niqu/media-library/2024/12/3d01-1.jpg",
+    "heroImage": "https://lvq0qthrpqzsv7zb.public.blob.vercel-storage.com/niqu/media-library-optimized/media/2024/12/3d01-1.webp",
     "heroImageAlt": "Architectural visualization of the Awash River Complex",
     "studioTitle": "Studio",
     "studioDescription": "",
@@ -17,40 +17,86 @@
     ],
     "studioGallery": [
       {
-        "url": "https://lvq0qthrpqzsv7zb.public.blob.vercel-storage.com/niqu/media-library/2020/01/bags.jpg",
+        "url": "https://lvq0qthrpqzsv7zb.public.blob.vercel-storage.com/niqu/media-library-optimized/media/2020/01/bags.webp",
         "caption": "Bags"
       },
       {
-        "url": "https://lvq0qthrpqzsv7zb.public.blob.vercel-storage.com/niqu/media-library/2020/01/clock.jpg",
+        "url": "https://lvq0qthrpqzsv7zb.public.blob.vercel-storage.com/niqu/media-library-optimized/media/2020/01/clock.webp",
         "caption": "Clock"
       },
       {
-        "url": "https://lvq0qthrpqzsv7zb.public.blob.vercel-storage.com/niqu/media-library/2020/01/flowers.jpg",
+        "url": "https://lvq0qthrpqzsv7zb.public.blob.vercel-storage.com/niqu/media-library-optimized/media/2020/01/flowers.webp",
         "caption": "Flowers"
       },
       {
-        "url": "https://lvq0qthrpqzsv7zb.public.blob.vercel-storage.com/niqu/media-library/2020/01/headphones.jpg",
+        "url": "https://lvq0qthrpqzsv7zb.public.blob.vercel-storage.com/niqu/media-library-optimized/media/2020/01/headphones.webp",
         "caption": "Headphones"
       },
       {
-        "url": "https://lvq0qthrpqzsv7zb.public.blob.vercel-storage.com/niqu/media-library/2020/01/leaves.jpg",
+        "url": "https://lvq0qthrpqzsv7zb.public.blob.vercel-storage.com/niqu/media-library-optimized/media/2020/01/leaves.webp",
         "caption": "Leaves"
       },
       {
-        "url": "https://lvq0qthrpqzsv7zb.public.blob.vercel-storage.com/niqu/media-library/2020/01/portrait.jpg",
+        "url": "https://lvq0qthrpqzsv7zb.public.blob.vercel-storage.com/niqu/media-library-optimized/media/2020/01/portrait.webp",
         "caption": "Portrait"
       },
       {
-        "url": "https://lvq0qthrpqzsv7zb.public.blob.vercel-storage.com/niqu/media-library/2020/01/project-001.jpg",
+        "url": "https://lvq0qthrpqzsv7zb.public.blob.vercel-storage.com/niqu/media-library-optimized/media/2020/01/project-001.webp",
         "caption": "Project 001"
       },
       {
-        "url": "https://lvq0qthrpqzsv7zb.public.blob.vercel-storage.com/niqu/media-library/2020/01/project-002.jpg",
+        "url": "https://lvq0qthrpqzsv7zb.public.blob.vercel-storage.com/niqu/media-library-optimized/media/2020/01/project-002.webp",
         "caption": "Project 002"
       },
       {
-        "url": "https://lvq0qthrpqzsv7zb.public.blob.vercel-storage.com/niqu/media-library/2020/01/project-003.jpg",
+        "url": "https://lvq0qthrpqzsv7zb.public.blob.vercel-storage.com/niqu/media-library-optimized/media/2020/01/project-003.webp",
         "caption": "Project 003"
+      }
+    ],
+    "servicesEyebrow": "What we do",
+    "servicesTitle": "Our Services",
+    "servicesAside": "From first concept through construction.",
+    "services": [
+      {
+        "id": "design",
+        "indexLabel": "01 / Design",
+        "title": "Design",
+        "description": "Architectural design from early concept through design development.",
+        "image": "https://images.unsplash.com/photo-1698846296220-e44d9d4b9100?auto=format&fit=crop&w=1200&q=80",
+        "imageAlt": "Architectural design",
+        "items": [
+          "Concept design",
+          "Design development",
+          "Detailed drawings"
+        ]
+      },
+      {
+        "id": "consultation",
+        "indexLabel": "02 / Technical guidance",
+        "title": "Consultation & Supervision",
+        "description": "On-site guidance to solve project-specific technical challenges.",
+        "image": "https://images.unsplash.com/photo-1621905252507-b35492cc74b4?auto=format&fit=crop&w=1200&q=80",
+        "imageAlt": "Technical consultation",
+        "items": [
+          "Quantity surveying",
+          "In-person consultations",
+          "Site supervision",
+          "Detailed drawings",
+          "MEP & structural advice"
+        ]
+      },
+      {
+        "id": "construction",
+        "indexLabel": "03 / Construction",
+        "title": "Construction",
+        "description": "Full construction or selected subcontracted work packages.",
+        "image": "https://images.unsplash.com/photo-1774931363306-5a896cd4dd02?auto=format&fit=crop&w=1200&q=80",
+        "imageAlt": "Construction site",
+        "items": [
+          "Full construction",
+          "Subcontracting",
+          "Site coordination"
+        ]
       }
     ],
     "contactEmail": "niquplc@gmail.com",

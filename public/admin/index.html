@@ -23,6 +23,7 @@
       <nav class="admin-nav" aria-label="Admin sections">
         <a href="#projects-section">Projects</a>
         <a href="#site-content-section">Site content</a>
+        <a href="#services-section">Services</a>
         <a href="#staff-section">Staff</a>
         <a href="#studio-gallery-section">Studio gallery</a>
         <a href="#settings-section">Settings</a>
@@ -157,6 +158,34 @@
         </form>
       </section>
 
+      <section class="admin-section" id="services-section" aria-labelledby="services-admin-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-line"></span> Services page</p>
+            <h2 id="services-admin-title">Services <em>content.</em></h2>
+            <p class="admin-intro">Edit the page heading and every service card, including title, text, image and feature list.</p>
+          </div>
+          <button class="button button-primary" type="button" id="add-service">＋ Add service</button>
+        </div>
+        <form id="services-form">
+          <fieldset class="content-group">
+            <legend>Services page heading</legend>
+            <div class="content-fields">
+              <label class="content-field">Page eyebrow<input name="servicesEyebrow" maxlength="120"></label>
+              <label class="content-field">Page title<input name="servicesTitle" maxlength="160" required></label>
+              <label class="content-field content-field-wide">Page aside text<input name="servicesAside" maxlength="240"></label>
+            </div>
+          </fieldset>
+          <p class="content-feedback" id="services-feedback" role="status" aria-live="polite"></p>
+          <div class="staff-list" id="services-list" aria-live="polite"></div>
+          <div class="content-actions">
+            <p></p>
+            <div></div>
+            <button class="button button-primary" type="submit">Save services</button>
+          </div>
+        </form>
+      </section>
+
       <section class="admin-section" id="staff-section" aria-labelledby="staff-title">
         <div class="section-heading staff-heading">
           <div>
@@ -247,6 +276,29 @@
         <footer class="editor-actions">
           <button class="button button-secondary" type="button" id="cancel-edit">Cancel</button>
           <button class="button button-primary" type="submit">Save project</button>
+        </footer>
+      </form>
+    </dialog>
+    <dialog class="staff-editor" id="service-editor" aria-labelledby="service-editor-title">
+      <form id="service-form">
+        <header class="editor-header">
+          <div><p class="eyebrow"><span class="eyebrow-line"></span> Service card</p><h2 id="service-editor-title">Add service</h2></div>
+          <button class="editor-close" type="button" id="service-editor-close" aria-label="Close editor">×</button>
+        </header>
+        <div class="content-fields staff-editor-fields">
+          <label class="content-field">Card index / label<input name="indexLabel" maxlength="100" placeholder="01 / Design"></label>
+          <label class="content-field">Service title<input name="title" maxlength="160" required></label>
+          <label class="content-field content-field-wide">Description<textarea name="description" rows="3" maxlength="600"></textarea></label>
+          <label class="content-field content-field-wide">Feature list<textarea name="items" rows="5" maxlength="1000" placeholder="One feature per line"></textarea></label>
+          <label class="content-field content-field-wide">Image URL<input name="image" maxlength="2000" placeholder="https://..."></label>
+          <label class="content-field content-field-wide">Image description<input name="imageAlt" maxlength="240" placeholder="Describe the image"></label>
+          <label class="content-field content-field-wide">Upload a service image<input id="service-image-upload" type="file" accept="image/*"><small>Optimized and uploaded to public Vercel Blob.</small></label>
+          <div class="content-image-preview"><img id="service-image-preview" alt="Service image preview"><div><span>Service image preview</span><button class="text-button" type="button" id="clear-service-image">Remove image</button></div></div>
+        </div>
+        <p class="editor-error" id="service-editor-error" role="alert" hidden></p>
+        <footer class="editor-actions">
+          <button class="button button-secondary" type="button" id="cancel-service-edit">Cancel</button>
+          <button class="button button-primary" type="submit">Save service</button>
         </footer>
       </form>
     </dialog>

@@ -10,6 +10,38 @@
     studioDescription: "",
     studioValues: ["Listen first", "Design with care", "Build for belonging"],
     studioGallery: [],
+    servicesEyebrow: "What we do",
+    servicesTitle: "Our Services",
+    servicesAside: "From first concept through construction.",
+    services: [
+      {
+        id: "design",
+        indexLabel: "01 / Design",
+        title: "Design",
+        description: "Architectural design from early concept through design development.",
+        image: "https://images.unsplash.com/photo-1698846296220-e44d9d4b9100?auto=format&fit=crop&w=1200&q=80",
+        imageAlt: "Architectural design",
+        items: ["Concept design", "Design development", "Detailed drawings"]
+      },
+      {
+        id: "consultation",
+        indexLabel: "02 / Technical guidance",
+        title: "Consultation & Supervision",
+        description: "On-site guidance to solve project-specific technical challenges.",
+        image: "https://images.unsplash.com/photo-1621905252507-b35492cc74b4?auto=format&fit=crop&w=1200&q=80",
+        imageAlt: "Technical consultation",
+        items: ["Quantity surveying", "In-person consultations", "Site supervision", "Detailed drawings", "MEP & structural advice"]
+      },
+      {
+        id: "construction",
+        indexLabel: "03 / Construction",
+        title: "Construction",
+        description: "Full construction or selected subcontracted work packages.",
+        image: "https://images.unsplash.com/photo-1774931363306-5a896cd4dd02?auto=format&fit=crop&w=1200&q=80",
+        imageAlt: "Construction site",
+        items: ["Full construction", "Subcontracting", "Site coordination"]
+      }
+    ],
     contactEmail: "niquplc@gmail.com",
     contactPhone: "+251 911 289 217",
     contactAddress: "22 Djibuti Street\nAddis Ababa, Ethiopia",
@@ -38,6 +70,25 @@
             };
           })
         : [...DEFAULT_SETTINGS.studioGallery],
+      servicesEyebrow: text(item.servicesEyebrow, DEFAULT_SETTINGS.servicesEyebrow),
+      servicesTitle: text(item.servicesTitle, DEFAULT_SETTINGS.servicesTitle),
+      servicesAside: text(item.servicesAside, DEFAULT_SETTINGS.servicesAside),
+      services: Array.isArray(item.services)
+        ? item.services.slice(0, 20).map((service, index) => {
+            const value = service && typeof service === "object" ? service : {};
+            return {
+              id: text(value.id, `service-${index + 1}`),
+              indexLabel: text(value.indexLabel, `${String(index + 1).padStart(2, "0")} / Service`),
+              title: text(value.title, ""),
+              description: text(value.description, ""),
+              image: text(value.image, ""),
+              imageAlt: text(value.imageAlt, ""),
+              items: Array.isArray(value.items)
+                ? value.items.filter((entry) => typeof entry === "string").map((entry) => entry.trim()).filter(Boolean).slice(0, 30)
+                : [],
+            };
+          })
+        : DEFAULT_SETTINGS.services.map((service) => ({ ...service, items: [...service.items] })),
       contactEmail: text(item.contactEmail, DEFAULT_SETTINGS.contactEmail),
       contactPhone: text(item.contactPhone, DEFAULT_SETTINGS.contactPhone),
       contactAddress: text(item.contactAddress, DEFAULT_SETTINGS.contactAddress),

@@ -1,4 +1,4 @@
-const ADMIN_SECTIONS = ["projects-section", "site-content-section", "staff-section", "studio-gallery-section", "settings-section"];
+const ADMIN_SECTIONS = ["projects-section", "site-content-section", "services-section", "staff-section", "studio-gallery-section", "settings-section"];
 
 // DOM elements
 const tableBody = document.querySelector("#register-body");
@@ -34,6 +34,14 @@ const studioGalleryFeedback = document.querySelector("#studio-gallery-feedback")
 const studioImageEditor = document.querySelector("#studio-image-editor");
 const studioImageForm = document.querySelector("#studio-image-form");
 const studioImageEditorError = document.querySelector("#studio-image-editor-error");
+const servicesForm = document.querySelector("#services-form");
+const servicesFeedback = document.querySelector("#services-feedback");
+const servicesList = document.querySelector("#services-list");
+const serviceEditor = document.querySelector("#service-editor");
+const serviceForm = document.querySelector("#service-form");
+const serviceEditorError = document.querySelector("#service-editor-error");
+const serviceImageUpload = document.querySelector("#service-image-upload");
+const serviceImagePreview = document.querySelector("#service-image-preview");
 const loginOverlay = document.querySelector("#admin-login-overlay");
 const loginForm = document.querySelector("#admin-login-form");
 const loginError = document.querySelector("#admin-login-error");
@@ -58,6 +66,10 @@ let isAuthenticated = false;
 let heroImageChanged = false;
 let staffPhotoChanged = false;
 let editingStaffId = null;
+let services = [];
+let editingServiceIndex = null;
+let uploadedServiceImage = "";
+let serviceImageChanged = false;
 
 function setAuthenticated(value) {
   isAuthenticated = value;
@@ -112,6 +124,7 @@ document.querySelector("#add-staff").disabled = true;
 document.querySelector("#export-site-content").disabled = true;
 document.querySelector("#import-site-content").disabled = true;
 document.querySelector("#add-studio-image").disabled = true;
+document.querySelector("#add-service").disabled = true;
 document.querySelector("#add-project").disabled = true;
 document.querySelector("#export-register").disabled = true;
 document.querySelector("#import-register").disabled = true;
@@ -267,10 +280,12 @@ function openEditor(project) {
   projectForm.elements.namedItem("title").focus();
 }
 
-async function compressImage(file) {
+async function compressImage(file, options = {}) {
   if (!file.type.startsWith("image/")) throw new TypeError("Choose an image file.");
   const bitmap = await createImageBitmap(file);
-  let scale = Math.min(1, 1600 / Math.max(bitmap.width, bitmap.height));
+  const maxDimension = options.maxDimension || 1600;
+  const targetBytes = options.targetBytes || 650 * 1024;
+  let scale = Math.min(1, maxDimension / Math.max(bitmap.width, bitmap.height));
   const canvas = document.createElement("canvas");
   const context = canvas.getContext("2d");
   if (!context) throw new Error("Image processing is unavailable in this browser.");
@@ -279,15 +294,15 @@ async function compressImage(file) {
     canvas.width = Math.max(1, Math.round(bitmap.width * scale));
     canvas.height = Math.max(1, Math.round(bitmap.height * scale));
     context.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
-    const quality = Math.max(0.48, 0.82 - attempt * 0.07);
+    const quality = Math.max(0.58, 0.82 - attempt * 0.05);
     blob = await new Promise((resolve, reject) => {
-      canvas.toBlob((result) => result ? resolve(result) : reject(new Error("Could not optimize this image.")), "image/jpeg", quality);
+      canvas.toBlob((result) => result ? resolve(result) : reject(new Error("Could not optimize this image.")), "image/webp", quality);
     });
-    if (blob.size <= 2.8 * 1024 * 1024) break;
+    if (blob.size <= targetBytes) break;
     scale *= 0.82;
   }
   bitmap.close();
-  if (!blob || blob.size > 2.8 * 1024 * 1024) {
+  if (!blob || blob.size > 1.5 * 1024 * 1024) {
     throw new Error("Image is still too large after optimization. Choose a smaller image.");
   }
   return new Promise((resolve, reject) => {
@@ -298,8 +313,8 @@ async function compressImage(file) {
   });
 }
 
-async function uploadImage(file) {
-  const dataUrl = await compressImage(file);
+async function uploadImage(file, options = {}) {
+  const dataUrl = await compressImage(file, options);
   const response = await fetch("/api/blob", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -341,7 +356,10 @@ function setSiteFeedback(target, message, isError = false) {
 
 function fillSiteContentForm(settings) {
   for (const [name, value] of Object.entries(settings)) {
-    if (name === "studioValues" || name === "heroImage" || name === "studioGallery") continue;
+    if ([
+      "studioValues", "heroImage", "studioGallery",
+      "servicesEyebrow", "servicesTitle", "servicesAside", "services"
+    ].includes(name)) continue;
     siteContentForm.elements.namedItem(name).value = value;
   }
   settings.studioValues.forEach((value, index) => {
@@ -352,6 +370,19 @@ function fillSiteContentForm(settings) {
   heroImageChanged = false;
   uploadedHeroImage = "";
   setImagePreview(heroImagePreview, settings.heroImage);
+  servicesForm.elements.namedItem("servicesEyebrow").value = settings.servicesEyebrow || "";
+  servicesForm.elements.namedItem("servicesTitle").value = settings.servicesTitle || "";
+  servicesForm.elements.namedItem("servicesAside").value = settings.servicesAside || "";
+  services = (settings.services || []).map((service) => ({
+    id: service.id,
+    indexLabel: service.indexLabel || "",
+    title: service.title || "",
+    description: service.description || "",
+    image: service.image || "",
+    imageAlt: service.imageAlt || "",
+    items: Array.isArray(service.items) ? [...service.items] : [],
+  }));
+  renderServicesList();
   studioGalleryImages = [...(settings.studioGallery || [])];
   renderStudioGalleryList();
 }
@@ -369,11 +400,58 @@ function readSiteSettings() {
     studioDescription: value("studioDescription"),
     studioValues: [value("studioValue1"), value("studioValue2"), value("studioValue3")],
     studioGallery: studioGalleryImages,
+    servicesEyebrow: String(new FormData(servicesForm).get("servicesEyebrow") || "").trim(),
+    servicesTitle: String(new FormData(servicesForm).get("servicesTitle") || "").trim(),
+    servicesAside: String(new FormData(servicesForm).get("servicesAside") || "").trim(),
+    services,
     contactEmail: value("contactEmail"),
     contactPhone: value("contactPhone"),
     contactAddress: value("contactAddress"),
     contactFormUrl: value("contactFormUrl"),
   };
+}
+
+function renderServicesList() {
+  if (!servicesList) return;
+  servicesList.innerHTML = services.length
+    ? services.map((service, index) => `
+      <article class="staff-row">
+        <img src="${escapeHtml(imageUrl(service.image))}" alt="" loading="lazy">
+        <div class="staff-row-copy">
+          <strong>${escapeHtml(service.title || `Service ${index + 1}`)}</strong>
+          <span>${escapeHtml(service.indexLabel || "No index label")}</span>
+          ${service.description ? `<small>${escapeHtml(service.description)}</small>` : ""}
+        </div>
+        <div class="staff-row-actions">
+          <button type="button" data-edit-service="${index}">Edit</button>
+          <button class="delete-staff" type="button" data-delete-service="${index}">Delete</button>
+        </div>
+      </article>`).join("")
+    : '<p class="staff-empty">No services yet. Add a service card for the public Services page.</p>';
+}
+
+function openServiceEditor(index) {
+  serviceForm.reset();
+  serviceEditorError.hidden = true;
+  uploadedServiceImage = "";
+  serviceImageChanged = false;
+  serviceImageUpload.value = "";
+  editingServiceIndex = index === undefined ? null : index;
+  document.querySelector("#service-editor-title").textContent = index === undefined ? "Add service" : "Edit service";
+  const existing = index !== undefined ? services[index] : null;
+  if (existing) {
+    serviceForm.elements.namedItem("indexLabel").value = existing.indexLabel || "";
+    serviceForm.elements.namedItem("title").value = existing.title || "";
+    serviceForm.elements.namedItem("description").value = existing.description || "";
+    serviceForm.elements.namedItem("items").value = (existing.items || []).join("\n");
+    serviceForm.elements.namedItem("image").value = existing.image || "";
+    serviceForm.elements.namedItem("imageAlt").value = existing.imageAlt || "";
+    setImagePreview(serviceImagePreview, existing.image);
+  } else {
+    setImagePreview(serviceImagePreview, "");
+  }
+  serviceEditor.showModal();
+  serviceForm.elements.namedItem("title").focus();
 }
 
 function renderStaffList() {
@@ -646,7 +724,7 @@ fileInput.addEventListener("change", async () => {
   editorError.hidden = true;
   changeProjectUploadCount(1);
   try {
-    uploadedCover = await uploadImage(file);
+    uploadedCover = await uploadImage(file, { maxDimension: 1600, targetBytes: 650 * 1024 });
     projectForm.elements.namedItem("cover").value = "";
     showFeedback("Cover image uploaded to Blob. Save the project to publish it.");
   } catch (error) {
@@ -669,7 +747,7 @@ galleryFileInput.addEventListener("change", async () => {
   try {
     for (const [index, file] of files.entries()) {
       try {
-        uploadedUrls.push(await uploadImage(file));
+        uploadedUrls.push(await uploadImage(file, { maxDimension: 1600, targetBytes: 650 * 1024 }));
       } catch (error) {
         failedUploads.push(`${file.name}: ${error.message}`);
       }
@@ -729,7 +807,7 @@ heroImageUpload.addEventListener("change", async () => {
   const file = heroImageUpload.files?.[0];
   if (!file) return;
   try {
-    uploadedHeroImage = await uploadImage(file);
+    uploadedHeroImage = await uploadImage(file, { maxDimension: 1920, targetBytes: 850 * 1024 });
     heroImageChanged = false;
     heroImageField.value = "";
     setImagePreview(heroImagePreview, uploadedHeroImage);
@@ -758,7 +836,7 @@ staffPhotoUpload.addEventListener("change", async () => {
   if (!file) return;
   staffEditorError.hidden = true;
   try {
-    uploadedStaffPhoto = await uploadImage(file);
+    uploadedStaffPhoto = await uploadImage(file, { maxDimension: 800, targetBytes: 300 * 1024 });
     staffPhotoChanged = false;
     staffForm.elements.namedItem("photo").value = "";
     setImagePreview(staffImagePreview, uploadedStaffPhoto);
@@ -874,6 +952,7 @@ window.SiteContentStore.load()
     document.querySelector("#export-site-content").disabled = false;
     document.querySelector("#import-site-content").disabled = false;
     document.querySelector("#add-studio-image").disabled = false;
+    document.querySelector("#add-service").disabled = false;
     if (source === "repository") {
       setSiteFeedback(siteContentFeedback, "Checked-in content is active. Saving changes will store JSON in Vercel Blob.");
       setSiteFeedback(staffFeedback, `${staffProfiles.length} starter profiles loaded.`);
@@ -945,6 +1024,81 @@ studioImageForm.addEventListener("submit", (event) => {
 document.querySelector("#add-studio-image").addEventListener("click", () => openStudioImageEditor());
 document.querySelector("#studio-image-editor-close").addEventListener("click", () => studioImageEditor.close());
 document.querySelector("#cancel-studio-image-edit").addEventListener("click", () => studioImageEditor.close());
+document.querySelector("#add-service").addEventListener("click", () => openServiceEditor());
+document.querySelector("#service-editor-close").addEventListener("click", () => serviceEditor.close());
+document.querySelector("#cancel-service-edit").addEventListener("click", () => serviceEditor.close());
+serviceEditor.addEventListener("click", (event) => {
+  if (event.target === serviceEditor) serviceEditor.close();
+});
+
+servicesList.addEventListener("click", (event) => {
+  const editButton = event.target.closest("[data-edit-service]");
+  if (editButton) {
+    openServiceEditor(Number(editButton.dataset.editService));
+    return;
+  }
+  const deleteButton = event.target.closest("[data-delete-service]");
+  if (!deleteButton) return;
+  const index = Number(deleteButton.dataset.deleteService);
+  if (!window.confirm(`Delete “${services[index]?.title || "this service"}”?`)) return;
+  services.splice(index, 1);
+  renderServicesList();
+});
+
+serviceForm.elements.namedItem("image").addEventListener("input", (event) => {
+  serviceImageChanged = true;
+  uploadedServiceImage = "";
+  setImagePreview(serviceImagePreview, event.currentTarget.value.trim());
+});
+serviceImageUpload.addEventListener("change", async () => {
+  const file = serviceImageUpload.files?.[0];
+  if (!file) return;
+  try {
+    uploadedServiceImage = await uploadImage(file, { maxDimension: 1600, targetBytes: 650 * 1024 });
+    serviceImageChanged = false;
+    serviceForm.elements.namedItem("image").value = "";
+    setImagePreview(serviceImagePreview, uploadedServiceImage);
+  } catch (error) {
+    serviceEditorError.textContent = error.message;
+    serviceEditorError.hidden = false;
+  } finally {
+    serviceImageUpload.value = "";
+  }
+});
+document.querySelector("#clear-service-image").addEventListener("click", () => {
+  uploadedServiceImage = "";
+  serviceImageChanged = true;
+  serviceForm.elements.namedItem("image").value = "";
+  setImagePreview(serviceImagePreview, "");
+});
+
+serviceForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  if (!serviceForm.reportValidity()) return;
+  const formData = new FormData(serviceForm);
+  const value = (name) => String(formData.get(name) || "").trim();
+  const existing = editingServiceIndex !== null ? services[editingServiceIndex] : null;
+  const service = {
+    id: existing?.id || `service-${Date.now()}`,
+    indexLabel: value("indexLabel"),
+    title: value("title"),
+    description: value("description"),
+    image: uploadedServiceImage || (serviceImageChanged ? value("image") : (existing?.image || value("image"))),
+    imageAlt: value("imageAlt"),
+    items: value("items").split(/\r?\n/).map((item) => item.trim()).filter(Boolean).slice(0, 30),
+  };
+  if (editingServiceIndex !== null) services[editingServiceIndex] = service;
+  else services.push(service);
+  renderServicesList();
+  serviceEditor.close();
+});
+
+servicesForm.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  if (!siteDataReady || !servicesForm.reportValidity()) return;
+  const settings = window.SiteContentStore.normalizeSettings(readSiteSettings());
+  await saveSiteData(settings, staffProfiles, servicesFeedback, "Services saved to Vercel Blob.");
+});
 studioImageEditor.addEventListener("click", (event) => {
   if (event.target === studioImageEditor) studioImageEditor.close();
 });

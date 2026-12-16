@@ -62,6 +62,7 @@ function renderSiteContent(settings) {
   const studioDescription = document.querySelector("#studio-description");
   setMultilineText(studioDescription, settings.studioDescription);
   studioDescription.hidden = !settings.studioDescription.trim();
+  renderServices(settings);
   renderStudioGallery(settings.studioGallery);
 
   const formUrl = settings.contactFormUrl.trim();
@@ -76,6 +77,37 @@ function renderSiteContent(settings) {
   phoneLink.textContent = phone;
   phoneLink.href = phone ? `tel:${phone.replace(/[^\d+]/g, "")}` : "#contact";
   setMultilineText(document.querySelector("#contact-address"), settings.contactAddress);
+}
+
+function renderServices(settings) {
+  const eyebrow = document.querySelector("#services-eyebrow");
+  const title = document.querySelector("#services-title");
+  const aside = document.querySelector("#services-aside");
+  eyebrow.textContent = settings.servicesEyebrow;
+  eyebrow.parentElement.hidden = !settings.servicesEyebrow.trim();
+  title.textContent = settings.servicesTitle;
+  aside.textContent = settings.servicesAside;
+  aside.hidden = !settings.servicesAside.trim();
+
+  const grid = document.querySelector("#services-grid");
+  const services = Array.isArray(settings.services) ? settings.services : [];
+  grid.style.gridTemplateColumns = `repeat(${Math.max(1, Math.min(services.length || 1, 3))}, minmax(0, 1fr))`;
+  grid.innerHTML = services.length
+    ? services.map((service) => {
+        const image = mediaUrl(service.image);
+        const style = image
+          ? `style="background-image:linear-gradient(180deg, rgba(18,27,23,.38), rgba(18,27,23,.86)), url('${escapeHtml(image).replace(/'/g, "%27")}')"`
+          : "";
+        const items = (service.items || []).map((item) => `<li>${escapeHtml(item)}</li>`).join("");
+        return `
+          <article class="service-card" ${style} role="article" aria-label="${escapeHtml(service.imageAlt || service.title)}">
+            <span class="service-card-index">${escapeHtml(service.indexLabel)}</span>
+            <h3>${escapeHtml(service.title)}</h3>
+            <p class="service-card-description">${escapeHtml(service.description)}</p>
+            ${items ? `<ul class="service-list">${items}</ul>` : ""}
+          </article>`;
+      }).join("")
+    : '<p class="load-error">No services added yet.</p>';
 }
 
 let studioGalleryItems = [];
@@ -116,11 +148,11 @@ function renderStudioGallery(images) {
         <button class="project-open" type="button" data-studio-index="${index}" aria-label="View ${caption}">
           <span class="project-image">
             <img src="${url}" alt="${caption}" loading="lazy" decoding="async">
-            <span class="project-arrow" aria-hidden="true">↗</span>
-          </span>
-          <span class="project-info">
-            <span class="project-meta"><span>Studio</span><span>${String(index + 1).padStart(2, "0")}</span></span>
-            <span class="project-title">${caption}</span>
+            <span class="gallery-card-overlay">
+              <span class="gallery-card-meta">Studio · ${String(index + 1).padStart(2, "0")}</span>
+              <span class="gallery-card-title">${caption}</span>
+              <span class="project-arrow" aria-hidden="true">↗</span>
+            </span>
           </span>
         </button>
       </article>
@@ -223,11 +255,11 @@ function renderPeopleGallery() {
         <div class="project-open">
           <span class="project-image">
             <img src="${photo}" alt="Profile photo of ${name}" loading="lazy" decoding="async">
-            ${email}
-          </span>
-          <span class="project-info">
-            <span class="project-meta"><span>${expertise}</span><span>${String(index + 1).padStart(2, "0")}</span></span>
-            <span class="project-title">${name}</span>
+            <span class="gallery-card-overlay people-card-overlay">
+              <span class="gallery-card-meta">${expertise}</span>
+              <span class="gallery-card-title">${name}</span>
+              ${email}
+            </span>
           </span>
         </div>
       </article>

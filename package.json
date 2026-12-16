@@ -6,10 +6,12 @@
     "node": ">=20"
   },
   "scripts": {
-    "test": "node --test"
+    "test": "node --test",
+    "optimize-images": "node --env-file-if-exists=.env.local scripts/optimize-existing-images.js"
   },
   "dependencies": {
-    "@vercel/blob": "^2.9.0"
+    "@vercel/blob": "^2.9.0",
+    "sharp": "^0.35.6"
   },
   "overrides": {
     "zod": "4.6.7"
