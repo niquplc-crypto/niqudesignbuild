@@ -19,6 +19,7 @@ let projects = [];
 let galleryProjects = [];
 let galleryStart = 0;
 let galleryVisibleCount = 0;
+let galleryColumns = 0;
 let galleryPaused = false;
 let galleryTimer = null;
 let activePage = 0;
@@ -111,14 +112,12 @@ function renderServices(settings) {
 }
 
 let studioGalleryItems = [];
-let studioRefreshTimer = null;
-let studioStart = 0;
-let studioVisibleCount = 0;
-let studioPaused = false;
+let studioColumns = 0;
 let peopleProfiles = [];
 let peopleRefreshTimer = null;
 let peopleStart = 0;
 let peopleVisibleCount = 0;
+let peopleColumns = 0;
 let peoplePaused = false;
 
 function renderStudioGallery(images) {
@@ -130,39 +129,28 @@ function renderStudioGallery(images) {
     document.querySelector(".studio-count").textContent = "";
     return;
   }
-  const layout = galleryLayout();
-  if (layout.visible !== studioVisibleCount || studioStart >= studioGalleryItems.length) {
-    studioVisibleCount = layout.visible;
-    studioStart = 0;
-  }
-  const visibleCount = Math.min(layout.visible, studioGalleryItems.length);
-  const visible = Array.from({ length: visibleCount }, (_, offset) =>
-    (studioStart + offset) % studioGalleryItems.length
-  );
-  container.innerHTML = visible.map((index) => {
-    const item = studioGalleryItems[index];
+  const layout = studioGalleryLayout();
+  studioColumns = layout.columns;
+  container.innerHTML = studioGalleryItems.map((item, index) => {
     const url = escapeHtml(mediaUrl(item.url));
     const caption = escapeHtml(item.caption || `Studio image ${String(index + 1).padStart(2, "0")}`);
     return `
-      <article class="project-card" role="listitem" style="--gallery-index:${index}">
+      <article class="project-card studio-card" role="listitem">
         <button class="project-open" type="button" data-studio-index="${index}" aria-label="View ${caption}">
           <span class="project-image">
             <img src="${url}" alt="${caption}" loading="lazy" decoding="async">
-            <span class="gallery-card-overlay">
-              <span class="gallery-card-meta">Studio · ${String(index + 1).padStart(2, "0")}</span>
-              <span class="gallery-card-title">${caption}</span>
-              <span class="project-arrow" aria-hidden="true">↗</span>
-            </span>
+            <span class="studio-card-caption">${caption}</span>
           </span>
         </button>
       </article>
     `;
   }).join("");
-  setGridLayout(container, layout, visibleCount);
+  container.style.setProperty("--gallery-columns", String(layout.columns));
+  container.style.setProperty("--gallery-rows", String(Math.ceil(studioGalleryItems.length / layout.columns)));
+  container.classList.remove("is-sparse");
   document.querySelector(".studio-count").textContent =
-    `${studioGalleryItems.length} ${studioGalleryItems.length === 1 ? "image" : "images"}${studioGalleryItems.length > visibleCount ? " · rotating" : ""}`;
+    `${studioGalleryItems.length} ${studioGalleryItems.length === 1 ? "image" : "images"}`;
   attachStudioListeners();
-  startStudioRefresh();
 }
 
 function attachStudioListeners() {
@@ -171,58 +159,6 @@ function attachStudioListeners() {
     const button = event.target.closest("[data-studio-index]");
     if (button) openStudioImage(Number(button.dataset.studioIndex));
   };
-  container.onpointerenter = () => { studioPaused = true; };
-  container.onpointerleave = () => { studioPaused = false; restartStudioRefresh(); };
-  container.onfocusin = () => { studioPaused = true; };
-  container.onfocusout = () => {
-    window.setTimeout(() => {
-      studioPaused = container.contains(document.activeElement);
-      if (!studioPaused) restartStudioRefresh();
-    }, 0);
-  };
-  const refreshBtn = document.querySelector("#studio-refresh-btn");
-  if (refreshBtn) {
-    refreshBtn.onclick = () => {
-      refreshStudioGallery();
-      restartStudioRefresh();
-    };
-  }
-}
-
-function refreshStudioGallery() {
-  const container = document.querySelector("#studio-floating-gallery");
-  if (!container || !studioGalleryItems.length) return;
-  const layout = galleryLayout();
-  if (studioGalleryItems.length > 1) {
-    studioStart = (studioStart + layout.step) % studioGalleryItems.length;
-  }
-  renderStudioGallery(studioGalleryItems);
-}
-
-function startStudioRefresh() {
-  stopStudioRefresh();
-  studioRefreshTimer = window.setInterval(() => {
-    if (
-      activePage !== pageIds.indexOf("studio")
-      || projectDialog.open
-      || studioPaused
-      || document.hidden
-      || window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    ) return;
-    refreshStudioGallery();
-  }, 5000);
-}
-
-function stopStudioRefresh() {
-  if (studioRefreshTimer) {
-    window.clearInterval(studioRefreshTimer);
-    studioRefreshTimer = null;
-  }
-}
-
-function restartStudioRefresh() {
-  stopStudioRefresh();
-  startStudioRefresh();
 }
 
 function renderPeopleGallery() {
@@ -238,6 +174,7 @@ function renderPeopleGallery() {
     peopleVisibleCount = layout.visible;
     peopleStart = 0;
   }
+  peopleColumns = layout.columns;
   const visibleCount = Math.min(layout.visible, peopleProfiles.length);
   const visible = Array.from({ length: visibleCount }, (_, offset) =>
     (peopleStart + offset) % peopleProfiles.length
@@ -267,7 +204,8 @@ function renderPeopleGallery() {
   }).join("");
   setGridLayout(container, layout, visibleCount);
   document.querySelector(".people-count").textContent =
-    `${peopleProfiles.length} ${peopleProfiles.length === 1 ? "profile" : "profiles"} · rotating`;
+    `${peopleProfiles.length} ${peopleProfiles.length === 1 ? "profile" : "profiles"}${peopleProfiles.length > visibleCount ? " · rotating" : ""}`;
+  document.querySelector("#people-refresh-btn").disabled = peopleProfiles.length <= visibleCount;
   attachPeopleListeners();
   startPeopleRefresh();
 }
@@ -303,6 +241,7 @@ function refreshPeopleGallery() {
 
 function startPeopleRefresh() {
   stopPeopleRefresh();
+  if (peopleProfiles.length <= peopleVisibleCount) return;
   peopleRefreshTimer = window.setInterval(() => {
     if (
       activePage !== pageIds.indexOf("people")
@@ -389,15 +328,21 @@ function formatArea(value) {
 }
 
 function galleryLayout() {
-  if (window.innerWidth <= 560) return { columns: 2, visible: 4, step: 2 };
-  if (window.innerWidth <= 800) return { columns: 3, visible: 6, step: 3 };
-  return { columns: 4, visible: 8, step: 4 };
+  if (window.innerWidth <= 800) return { columns: 1, visible: 3, step: 1 };
+  return { columns: 3, visible: 3, step: 3 };
+}
+
+function studioGalleryLayout() {
+  if (window.innerHeight <= 520) return { columns: 3 };
+  if (window.innerWidth <= 560) return { columns: 2 };
+  if (window.innerWidth <= 800) return { columns: 3 };
+  return { columns: 4 };
 }
 
 function setGridLayout(container, layout, visibleCount) {
   container.style.setProperty("--gallery-columns", String(layout.columns));
   container.style.setProperty("--gallery-rows", String(Math.max(1, Math.ceil(visibleCount / layout.columns))));
-  container.classList.toggle("is-sparse", visibleCount <= layout.columns);
+  container.classList.toggle("is-sparse", visibleCount < layout.columns);
 }
 
 function projectCard(project, index) {
@@ -450,8 +395,9 @@ function renderProjects() {
   });
   galleryProjects = sortProjects(filtered, sortSelect.value);
   const layout = galleryLayout();
-  if (layout.visible !== galleryVisibleCount || galleryStart >= galleryProjects.length) {
+  if (layout.visible !== galleryVisibleCount || layout.columns !== galleryColumns || galleryStart >= galleryProjects.length) {
     galleryVisibleCount = layout.visible;
+    galleryColumns = layout.columns;
     galleryStart = 0;
   }
   const visibleCount = Math.min(layout.visible, galleryProjects.length);
@@ -679,12 +625,12 @@ projectGrid.addEventListener("focusout", () => {
 });
 window.addEventListener("resize", () => {
   const layout = galleryLayout();
-  if (layout.visible !== galleryVisibleCount) resetGallery();
-  if (layout.visible !== studioVisibleCount) {
-    studioStart = 0;
+  if (layout.visible !== galleryVisibleCount || layout.columns !== galleryColumns) resetGallery();
+  const imageLayout = studioGalleryLayout();
+  if (imageLayout.columns !== studioColumns) {
     renderStudioGallery(studioGalleryItems);
   }
-  if (layout.visible !== peopleVisibleCount) {
+  if (layout.visible !== peopleVisibleCount || layout.columns !== peopleColumns) {
     peopleStart = 0;
     renderPeopleGallery();
   }
