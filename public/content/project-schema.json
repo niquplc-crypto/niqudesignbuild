@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "NIQU Project Register",
+  "description": "Structured project record used by the public portfolio, GitHub JSON API, and admin register.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "savedAt", "projects"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "savedAt": { "type": "string", "format": "date-time" },
+    "projects": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/project" }
+    }
+  },
+  "$defs": {
+    "project": {
+      "type": "object",
+      "required": ["id", "title", "category", "status", "gallery", "featured"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "projectNumber": { "type": "string" },
+        "title": { "type": "string", "minLength": 1 },
+        "client": { "type": "string" },
+        "category": { "type": "string" },
+        "buildingType": { "type": "string" },
+        "address": { "type": "string" },
+        "city": { "type": "string" },
+        "region": { "type": "string" },
+        "postalCode": { "type": "string" },
+        "country": { "type": "string" },
+        "coordinates": { "type": "string" },
+        "siteAreaSqm": { "type": ["number", "null"], "minimum": 0 },
+        "grossFloorAreaSqm": { "type": ["number", "null"], "minimum": 0 },
+        "netFloorAreaSqm": { "type": ["number", "null"], "minimum": 0 },
+        "floorsAboveGround": { "type": ["number", "null"], "minimum": 0 },
+        "floorsBelowGround": { "type": ["number", "null"], "minimum": 0 },
+        "constructionCostEstimate": { "type": ["number", "null"], "minimum": 0 },
+        "costCurrency": { "type": "string", "minLength": 3, "maxLength": 3 },
+        "status": { "type": "string" },
+        "stage": { "type": "string" },
+        "startDate": { "type": "string" },
+        "completionDate": { "type": "string" },
+        "durationMonths": { "type": ["number", "null"], "minimum": 0 },
+        "description": { "type": "string" },
+        "scope": { "type": "string" },
+        "leadArchitect": { "type": "string" },
+        "engineer": { "type": "string" },
+        "contractor": { "type": "string" },
+        "procurementMethod": { "type": "string" },
+        "sustainability": { "type": "string" },
+        "cover": { "type": "string" },
+        "gallery": { "type": "array", "items": { "type": "string" } },
+        "featured": { "type": "boolean" },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" },
+        "scale": { "type": "string" },
+        "location": { "type": "string" },
+        "summary": { "type": "string" }
+      }
+    }
+  }
+}

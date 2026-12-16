@@ -1,0 +1,35 @@
+{
+  "assets": {
+    "brandIcon": "https://lvq0qthrpqzsv7zb.public.blob.vercel-storage.com/niqu/media-library/brand/niqu-brand-icon.png"
+  },
+  "settings": {
+    "heroEyebrow": "Design · Build · Ethiopia",
+    "heroTitle": "Home",
+    "heroDescription": "",
+    "heroImage": "https://lvq0qthrpqzsv7zb.public.blob.vercel-storage.com/niqu/media-library/2024/12/3d01-1.jpg",
+    "heroImageAlt": "Architectural visualization of the Awash River Complex",
+    "studioTitle": "Studio",
+    "studioDescription": "",
+    "studioValues": ["Listen first", "Design with care", "Build for belonging"],
+    "studioGallery": [
+      { "url": "https://lvq0qthrpqzsv7zb.public.blob.vercel-storage.com/niqu/media-library/2020/01/bags.jpg", "caption": "Bags" },
+      { "url": "https://lvq0qthrpqzsv7zb.public.blob.vercel-storage.com/niqu/media-library/2020/01/clock.jpg", "caption": "Clock" },
+      { "url": "https://lvq0qthrpqzsv7zb.public.blob.vercel-storage.com/niqu/media-library/2020/01/flowers.jpg", "caption": "Flowers" },
+      { "url": "https://lvq0qthrpqzsv7zb.public.blob.vercel-storage.com/niqu/media-library/2020/01/headphones.jpg", "caption": "Headphones" },
+      { "url": "https://lvq0qthrpqzsv7zb.public.blob.vercel-storage.com/niqu/media-library/2020/01/leaves.jpg", "caption": "Leaves" },
+      { "url": "https://lvq0qthrpqzsv7zb.public.blob.vercel-storage.com/niqu/media-library/2020/01/portrait.jpg", "caption": "Portrait" },
+      { "url": "https://lvq0qthrpqzsv7zb.public.blob.vercel-storage.com/niqu/media-library/2020/01/project-001.jpg", "caption": "Project 001" },
+      { "url": "https://lvq0qthrpqzsv7zb.public.blob.vercel-storage.com/niqu/media-library/2020/01/project-002.jpg", "caption": "Project 002" },
+      { "url": "https://lvq0qthrpqzsv7zb.public.blob.vercel-storage.com/niqu/media-library/2020/01/project-003.jpg", "caption": "Project 003" }
+    ],
+    "contactEmail": "niquplc@gmail.com",
+    "contactPhone": "+251 911 289 217",
+    "contactAddress": "22 Djibuti Street\nAddis Ababa, Ethiopia",
+    "contactFormUrl": "https://docs.google.com/forms/d/e/1FAIpQLSfmxxtV8RewraDUuqI51mXS1Yj-UzI4dK82kX2f4C0oVuBPNw/viewform?usp=sharing&ouid=108350488963498242689"
+  },
+  "staff": [
+    { "id": "bekalu-tadesse", "name": "Bekalu Tadesse", "expertise": "Practicing Professional Architect", "email": "bekalu77@gmail.com", "photo": "https://lvq0qthrpqzsv7zb.public.blob.vercel-storage.com/niqu/media-library/staff/profile-placeholder.svg" },
+    { "id": "yonas-adane", "name": "Yonas Adane", "expertise": "Professional Construction Manager", "email": "", "photo": "https://lvq0qthrpqzsv7zb.public.blob.vercel-storage.com/niqu/media-library/staff/profile-placeholder.svg" },
+    { "id": "bethelehem-abriham", "name": "Bethelehem Abriham", "expertise": "Marketing and Finance Manager", "email": "", "photo": "https://lvq0qthrpqzsv7zb.public.blob.vercel-storage.com/niqu/media-library/staff/profile-placeholder.svg" }
+  ]
+}

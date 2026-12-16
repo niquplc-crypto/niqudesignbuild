@@ -1,0 +1,7 @@
+source/wordpress-exports/
+public/media/
+.env*
+!.env.example
+.vercel/
+node_modules/
+.vercel

@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en" class="admin-shell">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f2eb">
+    <meta name="robots" content="noindex,nofollow">
+    <title>Content manager — NIQU Group</title>
+    <link rel="icon" href="https://lvq0qthrpqzsv7zb.public.blob.vercel-storage.com/niqu/media-library/brand/niqu-brand-icon.png">
+    <link rel="stylesheet" href="/styles.css?v=8">
+    <link rel="stylesheet" href="/admin/admin.css?v=11">
+    <script src="/project-store.js?v=6" defer></script>
+    <script src="/site-content-store.js?v=3" defer></script>
+    <script src="/admin/admin.js?v=8" defer></script>
+  </head>
+  <body class="admin-page">
+    <a class="skip-link" href="#project-list">Skip to project register</a>
+    <header class="admin-header">
+      <a class="admin-brand" href="/" aria-label="NIQU Group home">
+        <img src="https://lvq0qthrpqzsv7zb.public.blob.vercel-storage.com/niqu/media-library/brand/niqu-brand-icon.png" alt="">
+        <span>NIQU GROUP <small>CONTENT ADMIN</small></span>
+      </a>
+      <nav class="admin-nav" aria-label="Admin sections">
+        <a href="#projects-section">Projects</a>
+        <a href="#site-content-section">Site content</a>
+        <a href="#staff-section">Staff</a>
+        <a href="#studio-gallery-section">Studio gallery</a>
+        <a href="#settings-section">Settings</a>
+      </nav>
+      <a class="admin-back-link" href="/">← Back to website</a>
+      <button class="admin-logout" type="button" id="admin-logout" title="Sign out">Sign out</button>
+    </header>
+
+    <div class="admin-login-overlay" id="admin-login-overlay">
+      <div class="admin-login-card">
+        <div class="admin-login-brand">
+          <img src="https://lvq0qthrpqzsv7zb.public.blob.vercel-storage.com/niqu/media-library/brand/niqu-brand-icon.png" alt="">
+          <div>
+            <strong>NIQU GROUP</strong>
+            <span>Content Admin — Sign in</span>
+          </div>
+        </div>
+        <p class="admin-login-hint">Enter the admin password to manage site content.</p>
+        <form id="admin-login-form">
+          <label class="admin-login-field">
+            <span>Password</span>
+            <input name="password" type="password" autocomplete="current-password" required>
+          </label>
+          <p class="admin-login-error" id="admin-login-error" role="alert" hidden>Incorrect password. Try again.</p>
+          <button class="button button-primary" type="submit">Sign in</button>
+        </form>
+        <p class="admin-login-default">Admin access is configured securely through the Vercel environment variables.</p>
+      </div>
+    </div>
+    <main class="admin-main">
+      <section class="admin-section" id="projects-section" aria-labelledby="projects-title">
+      <div class="admin-title-row">
+        <div>
+          <p class="eyebrow"><span class="eyebrow-line"></span> Studio tools</p>
+          <h1 id="projects-title">Project <em>register.</em></h1>
+          <p class="admin-intro">Manage the project portfolio and the content shown on the public website.</p>
+        </div>
+        <button class="button button-primary" type="button" id="add-project">＋ Add project</button>
+      </div>
+      <aside class="local-notice" role="note">
+        <span class="notice-mark" aria-hidden="true">i</span>
+        <p><strong>Live content manager.</strong> Projects, site content and staff profiles are saved in Neon. Uploaded images are stored in public Vercel Blob. Changes publish for all visitors.</p>
+      </aside>
+      <div class="admin-toolbar">
+        <label class="admin-search"><span aria-hidden="true">⌕</span><span class="sr-only">Search register</span><input id="register-search" type="search" placeholder="Search project, client, address, scope…" autocomplete="off"></label>
+        <label class="admin-select">Category
+          <select id="category-filter"><option value="All">All categories</option></select>
+        </label>
+        <label class="admin-select">Sort by
+          <select id="register-sort">
+            <option value="title">Project name A–Z</option>
+            <option value="client">Client A–Z</option>
+            <option value="siteArea">Site area</option>
+            <option value="area">Gross floor area</option>
+            <option value="cost">Cost estimate</option>
+            <option value="status">Status</option>
+            <option value="updatedAt">Recently updated</option>
+          </select>
+        </label>
+        <button class="button button-secondary" type="button" id="export-register">Export backup</button>
+        <button class="button button-secondary" type="button" id="import-register">Import backup</button>
+        <input id="import-file" class="sr-only" type="file" accept=".json,application/json">
+      </div>
+      <p class="register-feedback" id="register-feedback" role="status" aria-live="polite"></p>
+      <div class="register-table-wrap" id="project-list">
+        <table class="register-table">
+          <thead><tr>
+            <th><button type="button" data-sort="title">Project <span>↕</span></button></th>
+            <th><button type="button" data-sort="client">Client <span>↕</span></button></th>
+            <th>Type / status</th>
+            <th><button type="button" data-sort="siteArea">Site m² <span>↕</span></button></th>
+            <th><button type="button" data-sort="area">GFA m² <span>↕</span></button></th>
+            <th><button type="button" data-sort="cost">Cost estimate <span>↕</span></button></th>
+            <th><span class="sr-only">Actions</span></th>
+          </tr></thead>
+          <tbody id="register-body"></tbody>
+        </table>
+        <p class="register-empty" id="register-empty" hidden>No projects match these filters. Add a project or clear the search.</p>
+      </div>
+      <p class="schema-note">Project fields follow the <a href="/content/project-schema.json" target="_blank" rel="noreferrer">NIQU project schema</a>, including site and gross floor area, construction estimate and currency, client, address, scope, stages, team and sustainability notes.</p>
+      </section>
+
+      <section class="admin-section" id="site-content-section" aria-labelledby="site-content-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-line"></span> Public website</p>
+            <h2 id="site-content-title">Site <em>content.</em></h2>
+            <p class="admin-intro">Edit the home and studio copy, hero image, and contact details.</p>
+          </div>
+        </div>
+        <form id="site-content-form">
+          <fieldset class="content-group">
+            <legend>Home page</legend>
+            <div class="content-fields">
+              <label class="content-field">Eyebrow<input name="heroEyebrow" maxlength="120"></label>
+              <label class="content-field content-field-wide">Headline<textarea name="heroTitle" rows="3" maxlength="240" required></textarea><small>Use a new line to create a line break.</small></label>
+              <label class="content-field content-field-wide">Introductory text<textarea name="heroDescription" rows="2" maxlength="300"></textarea></label>
+              <label class="content-field">Hero image URL<input name="heroImage" maxlength="2000" placeholder="https://..."></label>
+              <label class="content-field">Image description<input name="heroImageAlt" maxlength="240"></label>
+              <label class="content-field content-field-wide">Upload a hero image<input id="hero-image-upload" type="file" accept="image/*"><small>Optimized and uploaded to public Vercel Blob.</small></label>
+              <div class="content-image-preview"><img id="hero-image-preview" alt="Hero image preview"><div><span>Hero image preview</span><button class="text-button" type="button" id="clear-hero-image">Remove image</button></div></div>
+            </div>
+          </fieldset>
+          <fieldset class="content-group">
+            <legend>Studio page</legend>
+            <div class="content-fields">
+              <label class="content-field content-field-wide">Studio headline<textarea name="studioTitle" rows="2" maxlength="200" required></textarea></label>
+              <label class="content-field content-field-wide">Studio description<textarea name="studioDescription" rows="4" maxlength="1200"></textarea></label>
+              <label class="content-field">Studio value 1<input name="studioValue1" maxlength="80"></label>
+              <label class="content-field">Studio value 2<input name="studioValue2" maxlength="80"></label>
+              <label class="content-field">Studio value 3<input name="studioValue3" maxlength="80"></label>
+            </div>
+          </fieldset>
+          <fieldset class="content-group">
+            <legend>Contact details</legend>
+            <div class="content-fields">
+              <label class="content-field">Email address<input name="contactEmail" type="email" maxlength="160"></label>
+              <label class="content-field">Phone number<input name="contactPhone" type="tel" maxlength="60"></label>
+              <label class="content-field content-field-wide">Contact address<textarea name="contactAddress" rows="3" maxlength="400"></textarea><small>Use a new line to separate address lines.</small></label>
+              <label class="content-field content-field-wide">Contact form URL (Google Form)<input name="contactFormUrl" type="url" maxlength="2000" placeholder="https://docs.google.com/forms/..."></label>
+            </div>
+          </fieldset>
+          <div class="content-actions">
+            <p class="content-feedback" id="site-content-feedback" role="status" aria-live="polite"></p>
+            <div class="content-backup-actions">
+              <button class="button button-secondary" type="button" id="export-site-content">Export content backup</button>
+              <button class="button button-secondary" type="button" id="import-site-content">Import content backup</button>
+              <input id="content-import-file" class="sr-only" type="file" accept=".json,application/json">
+            </div>
+            <button class="button button-primary" type="submit">Save site content</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="admin-section" id="staff-section" aria-labelledby="staff-title">
+        <div class="section-heading staff-heading">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-line"></span> People behind the practice</p>
+            <h2 id="staff-title">Staff <em>profiles.</em></h2>
+            <p class="admin-intro">Edit names, expertise and photos; add or remove team profiles.</p>
+          </div>
+          <button class="button button-primary" type="button" id="add-staff">＋ Add staff member</button>
+        </div>
+        <p class="content-feedback" id="staff-feedback" role="status" aria-live="polite"></p>
+        <div class="staff-list" id="staff-list" aria-live="polite"></div>
+      </section>
+
+      <section class="admin-section" id="studio-gallery-section" aria-labelledby="studio-gallery-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-line"></span> Studio images</p>
+            <h2 id="studio-gallery-title">Studio <em>gallery.</em></h2>
+            <p class="admin-intro">Add, edit, or remove images shown in the Studio page gallery. Each image can have a caption shown beneath it.</p>
+          </div>
+          <button class="button button-primary" type="button" id="add-studio-image">＋ Add studio image</button>
+        </div>
+        <p class="content-feedback" id="studio-gallery-feedback" role="status" aria-live="polite"></p>
+        <div class="studio-gallery-list" id="studio-gallery-list"></div>
+      </section>
+
+      <section class="admin-section" id="settings-section" aria-labelledby="settings-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-line"></span> Admin settings</p>
+            <h2 id="settings-title">Settings</h2>
+            <p class="admin-intro">Admin credentials are managed in Vercel.</p>
+          </div>
+        </div>
+        <p class="admin-intro">Set <code>ADMIN_PASSWORD</code> and a random <code>ADMIN_SESSION_SECRET</code> in Vercel for Production and Preview. Set <code>DATABASE_URL</code> and the Blob read/write token there as well, then redeploy.</p>
+      </section>
+    </main>
+
+    <dialog class="project-editor" id="project-editor" aria-labelledby="editor-title">
+      <form id="project-form">
+        <header class="editor-header">
+          <div><p class="eyebrow"><span class="eyebrow-line"></span> Project details</p><h2 id="editor-title">Add a project</h2></div>
+          <button class="editor-close" type="button" aria-label="Close editor">×</button>
+        </header>
+        <div class="editor-fields">
+          <label class="field field-wide">Project name *<input name="title" required maxlength="160" autocomplete="off"></label>
+          <label class="field">Project number<input name="projectNumber" maxlength="60"></label>
+          <label class="field">Client / owner<input name="client" maxlength="160"></label>
+          <label class="field">Project type *
+            <select name="category" required>
+              <option>Residential</option><option>Commercial</option><option>Mixed-use</option><option>Civic &amp; culture</option><option>Hospitality</option><option>Education</option><option>Healthcare</option><option>Industrial</option><option>Infrastructure</option><option>Landscape</option><option>Other</option>
+            </select>
+          </label>
+          <label class="field">Building type<input name="buildingType" maxlength="120" placeholder="e.g. Apartment, office, school"></label>
+          <label class="field">Status<input name="status" maxlength="80" placeholder="e.g. In design, completed"></label>
+          <label class="field">Design / delivery stage<input name="stage" maxlength="120" placeholder="e.g. Schematic design, construction"></label>
+          <label class="field field-wide">Street address<input name="address" maxlength="240" autocomplete="street-address"></label>
+          <label class="field">City<input name="city" maxlength="120" autocomplete="address-level2"></label>
+          <label class="field">Region / state<input name="region" maxlength="120" autocomplete="address-level1"></label>
+          <label class="field">Postal code<input name="postalCode" maxlength="32" autocomplete="postal-code"></label>
+          <label class="field">Country<input name="country" maxlength="100" autocomplete="country-name"></label>
+          <label class="field field-wide">Site coordinates<input name="coordinates" maxlength="80" placeholder="Latitude, longitude (optional)"></label>
+          <label class="field">Site area (m²)<input name="siteAreaSqm" type="number" min="0" step="0.01"></label>
+          <label class="field">Gross floor area (m²)<input name="grossFloorAreaSqm" type="number" min="0" step="0.01"></label>
+          <label class="field">Net floor area (m²)<input name="netFloorAreaSqm" type="number" min="0" step="0.01"></label>
+          <label class="field">Floors above ground<input name="floorsAboveGround" type="number" min="0" step="1"></label>
+          <label class="field">Floors below ground<input name="floorsBelowGround" type="number" min="0" step="1"></label>
+          <label class="field">Construction estimate<input name="constructionCostEstimate" type="number" min="0" step="0.01" placeholder="Optional"></label>
+          <label class="field">Currency code<input name="costCurrency" maxlength="3" minlength="3" pattern="[A-Za-z]{3}" placeholder="ETB"></label>
+          <label class="field">Start date<input name="startDate" type="date"></label>
+          <label class="field">Completion date<input name="completionDate" type="date"></label>
+          <label class="field">Duration (months)<input name="durationMonths" type="number" min="0" step="1"></label>
+          <label class="field">Lead architect<input name="leadArchitect" maxlength="160"></label>
+          <label class="field">Engineer / consultant<input name="engineer" maxlength="160"></label>
+          <label class="field">Contractor<input name="contractor" maxlength="160"></label>
+          <label class="field">Procurement method<input name="procurementMethod" maxlength="120" placeholder="e.g. Design–bid–build"></label>
+          <label class="field field-wide">Scope of services<textarea name="scope" rows="3" placeholder="Architecture, structural engineering, supervision…"></textarea></label>
+          <label class="field field-wide">Project description<textarea name="description" rows="4" placeholder="Brief, design approach, key features, outcomes…"></textarea></label>
+          <label class="field field-wide">Sustainability / certifications<textarea name="sustainability" rows="3" placeholder="Strategies, targets or certifications"></textarea></label>
+          <label class="field field-wide">Cover image URL<input name="cover" maxlength="2000" placeholder="https://..."></label>
+          <label class="field field-wide image-upload">Or add a cover image from this device<input id="cover-upload" type="file" accept="image/*"><small>Optimized and uploaded to public Vercel Blob.</small></label>
+          <label class="field field-wide">Gallery image URLs<textarea name="gallery" rows="2" placeholder="https://..."></textarea></label>
+          <label class="field field-checkbox"><input name="featured" type="checkbox"> Feature this project on the website</label>
+        </div>
+        <p class="editor-error" id="editor-error" role="alert" hidden></p>
+        <footer class="editor-actions">
+          <button class="button button-secondary" type="button" id="cancel-edit">Cancel</button>
+          <button class="button button-primary" type="submit">Save project</button>
+        </footer>
+      </form>
+    </dialog>
+    <dialog class="staff-editor" id="staff-editor" aria-labelledby="staff-editor-title">
+      <form id="staff-form">
+        <header class="editor-header">
+          <div><p class="eyebrow"><span class="eyebrow-line"></span> Team profile</p><h2 id="staff-editor-title">Add staff member</h2></div>
+          <button class="editor-close" type="button" id="staff-editor-close" aria-label="Close editor">×</button>
+        </header>
+        <div class="content-fields staff-editor-fields">
+          <label class="content-field">Name<input name="name" maxlength="160" required></label>
+          <label class="content-field">Professional expertise<input name="expertise" maxlength="200" required></label>
+          <label class="content-field content-field-wide">Email address (optional)<input name="email" type="email" maxlength="160"></label>
+          <label class="content-field content-field-wide">Profile image URL<input name="photo" maxlength="2000" placeholder="https://..."></label>
+          <label class="content-field content-field-wide">Upload a profile image<input id="staff-photo-upload" type="file" accept="image/*"><small>Optimized and uploaded to public Vercel Blob.</small></label>
+          <div class="content-image-preview"><img id="staff-image-preview" alt="Staff profile image preview"><div><span>Profile image preview</span><button class="text-button" type="button" id="clear-staff-image">Remove image</button></div></div>
+        </div>
+        <p class="editor-error" id="staff-editor-error" role="alert" hidden></p>
+        <footer class="editor-actions">
+          <button class="button button-secondary" type="button" id="cancel-staff-edit">Cancel</button>
+          <button class="button button-primary" type="submit">Save staff profile</button>
+        </footer>
+      </form>
+    </dialog>
+
+    <dialog class="studio-image-editor" id="studio-image-editor" aria-labelledby="studio-image-editor-title">
+      <form id="studio-image-form">
+        <header class="editor-header">
+          <div><p class="eyebrow"><span class="eyebrow-line"></span> Studio image</p><h2 id="studio-image-editor-title">Add studio image</h2></div>
+          <button class="editor-close" type="button" id="studio-image-editor-close" aria-label="Close editor">×</button>
+        </header>
+        <div class="content-fields">
+          <label class="content-field content-field-wide">Image URL<input name="studioImageUrl" maxlength="2000" placeholder="https://..." required></label>
+          <label class="content-field content-field-wide">Caption (shown under image)<input name="studioImageCaption" maxlength="120" placeholder="e.g. Office interior"></label>
+        </div>
+        <p class="editor-error" id="studio-image-editor-error" role="alert" hidden></p>
+        <footer class="editor-actions">
+          <button class="button button-secondary" type="button" id="cancel-studio-image-edit">Cancel</button>
+          <button class="button button-primary" type="submit">Save image</button>
+        </footer>
+      </form>
+    </dialog>
+  </body>
+</html>
