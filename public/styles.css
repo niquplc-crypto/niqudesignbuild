@@ -1889,9 +1889,20 @@ body { height: 100dvh; }
   .project-detail-facts dt, .project-detail-facts dd { font-size: 6px; }
 }
 
-body:not(.is-home-page) .work-view > .view-heading,
-body:not(.is-home-page) .studio-view > .view-heading {
+body:not(.is-home-page) .page-frame > .page-view > .view-heading {
   padding-left: max(0px, calc(58px - 4vw));
+}
+
+@media (max-width: 560px) {
+  body:not(.is-home-page) .contact-view {
+    padding-top: max(58px, 10vh);
+    justify-content: flex-start;
+  }
+
+  body:not(.is-home-page) .contact-view .contact-title {
+    margin-top: 0;
+    margin-bottom: clamp(18px, 3vh, 28px);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

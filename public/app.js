@@ -27,6 +27,10 @@ let projectPreviewTimer = null;
 let projectLongPressTimer = null;
 let projectLongPressStart = null;
 let projectLongPressActivated = false;
+let projectWheelGestureActive = false;
+let projectWheelGestureDirection = 0;
+let projectWheelGestureTimer = null;
+let projectTouchStart = null;
 let activePage = 0;
 let wheelGestureTimer = null;
 let wheelGestureActive = false;
@@ -538,10 +542,11 @@ function showProjectImage(index) {
   });
 }
 
-function advanceGallery() {
+function advanceGallery(direction = 1) {
   if (galleryProjects.length <= 1) return;
   const currentIndex = galleryProjects.findIndex((project) => project.id === selectedProjectId);
-  const nextProject = galleryProjects[(currentIndex + 1) % galleryProjects.length];
+  const nextIndex = (currentIndex + direction + galleryProjects.length) % galleryProjects.length;
+  const nextProject = galleryProjects[nextIndex];
   if (nextProject) selectProject(nextProject.id);
 }
 
@@ -702,6 +707,51 @@ workLayout.addEventListener("focusout", () => {
     if (!galleryPaused) restartGalleryTimer();
   }, 0);
 });
+workLayout.addEventListener("wheel", (event) => {
+  if (
+    activePage !== pageIds.indexOf("work")
+    || projectDialog.open
+    || Math.abs(event.deltaY) <= 8
+    || Math.abs(event.deltaX) > Math.abs(event.deltaY)
+  ) return;
+  event.preventDefault();
+  const direction = event.deltaY > 0 ? 1 : -1;
+  if (projectWheelGestureActive && direction === projectWheelGestureDirection) {
+    window.clearTimeout(projectWheelGestureTimer);
+    projectWheelGestureTimer = window.setTimeout(() => {
+      projectWheelGestureActive = false;
+      projectWheelGestureDirection = 0;
+    }, 450);
+    return;
+  }
+  projectWheelGestureActive = true;
+  projectWheelGestureDirection = direction;
+  advanceGallery(direction);
+  projectWheelGestureTimer = window.setTimeout(() => {
+    projectWheelGestureActive = false;
+    projectWheelGestureDirection = 0;
+  }, 450);
+}, { passive: false });
+workLayout.addEventListener("touchstart", (event) => {
+  if (
+    activePage !== pageIds.indexOf("work")
+    || event.target.closest(".project-detail-thumbnails")
+    || !event.touches[0]
+  ) return;
+  projectTouchStart = { x: event.touches[0].clientX, y: event.touches[0].clientY };
+}, { passive: true });
+workLayout.addEventListener("touchend", (event) => {
+  if (!projectTouchStart || !event.changedTouches[0]) return;
+  const deltaY = projectTouchStart.y - event.changedTouches[0].clientY;
+  const deltaX = projectTouchStart.x - event.changedTouches[0].clientX;
+  projectTouchStart = null;
+  if (Math.abs(deltaY) > 45 && Math.abs(deltaY) > Math.abs(deltaX)) {
+    advanceGallery(deltaY > 0 ? 1 : -1);
+  }
+}, { passive: true });
+workLayout.addEventListener("touchcancel", () => {
+  projectTouchStart = null;
+}, { passive: true });
 projectSelector.addEventListener("click", (event) => {
   const button = event.target.closest("[data-project-id]");
   if (button) {
