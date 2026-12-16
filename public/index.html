@@ -3,14 +3,14 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#f5f2eb">
+    <meta name="theme-color" content="#1d2321">
     <meta name="description" content="NIQU Design and Build — thoughtful places for people, communities and everyday life in Ethiopia.">
     <title>NIQU Design and Build — Designed for life</title>
     <link rel="icon" href="https://lvq0qthrpqzsv7zb.public.blob.vercel-storage.com/niqu/media-library/brand/niqu-brand-icon.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/styles.css?v=15">
+    <link rel="stylesheet" href="/styles.css?v=18">
     <script src="/project-store.js?v=6" defer></script>
     <script src="/site-content-store.js?v=3" defer></script>
     <script src="/app.js?v=13" defer></script>
@@ -27,6 +27,7 @@
       </button>
       <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
         <a href="#work">Selected Works</a>
+        <a href="#services">Services</a>
         <a href="#studio">Studio</a>
         <a href="#people">People</a>
         <a class="nav-contact" href="#contact">Contact <span aria-hidden="true">↗</span></a>
@@ -48,10 +49,18 @@
         <div class="hero-stamp" aria-hidden="true"><img src="https://lvq0qthrpqzsv7zb.public.blob.vercel-storage.com/niqu/media-library/brand/niqu-brand-icon.png" alt=""><span>DESIGN<br>AND BUILD</span></div>
         <div class="hero-note">Addis Ababa · Ethiopia</div>
         <nav class="home-shortcuts" id="home-shortcuts" aria-label="Explore pages" hidden>
-          <a class="home-shortcut" href="#work"><span class="home-shortcut-index">01</span><span class="home-shortcut-label">Selected Works</span><span aria-hidden="true">↗</span></a>
-          <a class="home-shortcut" href="#studio"><span class="home-shortcut-index">02</span><span class="home-shortcut-label">Studio</span><span aria-hidden="true">↗</span></a>
-          <a class="home-shortcut" href="#people"><span class="home-shortcut-index">03</span><span class="home-shortcut-label">People</span><span aria-hidden="true">↗</span></a>
-          <a class="home-shortcut" href="#contact"><span class="home-shortcut-index">04</span><span class="home-shortcut-label">Contact</span><span aria-hidden="true">↗</span></a>
+          <div class="home-shortcuts-heading">
+            <p class="eyebrow eyebrow-light"><span class="eyebrow-line"></span> Explore NIQU</p>
+            <h2>Where would you like to go?</h2>
+            <p>Choose a page to explore.</p>
+          </div>
+          <div class="home-shortcuts-grid">
+            <a class="home-shortcut" href="#work"><span class="home-shortcut-index">01</span><strong>Selected Works</strong><span class="home-shortcut-detail">Projects and places</span><span class="home-shortcut-arrow" aria-hidden="true">↗</span></a>
+            <a class="home-shortcut" href="#services"><span class="home-shortcut-index">02</span><strong>Services</strong><span class="home-shortcut-detail">How we help</span><span class="home-shortcut-arrow" aria-hidden="true">↗</span></a>
+            <a class="home-shortcut" href="#studio"><span class="home-shortcut-index">03</span><strong>Studio</strong><span class="home-shortcut-detail">Our approach</span><span class="home-shortcut-arrow" aria-hidden="true">↗</span></a>
+            <a class="home-shortcut" href="#people"><span class="home-shortcut-index">04</span><strong>People</strong><span class="home-shortcut-detail">Meet the team</span><span class="home-shortcut-arrow" aria-hidden="true">↗</span></a>
+            <a class="home-shortcut" href="#contact"><span class="home-shortcut-index">05</span><strong>Contact</strong><span class="home-shortcut-detail">Start a conversation</span><span class="home-shortcut-arrow" aria-hidden="true">↗</span></a>
+          </div>
         </nav>
       </section>
 
@@ -86,6 +95,47 @@
         </div>
         <div class="project-grid" id="project-grid" role="list" aria-label="Selected project gallery" aria-describedby="gallery-hint" aria-live="off"></div>
         <p class="sr-only" id="gallery-hint">The gallery rotates every five seconds. Select a project thumbnail to open its details.</p>
+      </section>
+
+      <section class="page-view services-view" id="services" aria-label="Our Services" hidden>
+        <div class="view-heading">
+          <div><p class="eyebrow"><span class="eyebrow-line"></span> What we do</p><h2>Our Services</h2></div>
+          <p class="view-aside">From first concept through construction.</p>
+        </div>
+        <div class="services-grid">
+          <article class="service-card service-card--design">
+            <span class="service-card-index">01 / Design</span>
+            <h3>Design</h3>
+            <p class="service-card-description">Architectural design from early concept through design development.</p>
+            <ul class="service-list">
+              <li>Concept design</li>
+              <li>Design development</li>
+              <li>Detailed drawings</li>
+            </ul>
+          </article>
+          <article class="service-card service-card--consultation">
+            <span class="service-card-index">02 / Technical guidance</span>
+            <h3>Consultation &amp; Supervision</h3>
+            <p class="service-card-description">On-site guidance to solve project-specific technical challenges.</p>
+            <ul class="service-list">
+              <li>Quantity surveying</li>
+              <li>In-person consultations</li>
+              <li>Site supervision</li>
+              <li>Detailed drawings</li>
+              <li>MEP &amp; structural advice</li>
+            </ul>
+          </article>
+          <article class="service-card service-card--construction">
+            <span class="service-card-index">03 / Construction</span>
+            <h3>Construction</h3>
+            <p class="service-card-description">Full construction or selected subcontracted work packages.</p>
+            <ul class="service-list">
+              <li>Full construction</li>
+              <li>Subcontracting</li>
+              <li>Site coordination</li>
+            </ul>
+          </article>
+        </div>
       </section>
 
       <section class="page-view studio-view" id="studio" aria-label="Studio gallery" hidden>
@@ -127,7 +177,7 @@
       <p class="site-content-error" id="site-content-error" role="alert" hidden></p>
       <nav class="page-dock" aria-label="Page navigation">
         <button class="dock-arrow" id="page-prev" type="button" aria-label="Previous page">←</button>
-        <div class="page-indicator"><span id="page-current">01</span><i></i><span>05</span></div>
+        <div class="page-indicator"><span id="page-current">01</span><i></i><span>06</span></div>
         <button class="dock-arrow" id="page-next" type="button" aria-label="Next page">→</button>
       </nav>
     </main>

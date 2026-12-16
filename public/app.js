@@ -10,6 +10,7 @@ const menuToggle = document.querySelector(".menu-toggle");
 const navigation = document.querySelector(".primary-nav");
 const pageSections = [...document.querySelectorAll(".page-view")];
 const pageIds = pageSections.map((section) => section.id);
+const homeView = pageSections.find((section) => section.id === "home");
 const pageCurrent = document.querySelector("#page-current");
 const pagePrev = document.querySelector("#page-prev");
 const pageNext = document.querySelector("#page-next");
@@ -21,7 +22,8 @@ let galleryVisibleCount = 0;
 let galleryPaused = false;
 let galleryTimer = null;
 let activePage = 0;
-let homeShortcutsTimer = null;
+let wheelGestureTimer = null;
+let wheelGestureActive = false;
 let homeTouchStartY = null;
 
 function escapeHtml(value) {
@@ -539,23 +541,29 @@ function navigateToPage(id, updateHistory = true) {
   if (id === "work") restartGalleryTimer();
 }
 
-function showHomeShortcuts() {
-  if (activePage !== 0 || !homeShortcuts) return;
-  window.clearTimeout(homeShortcutsTimer);
-  homeShortcuts.hidden = false;
-  homeShortcuts.classList.add("is-visible");
-  homeShortcutsTimer = window.setTimeout(hideHomeShortcuts, 9000);
+function toggleHomeShortcuts() {
+  if (activePage !== 0 || !homeShortcuts || !homeView) return;
+  const isOpening = homeShortcuts.hidden;
+  homeShortcuts.hidden = !isOpening;
+  homeShortcuts.classList.toggle("is-visible", isOpening);
+  homeView.classList.toggle("is-exploring", isOpening);
 }
 
 function hideHomeShortcuts() {
-  window.clearTimeout(homeShortcutsTimer);
-  homeShortcutsTimer = null;
-  homeShortcuts.classList.remove("is-visible");
+  if (!homeShortcuts || !homeView) return;
   homeShortcuts.hidden = true;
+  homeShortcuts.classList.remove("is-visible");
+  homeView.classList.remove("is-exploring");
 }
 
 window.addEventListener("wheel", (event) => {
-  if (Math.abs(event.deltaY) > 8) showHomeShortcuts();
+  if (activePage !== 0 || Math.abs(event.deltaY) <= 8) return;
+  if (!wheelGestureActive) toggleHomeShortcuts();
+  wheelGestureActive = true;
+  window.clearTimeout(wheelGestureTimer);
+  wheelGestureTimer = window.setTimeout(() => {
+    wheelGestureActive = false;
+  }, 500);
 }, { passive: true });
 
 window.addEventListener("touchstart", (event) => {
@@ -567,13 +575,23 @@ window.addEventListener("touchmove", (event) => {
   if (homeTouchStartY === null || activePage !== 0 || !Number.isFinite(currentY)) return;
   if (Math.abs(homeTouchStartY - currentY) > 24) {
     homeTouchStartY = null;
-    showHomeShortcuts();
+    toggleHomeShortcuts();
   }
 }, { passive: true });
 
 window.addEventListener("touchend", () => {
   homeTouchStartY = null;
 }, { passive: true });
+
+homeView?.addEventListener("click", (event) => {
+  if (homeView.classList.contains("is-exploring") && !homeShortcuts.contains(event.target)) {
+    hideHomeShortcuts();
+  }
+});
+
+window.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && homeShortcuts && !homeShortcuts.hidden) hideHomeShortcuts();
+});
 
 document.addEventListener("click", (event) => {
   const link = event.target.closest('a[href^="#"]');
