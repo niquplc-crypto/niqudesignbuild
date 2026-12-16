@@ -34,16 +34,15 @@ The site-content editor manages the home headline and intro, hero image, studio 
 
 ## Content storage and admin setup
 
-Projects and site content are JSON files committed to this GitHub repository. The public site reads the JSON bundled with its deployment. Authenticated admin saves commit updated JSON through the GitHub Contents API; Vercel then deploys the new commit.
+Projects and site content are JSON documents stored in Vercel Blob. The checked-in JSON files provide the initial fallback; authenticated admin saves update Blob directly and are available immediately, without a GitHub commit or redeploy.
 
 Configure these Vercel environment variables:
 
 - `ADMIN_PASSWORD` and `ADMIN_SESSION_SECRET` for password-protected admin sessions.
-- `GITHUB_CONTENT_TOKEN`, a fine-grained token limited to this repository with **Contents: Read and write** permission.
-- `GITHUB_CONTENT_REPOSITORY` and `GITHUB_CONTENT_BRANCH` for the JSON repository and branch.
-- `NIQUDB_STORE_ID` or `BLOB_READ_WRITE_TOKEN` for server-side Blob uploads.
+- `BLOB_READ_WRITE_TOKEN` for server-side Blob uploads and content storage.
+- `NIQUDB_STORE_ID` optionally identifies the Blob store.
 
-Never commit or share the token. If direct commits to the configured branch are blocked by branch protection, admin saves will report an error.
+Keep tokens in Vercel environment variables or the ignored local `.env.local` file. Never commit or share token values.
 
 ## Content notes
 

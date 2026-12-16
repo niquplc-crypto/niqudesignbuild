@@ -209,7 +209,7 @@ function renderTable() {
       <td><div class="row-actions"><button type="button" data-edit="${escapeHtml(project.id)}">Edit</button><button type="button" class="delete-project" data-delete="${escapeHtml(project.id)}">Delete</button></div></td>
     </tr>`).join("");
   emptyMessage.hidden = visible.length > 0;
-  feedback.textContent = `${visible.length} of ${projects.length} projects · JSON in GitHub`;
+  feedback.textContent = `${visible.length} of ${projects.length} projects · JSON in Vercel Blob`;
 }
 
 function showFeedback(message, isError = false) {
@@ -226,7 +226,7 @@ async function saveProjects(message) {
     return true;
   } catch (error) {
     console.error(error);
-    showFeedback(`Could not save your change to GitHub: ${error.message}`, true);
+    showFeedback(`Could not save your change to Vercel Blob: ${error.message}`, true);
     return false;
   }
 }
@@ -387,7 +387,7 @@ async function saveSiteData(settings, profiles, feedbackTarget, successMessage) 
     return true;
   } catch (error) {
     console.error(error);
-    setSiteFeedback(feedbackTarget, `Could not save site content to GitHub: ${error.message}`, true);
+    setSiteFeedback(feedbackTarget, `Could not save site content to Vercel Blob: ${error.message}`, true);
     return false;
   }
 }
@@ -429,7 +429,7 @@ function importSiteContentBackup(file) {
         throw new TypeError("The backup contains duplicate staff profile IDs.");
       }
       if (!window.confirm(`Replace the site content and ${staffProfiles.length} staff profiles with the backup?`)) return;
-      if (await saveSiteData(settings, profiles, siteContentFeedback, "Site content and staff backup committed to GitHub.")) {
+      if (await saveSiteData(settings, profiles, siteContentFeedback, "Site content and staff backup saved to Vercel Blob.")) {
         setSiteFeedback(staffFeedback, `Imported ${profiles.length} staff profiles.`);
       }
     } catch (error) {
@@ -648,7 +648,7 @@ siteContentForm.addEventListener("submit", async (event) => {
   event.preventDefault();
   if (!siteDataReady || !siteContentForm.reportValidity()) return;
   const settings = window.SiteContentStore.normalizeSettings(readSiteSettings());
-  await saveSiteData(settings, staffProfiles, siteContentFeedback, "Site content committed to GitHub.");
+  await saveSiteData(settings, staffProfiles, siteContentFeedback, "Site content saved to Vercel Blob.");
 });
 
 heroImageField.addEventListener("input", () => {
@@ -806,7 +806,7 @@ window.SiteContentStore.load()
     document.querySelector("#import-site-content").disabled = false;
     document.querySelector("#add-studio-image").disabled = false;
     if (source === "starter") {
-      setSiteFeedback(siteContentFeedback, "Repository content is active. Saving changes will commit JSON to GitHub.");
+      setSiteFeedback(siteContentFeedback, "Checked-in content is active. Saving changes will store JSON in Vercel Blob.");
       setSiteFeedback(staffFeedback, `${staffProfiles.length} starter profiles loaded.`);
     }
   })
@@ -904,7 +904,7 @@ window.ProjectStore.load()
     document.querySelector("#export-register").disabled = false;
     document.querySelector("#import-register").disabled = false;
     if (source === "starter") {
-      showFeedback("Repository register is active. Saving changes will commit JSON to GitHub.");
+      showFeedback("Checked-in project data is active. Saving changes will store JSON in Vercel Blob.");
     }
     renderTable();
   })

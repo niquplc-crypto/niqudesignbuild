@@ -1,14 +1,9 @@
 import seedProjects from "../public/content/projects.json" with { type: "json" };
-import { hasAdminSession, requireAdmin } from "./_lib/auth.js";
-import {
-  GitHubContentError,
-  isGitHubContentConfigured,
-  readGitHubJson,
-  writeGitHubJson,
-} from "./_lib/github-content.js";
+import { requireAdmin } from "./_lib/auth.js";
+import { BlobContentError, readBlobJson, writeBlobJson } from "./_lib/blob-content.js";
 import { isSameOrigin, methodNotAllowed, readJson, sendJson } from "./_lib/http.js";
 
-const PROJECTS_FILE = "public/content/projects.json";
+const PROJECTS_FILE = "projects.json";
 
 export default async function handler(request, response) {
   if (request.method === "GET") return getProjects(request, response);
@@ -18,16 +13,15 @@ export default async function handler(request, response) {
 
 async function getProjects(request, response) {
   try {
-    const fromGitHub = hasAdminSession(request) && isGitHubContentConfigured();
-    const projects = fromGitHub ? await readGitHubJson(PROJECTS_FILE) : seedProjects;
+    const { value: projects, source } = await readBlobJson(PROJECTS_FILE, seedProjects);
     return sendJson(response, 200, {
       projects,
-      source: fromGitHub ? "github" : "repository",
+      source,
     });
   } catch (error) {
     console.error("Project load failed:", error);
-    const status = error instanceof GitHubContentError ? error.status : 502;
-    return sendJson(response, status, { error: error.message || "Could not load projects from GitHub." });
+    const status = error instanceof BlobContentError ? error.status : 502;
+    return sendJson(response, status, { error: error.message || "Could not load projects from Vercel Blob." });
   }
 }
 
@@ -52,14 +46,14 @@ async function updateProjects(request, response) {
       ids.add(project.id);
     }
 
-    await writeGitHubJson(PROJECTS_FILE, body.projects, "Update project register from admin");
-    return sendJson(response, 200, { projects: body.projects, source: "github" });
+    await writeBlobJson(PROJECTS_FILE, body.projects);
+    return sendJson(response, 200, { projects: body.projects, source: "blob" });
   } catch (error) {
     if (error instanceof RangeError || error instanceof SyntaxError) {
       return sendJson(response, 400, { error: "Invalid project update." });
     }
     console.error("Project save failed:", error);
-    const status = error instanceof GitHubContentError ? error.status : 502;
-    return sendJson(response, status, { error: error.message || "Could not save projects to GitHub." });
+    const status = error instanceof BlobContentError ? error.status : 502;
+    return sendJson(response, status, { error: error.message || "Could not save projects to Vercel Blob." });
   }
 }
