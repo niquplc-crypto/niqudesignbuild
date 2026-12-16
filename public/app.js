@@ -1,4 +1,7 @@
-const projectGrid = document.querySelector("#project-grid");
+const projectSelector = document.querySelector("#project-selector");
+const projectSliderPreview = document.querySelector("#project-slider-preview");
+const projectDetail = document.querySelector("#project-detail");
+const workLayout = document.querySelector(".work-layout");
 const projectDialog = document.querySelector("#project-dialog");
 const dialogContent = document.querySelector("#dialog-content");
 const projectCount = document.querySelector(".project-count");
@@ -17,11 +20,13 @@ const pageNext = document.querySelector("#page-next");
 const homeShortcuts = document.querySelector("#home-shortcuts");
 let projects = [];
 let galleryProjects = [];
-let galleryStart = 0;
-let galleryVisibleCount = 0;
-let galleryColumns = 0;
+let selectedProjectId = "";
 let galleryPaused = false;
 let galleryTimer = null;
+let projectPreviewTimer = null;
+let projectLongPressTimer = null;
+let projectLongPressStart = null;
+let projectLongPressActivated = false;
 let activePage = 0;
 let wheelGestureTimer = null;
 let wheelGestureActive = false;
@@ -72,7 +77,11 @@ function renderSiteContent(settings) {
     link.textContent = email;
     link.href = formUrl ? formUrl : (email ? `mailto:${email}` : "#contact");
   });
-  document.querySelector("#contact-title").href = formUrl ? formUrl : (email ? `mailto:${email}` : "#contact");
+  if (formUrl) {
+    document.querySelectorAll(".project-inquiry-button").forEach((link) => {
+      link.href = formUrl;
+    });
+  }
   const phone = settings.contactPhone.trim();
   const phoneLink = document.querySelector("#contact-phone");
   phoneLink.textContent = phone;
@@ -267,37 +276,28 @@ function restartPeopleRefresh() {
 }
 
 function openStudioImage(index) {
-  if (!studioGalleryItems.length) return;
-  const cover = studioGalleryItems[index].url;
+  const item = studioGalleryItems[index];
+  if (!item) return;
   const dialogContent = document.querySelector("#dialog-content");
-  const galleryHtml = studioGalleryItems.map((item, i) => `
-    <img src="${escapeHtml(mediaUrl(item.url))}" alt="${escapeHtml(item.caption || `Studio image ${i + 1}`)}" loading="lazy" decoding="async" style="${i === index ? 'border: 3px solid var(--copper);' : ''}">
-  `).join("");
   dialogContent.innerHTML = `
-    <div class="dialog-media" style="display: grid; grid-template-columns: 1fr; gap: 0;">
-      <div style="position: relative; height: 60vh; overflow: hidden; background: #e8e5d7; display: flex; align-items: center; justify-content: center;">
-        <img src="${escapeHtml(mediaUrl(cover))}" alt="${escapeHtml(studioGalleryItems[index].caption || `Studio image ${index + 1}`)}" style="width: 100%; height: 100%; object-fit: cover; display: block;">
-        <button class="dialog-float-close" type="button" aria-label="Close gallery view">✕</button>
-      </div>
-      <div class="dialog-gallery" style="grid-template-columns: repeat(5, 1fr); gap: 6px; padding: 12px; background: var(--paper);">
-        ${galleryHtml}
-      </div>
-    </div>
-    <div class="dialog-copy" style="padding: 0;">
-      <p class="eyebrow" style="font-size: 8px;"><span class="eyebrow-line"></span> NIQU Studio Gallery</p>
+    <div class="studio-image-viewer">
+      <img src="${escapeHtml(mediaUrl(item.url))}" alt="${escapeHtml(item.caption || `Studio image ${index + 1}`)}">
     </div>
   `;
-  const closeBtn = dialogContent.querySelector(".dialog-float-close");
-  closeBtn.addEventListener("click", () => projectDialog.close());
+  const image = dialogContent.querySelector("img");
+  projectDialog.style.width = "";
+  projectDialog.style.height = "";
   projectDialog.showModal();
-  dialogContent.querySelectorAll(".dialog-gallery img").forEach((thumb, i) => {
-    thumb.addEventListener("click", () => {
-      const main = dialogContent.querySelector("div:first-child img");
-      main.src = mediaUrl(studioGalleryItems[i].url);
-      dialogContent.querySelectorAll(".dialog-gallery img").forEach((t) => t.style.border = "none");
-      thumb.style.border = "3px solid var(--copper)";
-    });
-  });
+  const fitImage = () => {
+    if (!image.naturalWidth || !image.naturalHeight) return;
+    const maxWidth = Math.min(window.innerWidth * 0.84, 1120);
+    const maxHeight = Math.min(window.innerHeight * 0.78, 760);
+    const scale = Math.min(1, maxWidth / image.naturalWidth, maxHeight / image.naturalHeight);
+    projectDialog.style.width = `${Math.round(image.naturalWidth * scale)}px`;
+    projectDialog.style.height = `${Math.round(image.naturalHeight * scale)}px`;
+  };
+  image.addEventListener("load", fitImage, { once: true });
+  if (image.complete) fitImage();
 }
 
 function renderStaff(staff) {
@@ -345,29 +345,6 @@ function setGridLayout(container, layout, visibleCount) {
   container.classList.toggle("is-sparse", visibleCount < layout.columns);
 }
 
-function projectCard(project, index) {
-  const image = project.cover
-    ? `<img src="${escapeHtml(mediaUrl(project.cover))}" alt="${escapeHtml(project.title)}" loading="lazy" decoding="async">`
-    : `<div class="project-placeholder" aria-hidden="true"><span>NIQU<br>STUDIO</span><i></i></div>`;
-  const metadata = [project.category, project.client].filter(Boolean).join(" · ");
-  const location = projectAddress(project) || project.location || "";
-  const scale = project.scale
-    || (project.grossFloorAreaSqm ? `GFA ${formatArea(project.grossFloorAreaSqm)}` : project.buildingType)
-    || project.status;
-
-  return `
-    <article class="project-card" role="listitem" style="--gallery-index:${index}">
-      <button class="project-open" type="button" data-project-id="${escapeHtml(project.id)}" aria-label="View ${escapeHtml(project.title)} project">
-        <span class="project-image">${image}<span class="project-arrow" aria-hidden="true">↗</span></span>
-        <span class="project-info">
-          <span class="project-meta"><span>${escapeHtml(metadata)}</span><span>${escapeHtml(location)}</span></span>
-          <span class="project-title">${escapeHtml(project.title)}</span>
-          <span class="project-scale">${escapeHtml(scale)}</span>
-        </span>
-      </button>
-    </article>`;
-}
-
 function sortProjects(items, sortBy) {
   const copy = [...items];
   if (sortBy === "title") return copy.sort((a, b) => a.title.localeCompare(b.title));
@@ -394,27 +371,178 @@ function renderProjects() {
     return searchable.includes(search);
   });
   galleryProjects = sortProjects(filtered, sortSelect.value);
-  const layout = galleryLayout();
-  if (layout.visible !== galleryVisibleCount || layout.columns !== galleryColumns || galleryStart >= galleryProjects.length) {
-    galleryVisibleCount = layout.visible;
-    galleryColumns = layout.columns;
-    galleryStart = 0;
+  const previousProjectId = selectedProjectId;
+  if (!galleryProjects.some((project) => project.id === selectedProjectId)) {
+    selectedProjectId = galleryProjects[0]?.id || "";
   }
-  const visibleCount = Math.min(layout.visible, galleryProjects.length);
-  const visible = Array.from({ length: visibleCount }, (_, index) => galleryProjects[(galleryStart + index) % galleryProjects.length]);
-  projectGrid.innerHTML = visible.length
-    ? visible.map(projectCard).join("")
-    : `<p class="load-error">No projects match your search.</p>`;
-  setGridLayout(projectGrid, layout, visibleCount);
-  projectCount.textContent = `${galleryProjects.length} ${galleryProjects.length === 1 ? "project" : "projects"}${galleryProjects.length > layout.visible ? " · rotating" : ""}`;
-  galleryShuffle.disabled = galleryProjects.length <= layout.visible;
+  if (selectedProjectId !== previousProjectId) selectedProjectImage = 0;
+  projectCount.textContent = `${galleryProjects.length} ${galleryProjects.length === 1 ? "project" : "projects"}`;
+  galleryShuffle.disabled = galleryProjects.length <= 1;
+  renderProjectSelector();
+  renderProjectDetail();
+}
+
+function renderProjectSelector() {
+  projectSelector.innerHTML = galleryProjects.length
+    ? galleryProjects.map((project, index) => {
+        const selected = project.id === selectedProjectId;
+        const cover = project.cover
+          ? `<img src="${escapeHtml(mediaUrl(project.cover))}" alt="" loading="lazy" decoding="async">`
+          : "";
+        return `
+          <button class="project-slider-item${selected ? " is-active" : ""}" type="button"
+            data-project-id="${escapeHtml(project.id)}" aria-label="${escapeHtml(project.title)} — ${escapeHtml(project.category)} · ${escapeHtml(project.status)}"
+            aria-pressed="${selected}">
+            <span class="project-slider-index">${String(index + 1).padStart(2, "0")}</span>
+            <span class="project-slider-thumb">${cover}</span>
+            <span class="project-slider-copy">
+              <span class="project-slider-name">${escapeHtml(project.title)}</span>
+              <span class="project-slider-meta">${escapeHtml(project.category)} · ${escapeHtml(project.status)}</span>
+            </span>
+            <span class="project-slider-marker" aria-hidden="true"></span>
+          </button>`;
+      }).join("")
+    : '<p class="load-error">No projects match your search.</p>';
+  closeProjectPreview();
+}
+
+function showProjectPreview(button) {
+  const project = galleryProjects.find((item) => item.id === button.dataset.projectId);
+  if (!project) return;
+  window.clearTimeout(projectPreviewTimer);
+  const image = project.cover
+    ? `<img src="${escapeHtml(mediaUrl(project.cover))}" alt="" decoding="async">`
+    : '<span class="project-slider-preview-placeholder" aria-hidden="true">NIQU</span>';
+  projectSliderPreview.innerHTML = `
+    ${image}
+    <span class="project-slider-preview-copy">
+      <strong>${escapeHtml(project.title)}</strong>
+      <span>${escapeHtml(project.category)} · ${escapeHtml(project.status)}</span>
+    </span>`;
+  projectSliderPreview.hidden = false;
+  projectSliderPreview.setAttribute("aria-hidden", "false");
+  const buttonRect = button.getBoundingClientRect();
+  const previewRect = projectSliderPreview.getBoundingClientRect();
+  const left = Math.max(8, Math.min(buttonRect.right + 12, window.innerWidth - previewRect.width - 8));
+  const top = Math.max(8, Math.min(buttonRect.top + (buttonRect.height - previewRect.height) / 2, window.innerHeight - previewRect.height - 8));
+  projectSliderPreview.style.left = `${left}px`;
+  projectSliderPreview.style.top = `${top}px`;
+}
+
+function closeProjectPreview(delay = 0) {
+  window.clearTimeout(projectPreviewTimer);
+  projectPreviewTimer = window.setTimeout(() => {
+    projectSliderPreview.hidden = true;
+    projectSliderPreview.setAttribute("aria-hidden", "true");
+  }, delay);
+}
+
+function updateProjectSelection() {
+  const buttons = [...projectSelector.querySelectorAll("[data-project-id]")];
+  const selectedButton = buttons.find((button) => button.dataset.projectId === selectedProjectId);
+  buttons.forEach((button) => {
+    const selected = button === selectedButton;
+    button.classList.toggle("is-active", selected);
+    button.setAttribute("aria-pressed", String(selected));
+  });
+  selectedButton?.scrollIntoView({ block: "nearest" });
+}
+
+function renderProjectDetail() {
+  const project = galleryProjects.find((item) => item.id === selectedProjectId);
+  if (!project) {
+    projectDetail.innerHTML = "";
+    return;
+  }
+  const images = [...new Set([project.cover, ...project.gallery].filter(Boolean).map(mediaUrl))];
+  const image = images.length
+    ? `<img src="${escapeHtml(images[selectedProjectImage] || images[0])}" alt="${escapeHtml(project.title)}" fetchpriority="high">`
+    : `<span class="project-detail-placeholder" aria-hidden="true">NIQU / PROJECT STUDY</span>`;
+  const location = projectAddress(project) || project.location;
+  const facts = [
+    ["Project number", project.projectNumber],
+    ["Client", project.client],
+    ["Location", location],
+    ["Coordinates", project.coordinates],
+    ["Building type", project.buildingType],
+    ["Site area", project.siteAreaSqm === null ? "" : formatArea(project.siteAreaSqm)],
+    ["Gross floor area", project.grossFloorAreaSqm === null ? "" : formatArea(project.grossFloorAreaSqm)],
+    ["Net floor area", project.netFloorAreaSqm === null ? "" : formatArea(project.netFloorAreaSqm)],
+    ["Floors above ground", project.floorsAboveGround],
+    ["Floors below ground", project.floorsBelowGround],
+    ["Construction estimate", project.constructionCostEstimate === null ? "" : formatCost(project)],
+    ["Status", project.status],
+    ["Stage", project.stage],
+    ["Start date", project.startDate],
+    ["Completion date", project.completionDate],
+    ["Duration", project.durationMonths === null ? "" : `${project.durationMonths} months`],
+    ["Lead architect", project.leadArchitect],
+    ["Engineer", project.engineer],
+    ["Contractor", project.contractor],
+    ["Procurement", project.procurementMethod],
+  ].filter(([, value]) => value !== "" && value !== null && value !== undefined);
+
+  projectDetail.innerHTML = `
+    <div class="project-detail-content">
+      <div class="project-detail-media">
+        <div class="project-detail-image">
+          ${image}
+          <span class="project-detail-image-index">${String(selectedProjectImage + 1).padStart(2, "0")} / ${String(Math.max(images.length, 1)).padStart(2, "0")}</span>
+        </div>
+        ${images.length > 1 ? `
+          <div class="project-detail-thumbnails" role="group" aria-label="Project images">
+            ${images.map((url, index) => `
+              <button class="project-detail-thumbnail${index === selectedProjectImage ? " is-active" : ""}"
+                type="button" data-image-index="${index}" data-image-src="${escapeHtml(url)}"
+                aria-label="Show image ${index + 1} of ${images.length}" aria-pressed="${index === selectedProjectImage}">
+                <img src="${escapeHtml(url)}" alt="" loading="lazy" decoding="async">
+              </button>`).join("")}
+          </div>` : ""}
+      </div>
+      <div class="project-detail-copy">
+        <p class="project-detail-eyebrow">${escapeHtml(project.category)} <span></span> ${escapeHtml(project.status)}</p>
+        <h3>${escapeHtml(project.title)}</h3>
+        ${project.summary && project.summary !== project.description ? `<p class="project-detail-summary">${escapeHtml(project.summary)}</p>` : ""}
+        ${project.description ? `<p class="project-detail-description">${escapeHtml(project.description)}</p>` : ""}
+        ${project.scope ? `<p class="project-detail-extra"><strong>Scope</strong>${escapeHtml(project.scope)}</p>` : ""}
+        ${project.sustainability ? `<p class="project-detail-extra"><strong>Sustainability</strong>${escapeHtml(project.sustainability)}</p>` : ""}
+        <dl class="project-detail-facts">
+          ${facts.map(([label, value]) => `<div><dt>${escapeHtml(label)}</dt><dd>${escapeHtml(value)}</dd></div>`).join("")}
+        </dl>
+      </div>
+    </div>`;
+}
+
+function selectProject(id) {
+  if (!galleryProjects.some((project) => project.id === id) || id === selectedProjectId) return;
+  selectedProjectId = id;
+  selectedProjectImage = 0;
+  updateProjectSelection();
+  renderProjectDetail();
+  restartGalleryTimer();
+}
+
+function showProjectImage(index) {
+  const thumbnail = projectDetail.querySelector(`[data-image-index="${index}"]`);
+  const image = projectDetail.querySelector(".project-detail-image img");
+  if (!thumbnail || !image) return;
+  selectedProjectImage = index;
+  image.src = thumbnail.dataset.imageSrc;
+  image.alt = `${galleryProjects.find((project) => project.id === selectedProjectId)?.title || "Project"} — image ${index + 1}`;
+  projectDetail.querySelector(".project-detail-image-index").textContent =
+    `${String(index + 1).padStart(2, "0")} / ${String(projectDetail.querySelectorAll(".project-detail-thumbnail").length).padStart(2, "0")}`;
+  projectDetail.querySelectorAll(".project-detail-thumbnail").forEach((button) => {
+    const selected = button === thumbnail;
+    button.classList.toggle("is-active", selected);
+    button.setAttribute("aria-pressed", String(selected));
+  });
 }
 
 function advanceGallery() {
-  const layout = galleryLayout();
-  if (galleryProjects.length <= layout.visible) return;
-  galleryStart = (galleryStart + layout.step) % galleryProjects.length;
-  renderProjects();
+  if (galleryProjects.length <= 1) return;
+  const currentIndex = galleryProjects.findIndex((project) => project.id === selectedProjectId);
+  const nextProject = galleryProjects[(currentIndex + 1) % galleryProjects.length];
+  if (nextProject) selectProject(nextProject.id);
 }
 
 function restartGalleryTimer() {
@@ -434,59 +562,11 @@ function restartGalleryTimer() {
 function formatCost(project) {
   if (project.constructionCostEstimate === null || project.constructionCostEstimate === undefined) return "";
   const currency = project.costCurrency || "ETB";
-  if (!/^[A-Z]{3}$/.test(currency)) return `${new Intl.NumberFormat().format(project.constructionCostEstimate)} ${escapeHtml(currency)}`;
+  if (!/^[A-Z]{3}$/.test(currency)) return `${new Intl.NumberFormat().format(project.constructionCostEstimate)} ${currency}`;
   try {
     return new Intl.NumberFormat(undefined, { style: "currency", currency, maximumFractionDigits: 0 }).format(project.constructionCostEstimate);
   } catch {
-    return `${new Intl.NumberFormat().format(project.constructionCostEstimate)} ${escapeHtml(currency)}`;
-  }
-}
-
-function openProject(project, sourceButton) {
-  const gallery = project.gallery
-    .slice(0, 3)
-    .map((image) => `<img src="${escapeHtml(mediaUrl(image))}" alt="${escapeHtml(project.title)} — project image" loading="lazy" decoding="async">`)
-    .join("");
-  const cover = project.cover
-    ? `<img class="dialog-cover" src="${escapeHtml(mediaUrl(project.cover))}" alt="${escapeHtml(project.title)}" fetchpriority="high">`
-    : `<div class="dialog-placeholder" aria-hidden="true"><span>NIQU / PROJECT STUDY</span></div>`;
-  const facts = [
-    ["Client", project.client],
-    ["Location", projectAddress(project) || project.location],
-    ["Project type", project.buildingType || project.category],
-    ["Site area", formatArea(project.siteAreaSqm)],
-    ["Gross floor area", formatArea(project.grossFloorAreaSqm)],
-    ["Construction estimate", formatCost(project)],
-  ].filter(([, value]) => value);
-
-  dialogContent.innerHTML = `
-    <div class="dialog-media">${cover}${gallery ? `<div class="dialog-gallery">${gallery}</div>` : ""}</div>
-    <div class="dialog-copy">
-      <p class="eyebrow"><span class="eyebrow-line"></span> ${escapeHtml(project.category)} · ${escapeHtml(project.status)}</p>
-      <h2 id="dialog-title">${escapeHtml(project.title)}</h2>
-      ${project.description ? `<p class="dialog-description">${escapeHtml(project.description)}</p>` : ""}
-      ${project.scope ? `<p class="dialog-scope"><strong>Scope</strong> ${escapeHtml(project.scope)}</p>` : ""}
-      <dl class="dialog-facts">${facts.map(([label, value]) => `<div><dt>${escapeHtml(label)}</dt><dd>${escapeHtml(value)}</dd></div>`).join("")}</dl>
-      ${project.sustainability ? `<p class="dialog-sustainability"><strong>Sustainability</strong> ${escapeHtml(project.sustainability)}</p>` : ""}
-    </div>
-    `;
-  projectDialog.showModal();
-
-  const source = sourceButton.querySelector(".project-image").getBoundingClientRect();
-  const media = dialogContent.querySelector(".dialog-media");
-  const target = media.getBoundingClientRect();
-  if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches && typeof media.animate === "function") {
-    media.animate([
-      {
-        transformOrigin: "top left",
-        transform: `translate(${source.left - target.left}px, ${source.top - target.top}px) scale(${source.width / target.width}, ${source.height / target.height})`,
-      },
-      { transformOrigin: "top left", transform: "none" },
-    ], { duration: 520, easing: "cubic-bezier(.16, 1, .3, 1)" });
-    dialogContent.querySelector(".dialog-copy").animate(
-      [{ opacity: 0, transform: "translateY(12px)" }, { opacity: 1, transform: "translateY(0)" }],
-      { duration: 320, delay: 100, easing: "ease-out" },
-    );
+    return `${new Intl.NumberFormat().format(project.constructionCostEstimate)} ${currency}`;
   }
 }
 
@@ -495,6 +575,7 @@ function navigateToPage(id, updateHistory = true) {
   if (nextIndex < 0) return;
 
   hideHomeShortcuts();
+  document.body.classList.toggle("is-home-page", id === "home");
   navigation.classList.remove("is-open");
   menuToggle.setAttribute("aria-expanded", "false");
   menuToggle.setAttribute("aria-label", "Open menu");
@@ -595,7 +676,6 @@ window.addEventListener("popstate", () => navigateToPage(pageIds.includes(locati
 window.addEventListener("hashchange", () => navigateToPage(pageIds.includes(location.hash.slice(1)) ? location.hash.slice(1) : "home", false));
 
 function resetGallery() {
-  galleryStart = 0;
   renderProjects();
   restartGalleryTimer();
 }
@@ -605,42 +685,101 @@ categorySelect.addEventListener("change", resetGallery);
 sortSelect.addEventListener("change", resetGallery);
 galleryShuffle.addEventListener("click", () => {
   advanceGallery();
-  restartGalleryTimer();
 });
-projectGrid.addEventListener("pointerenter", () => {
+workLayout.addEventListener("pointerenter", () => {
   galleryPaused = true;
 });
-projectGrid.addEventListener("pointerleave", () => {
-  galleryPaused = false;
+workLayout.addEventListener("pointerleave", () => {
+  updateGalleryPause();
   restartGalleryTimer();
 });
-projectGrid.addEventListener("focusin", () => {
+workLayout.addEventListener("focusin", () => {
   galleryPaused = true;
 });
-projectGrid.addEventListener("focusout", () => {
+workLayout.addEventListener("focusout", () => {
   window.setTimeout(() => {
-    galleryPaused = projectGrid.contains(document.activeElement);
+    updateGalleryPause();
     if (!galleryPaused) restartGalleryTimer();
   }, 0);
 });
+projectSelector.addEventListener("click", (event) => {
+  const button = event.target.closest("[data-project-id]");
+  if (button) {
+    window.clearTimeout(projectLongPressTimer);
+    projectLongPressActivated = false;
+    selectProject(button.dataset.projectId);
+  }
+});
+projectSelector.addEventListener("pointerover", (event) => {
+  if (event.pointerType === "touch") return;
+  const button = event.target.closest("[data-project-id]");
+  if (button && !button.contains(event.relatedTarget)) showProjectPreview(button);
+});
+projectSelector.addEventListener("pointerout", (event) => {
+  const button = event.target.closest("[data-project-id]");
+  if (button && !button.contains(event.relatedTarget)) closeProjectPreview(120);
+});
+projectSelector.addEventListener("focusin", (event) => {
+  const button = event.target.closest("[data-project-id]");
+  if (button) showProjectPreview(button);
+});
+projectSelector.addEventListener("focusout", (event) => {
+  if (event.target.closest("[data-project-id]")) closeProjectPreview(120);
+});
+projectSelector.addEventListener("pointerdown", (event) => {
+  if (event.pointerType !== "touch") return;
+  const button = event.target.closest("[data-project-id]");
+  if (!button) return;
+  window.clearTimeout(projectLongPressTimer);
+  projectLongPressActivated = false;
+  projectLongPressStart = { pointerId: event.pointerId, x: event.clientX, y: event.clientY, button };
+  projectLongPressTimer = window.setTimeout(() => {
+    projectLongPressActivated = true;
+    showProjectPreview(button);
+  }, 500);
+});
+projectSelector.addEventListener("pointermove", (event) => {
+  if (!projectLongPressStart || projectLongPressStart.pointerId !== event.pointerId) return;
+  if (Math.hypot(event.clientX - projectLongPressStart.x, event.clientY - projectLongPressStart.y) > 10) {
+    window.clearTimeout(projectLongPressTimer);
+    projectLongPressStart = null;
+  }
+});
+projectSelector.addEventListener("pointerup", (event) => {
+  if (!projectLongPressStart || projectLongPressStart.pointerId !== event.pointerId) return;
+  window.clearTimeout(projectLongPressTimer);
+  projectLongPressStart = null;
+  if (projectLongPressActivated) closeProjectPreview(1800);
+});
+projectSelector.addEventListener("pointercancel", () => {
+  window.clearTimeout(projectLongPressTimer);
+  projectLongPressStart = null;
+  projectLongPressActivated = false;
+  closeProjectPreview();
+});
+projectSelector.addEventListener("contextmenu", (event) => {
+  if (event.target.closest("[data-project-id]")) event.preventDefault();
+});
+projectSliderPreview.addEventListener("pointerenter", () => window.clearTimeout(projectPreviewTimer));
+projectSliderPreview.addEventListener("pointerleave", () => closeProjectPreview(120));
+projectDetail.addEventListener("click", (event) => {
+  const button = event.target.closest("[data-image-index]");
+  if (!button) return;
+  showProjectImage(Number(button.dataset.imageIndex));
+});
+
+function updateGalleryPause() {
+  galleryPaused = workLayout.matches(":hover") || workLayout.contains(document.activeElement);
+}
+
 window.addEventListener("resize", () => {
   const layout = galleryLayout();
-  if (layout.visible !== galleryVisibleCount || layout.columns !== galleryColumns) resetGallery();
-  const imageLayout = studioGalleryLayout();
-  if (imageLayout.columns !== studioColumns) {
-    renderStudioGallery(studioGalleryItems);
-  }
+  const studioLayout = studioGalleryLayout();
+  if (studioLayout.columns !== studioColumns) renderStudioGallery(studioGalleryItems);
   if (layout.visible !== peopleVisibleCount || layout.columns !== peopleColumns) {
     peopleStart = 0;
     renderPeopleGallery();
   }
-});
-
-projectGrid.addEventListener("click", (event) => {
-  const button = event.target.closest("[data-project-id]");
-  if (!button) return;
-  const project = projects.find((item) => item.id === button.dataset.projectId);
-  if (project) openProject(project, button);
 });
 
 projectDialog.querySelector(".dialog-close").addEventListener("click", () => projectDialog.close());
@@ -686,8 +825,9 @@ window.ProjectStore.load()
     restartGalleryTimer();
   })
   .catch((error) => {
-    projectGrid.innerHTML = `<p class="load-error">The portfolio could not be loaded. Please refresh the page.</p>`;
+    projectSelector.innerHTML = `<p class="load-error">The portfolio could not be loaded. Please refresh the page.</p>`;
     projectCount.textContent = "";
+    projectDetail.innerHTML = "";
     galleryShuffle.disabled = true;
     console.error(error);
   });
