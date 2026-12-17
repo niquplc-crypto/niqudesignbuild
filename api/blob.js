@@ -38,7 +38,18 @@ export default async function handler(request, response) {
     if (error instanceof RangeError || error instanceof SyntaxError) {
       return sendJson(response, 400, { error: "Invalid image upload request." });
     }
-    console.error("Blob upload failed:", error);
-    return sendJson(response, 500, { error: "Could not upload the image to Vercel Blob." });
+    const detail = safeBlobErrorDetail(error);
+    console.error("Blob upload failed:", detail);
+    return sendJson(response, 502, { error: `Could not upload the image to Vercel Blob: ${detail}` });
   }
+}
+
+export function safeBlobErrorDetail(error) {
+  const detail = error instanceof Error ? error.message.replace(/^Vercel Blob:\s*/i, "") : "Unknown Vercel Blob error.";
+  return detail
+    .replace(/\bvercel_blob_[\w-]+\b/gi, "[redacted-token]")
+    .replace(/\bBearer\s+\S+/gi, "Bearer [redacted]")
+    .replace(/\b(token|authorization)\s*[:=]\s*\S+/gi, "$1=[redacted]")
+    .replace(/postgres(?:ql)?:\/\/\S+/gi, "[redacted database URL]")
+    .slice(0, 300) || "Unknown Vercel Blob error.";
 }

@@ -12,6 +12,8 @@ The site is a static frontend in `public/` with Vercel Functions in `api/`. Neon
 6. Restart `vercel dev` locally or redeploy the Vercel project after changing environment variables.
 7. Sign in at `/admin/`, make a small content edit, save, and verify it on the public site.
 
+Image uploads still require a Vercel Blob store. Connect the correct Blob store to this Vercel project and make sure its read/write token is configured as `BLOB_READ_WRITE_TOKEN` for the deployment environment. If an upload reports access denied, replace the token with one from that store and redeploy. The admin now reports a sanitized provider error to distinguish invalid credentials from other upload failures.
+
 Never commit credentials or send them in chat.
 
 ## Data reads and migration
