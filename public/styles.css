@@ -2322,3 +2322,18 @@ body.is-home-page .hero-note {
     display: none;
   }
 }
+
+.floating-home {
+  align-items: center;
+}
+
+.floating-home span:first-child {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+.floating-home span:last-child {
+  line-height: 1.2;
+}
