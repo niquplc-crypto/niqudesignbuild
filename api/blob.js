@@ -27,7 +27,6 @@ export default async function handler(request, response) {
     const extension = match[1] === "webp" ? "webp" : "jpg";
     const blob = await put(`niqu/uploads/${randomUUID()}.${extension}`, image, {
       access: "public",
-      token: process.env.BLOB_READ_WRITE_TOKEN,
       addRandomSuffix: false,
       contentType: match[1] === "webp" ? "image/webp" : "image/jpeg",
       cacheControlMaxAge: 60 * 60 * 24 * 365,
