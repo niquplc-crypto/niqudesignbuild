@@ -1000,7 +1000,7 @@ window.SiteContentStore.load()
 
 checkSession();
 
-// --- Studio gallery ---
+// --- Gallery images ---
 function renderStudioGalleryList() {
   if (!studioGalleryList) return;
   studioGalleryList.innerHTML = studioGalleryImages.length
@@ -1022,7 +1022,7 @@ function renderStudioGalleryList() {
         </article>
       `;
     }).join("")
-    : '<p class="staff-empty">No studio images yet. Add images to show them on the Studio page gallery.</p>';
+    : '<p class="staff-empty">No gallery images yet. Add images to show them on the Gallery page.</p>';
 }
 
 function openStudioImageEditor(index) {
@@ -1030,7 +1030,7 @@ function openStudioImageEditor(index) {
   studioImageUpload.value = "";
   studioImageEditorError.hidden = true;
   studioGalleryEditingIndex = index === undefined ? null : index;
-  document.querySelector("#studio-image-editor-title").textContent = index === undefined ? "Add studio image" : "Edit studio image";
+  document.querySelector("#studio-image-editor-title").textContent = index === undefined ? "Add gallery image" : "Edit gallery image";
   const existing = index !== undefined ? studioGalleryImages[index] : null;
   const url = existing && typeof existing === "object" ? existing.url : (existing || "");
   const caption = existing && typeof existing === "object" ? (existing.caption || "") : "";
@@ -1058,7 +1058,7 @@ async function saveStudioGallery(nextImages, successMessage) {
     return true;
   } catch (error) {
     console.error(error);
-    setSiteFeedback(studioGalleryFeedback, `Could not save Studio gallery: ${error.message}`, true);
+    setSiteFeedback(studioGalleryFeedback, `Could not save gallery: ${error.message}`, true);
     return false;
   }
 }
@@ -1078,7 +1078,7 @@ studioImageUpload.addEventListener("change", async () => {
   try {
     const url = await uploadImage(file, { maxDimension: 1600, targetBytes: 650 * 1024 });
     studioImageForm.elements.namedItem("studioImageUrl").value = url;
-    setSiteFeedback(studioGalleryFeedback, "Image uploaded. Save image to add it to the Studio gallery.");
+    setSiteFeedback(studioGalleryFeedback, "Image uploaded. Save image to add it to the Gallery.");
   } catch (error) {
     console.error(error);
     studioImageEditorError.textContent = `Could not prepare image: ${error.message}`;
@@ -1105,8 +1105,8 @@ studioImageForm.addEventListener("submit", async (event) => {
     nextImages.push(item);
   }
   const successMessage = studioGalleryEditingIndex === null
-    ? "Studio image added and saved to Neon."
-    : "Studio image updated in Neon.";
+    ? "Gallery image added and saved to Neon."
+    : "Gallery image updated in Neon.";
   if (!await saveStudioGallery(nextImages, successMessage)) return;
   studioImageEditor.close();
   studioGalleryEditingIndex = null;
@@ -1204,9 +1204,9 @@ studioGalleryList.addEventListener("click", async (event) => {
   const deleteButton = event.target.closest("[data-delete-gallery]");
   if (!deleteButton) return;
   const index = Number(deleteButton.dataset.deleteGallery);
-  if (!window.confirm(`Remove studio image ${index + 1}?`)) return;
+  if (!window.confirm(`Remove gallery image ${index + 1}?`)) return;
   const nextImages = studioGalleryImages.filter((_, itemIndex) => itemIndex !== index);
-  await saveStudioGallery(nextImages, "Studio image removed from Neon.");
+  await saveStudioGallery(nextImages, "Gallery image removed from Neon.");
 });
 
 window.ProjectStore.load()

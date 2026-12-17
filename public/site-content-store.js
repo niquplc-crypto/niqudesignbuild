@@ -6,7 +6,7 @@
     heroDescription: "",
     heroImage: "",
     heroImageAlt: "Architectural visualization of the Awash River Complex",
-    studioTitle: "Studio",
+    studioTitle: "Gallery",
     studioDescription: "",
     studioGallery: [],
     servicesEyebrow: "What we do",
@@ -48,13 +48,14 @@
   });
   function normalizeSettings(value) {
     const item = value && typeof value === "object" ? value : {};
+    const studioTitle = text(item.studioTitle, DEFAULT_SETTINGS.studioTitle);
     return {
       heroEyebrow: text(item.heroEyebrow, DEFAULT_SETTINGS.heroEyebrow),
       heroTitle: text(item.heroTitle, DEFAULT_SETTINGS.heroTitle),
       heroDescription: text(item.heroDescription, DEFAULT_SETTINGS.heroDescription),
       heroImage: text(item.heroImage, DEFAULT_SETTINGS.heroImage),
       heroImageAlt: text(item.heroImageAlt, DEFAULT_SETTINGS.heroImageAlt),
-      studioTitle: text(item.studioTitle, DEFAULT_SETTINGS.studioTitle),
+      studioTitle: studioTitle === "Studio" ? DEFAULT_SETTINGS.studioTitle : studioTitle,
       studioDescription: text(item.studioDescription, DEFAULT_SETTINGS.studioDescription),
       studioGallery: Array.isArray(item.studioGallery)
         ? item.studioGallery.map((item) => {

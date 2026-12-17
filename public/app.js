@@ -138,7 +138,7 @@ function renderStudioGallery(images) {
   const container = document.querySelector("#studio-floating-gallery");
   if (!container) return;
   if (!studioGalleryItems.length) {
-    container.innerHTML = '<p class="load-error">No studio images added yet.</p>';
+    container.innerHTML = '<p class="load-error">No gallery images added yet.</p>';
     document.querySelector(".studio-count").textContent = "";
     return;
   }
@@ -146,7 +146,7 @@ function renderStudioGallery(images) {
   studioColumns = layout.columns;
   container.innerHTML = studioGalleryItems.map((item, index) => {
     const url = escapeHtml(mediaUrl(item.url));
-    const caption = escapeHtml(item.caption || `Studio image ${String(index + 1).padStart(2, "0")}`);
+    const caption = escapeHtml(item.caption || `Gallery image ${String(index + 1).padStart(2, "0")}`);
     return `
       <article class="project-card studio-card" role="listitem">
         <button class="project-open" type="button" data-studio-index="${index}" aria-label="View ${caption}">
@@ -285,7 +285,7 @@ function openStudioImage(index) {
   const dialogContent = document.querySelector("#dialog-content");
   dialogContent.innerHTML = `
     <div class="studio-image-viewer">
-      <img src="${escapeHtml(mediaUrl(item.url))}" alt="${escapeHtml(item.caption || `Studio image ${index + 1}`)}">
+      <img src="${escapeHtml(mediaUrl(item.url))}" alt="${escapeHtml(item.caption || `Gallery image ${index + 1}`)}">
     </div>
   `;
   const image = dialogContent.querySelector("img");

@@ -12,7 +12,7 @@ python -m http.server 4173 --directory public
 
 Then open `http://localhost:4173`. This serves the public files only; admin login, API-backed content, and saving require the Vercel development server. After configuring the environment variables below, run `vercel dev` from the project folder and use the local URL it prints.
 
-The public site is designed as five fixed-viewport views (Home, Selected work, Studio, Team and Contact) with top navigation and no page scrolling. Selected work shows an overlapping, Pinterest-inspired gallery that rotates projects every five seconds; tapping a thumbnail animates it into full-screen details. Search, category filters, sorting and a manual shuffle control are available. Rotation pauses on hover or keyboard focus and follows reduced-motion preferences. The separate `/admin/` workspace scrolls normally and provides project, site-content and staff editors.
+The public site is designed as six fixed-viewport views (Home, Selected Works, Services, Gallery, Team and Contact) with top navigation and no page scrolling. Selected work shows an overlapping, Pinterest-inspired gallery that rotates projects every five seconds; tapping a thumbnail animates it into full-screen details. Search, category filters, sorting and a manual shuffle control are available. Rotation pauses on hover or keyboard focus and follows reduced-motion preferences. The separate `/admin/` workspace scrolls normally and provides project, site-content and staff editors.
 
 ## Deploy to Vercel
 
@@ -32,7 +32,7 @@ The administrator can search across project details, filter by category, sort by
 
 Run `npm run optimize-images` with `BLOB_READ_WRITE_TOKEN` configured to resize stored JPEG assets to a maximum 1600px edge and convert them to WebP. The script updates the media manifest and checked-in content JSON; when `DATABASE_URL` is configured, it also updates live Neon content.
 
-The site-content editor manages the home headline and intro, hero image, studio content and gallery, services, plus contact email, phone and address. The Google Maps location is fixed on the public Contact page and is not an admin setting. The Team editor manages profile names, expertise, optional email and profile photos, with add, edit and delete controls. Image uploads are optimized and saved to Vercel Blob. Site content and Team profiles can be imported/exported as a JSON backup.
+The site-content editor manages the home headline and intro, hero image, Gallery page copy and images, services, plus contact email, phone and address. The Google Maps location is fixed on the public Contact page and is not an admin setting. The Team editor manages profile names, expertise, optional email and profile photos, with add, edit and delete controls. Image uploads are optimized and saved to Vercel Blob. Site content and Team profiles can be imported/exported as a JSON backup.
 
 ## Content storage and admin setup
 

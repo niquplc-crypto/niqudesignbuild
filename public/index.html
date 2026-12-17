@@ -10,10 +10,10 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/styles.css?v=20">
+    <link rel="stylesheet" href="/styles.css?v=22">
     <script src="/project-store.js?v=7" defer></script>
-    <script src="/site-content-store.js?v=5" defer></script>
-    <script src="/app.js?v=15" defer></script>
+    <script src="/site-content-store.js?v=6" defer></script>
+    <script src="/app.js?v=16" defer></script>
   </head>
   <body class="is-home-page">
     <a class="skip-link" href="#main">Skip to content</a>
@@ -28,9 +28,9 @@
       <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
         <a href="#work">Selected Works</a>
         <a href="#services">Services</a>
-        <a href="#studio">Studio</a>
+        <a href="#studio">Gallery</a>
         <a href="#people">Team</a>
-        <a class="nav-contact" href="#contact">Contact <span aria-hidden="true">↗</span></a>
+        <a class="nav-contact" href="#contact">Contact</a>
       </nav>
     </header>
 
@@ -57,7 +57,7 @@
           <div class="home-shortcuts-grid">
             <a class="home-shortcut" href="#work"><span class="home-shortcut-index">01</span><strong>Selected Works</strong><span class="home-shortcut-detail">Projects and places</span><span class="home-shortcut-arrow" aria-hidden="true">↗</span></a>
             <a class="home-shortcut" href="#services"><span class="home-shortcut-index">02</span><strong>Services</strong><span class="home-shortcut-detail">How we help</span><span class="home-shortcut-arrow" aria-hidden="true">↗</span></a>
-            <a class="home-shortcut" href="#studio"><span class="home-shortcut-index">03</span><strong>Studio</strong><span class="home-shortcut-detail">Our approach</span><span class="home-shortcut-arrow" aria-hidden="true">↗</span></a>
+            <a class="home-shortcut" href="#studio"><span class="home-shortcut-index">03</span><strong>Gallery</strong><span class="home-shortcut-detail">Images and inspiration</span><span class="home-shortcut-arrow" aria-hidden="true">↗</span></a>
             <a class="home-shortcut" href="#people"><span class="home-shortcut-index">04</span><strong>Team</strong><span class="home-shortcut-detail">Meet the team</span><span class="home-shortcut-arrow" aria-hidden="true">↗</span></a>
             <a class="home-shortcut" href="#contact"><span class="home-shortcut-index">05</span><strong>Contact</strong><span class="home-shortcut-detail">Start a conversation</span><span class="home-shortcut-arrow" aria-hidden="true">↗</span></a>
           </div>
@@ -111,10 +111,10 @@
         <div class="services-grid" id="services-grid"></div>
       </section>
 
-      <section class="page-view studio-view" id="studio" aria-label="Studio gallery" hidden>
+      <section class="page-view studio-view" id="studio" aria-label="Gallery" hidden>
         <div class="view-heading">
           <div>
-            <h2 id="studio-title">Studio</h2>
+            <h2 id="studio-title">Gallery</h2>
             <p class="studio-page-description" id="studio-description" hidden></p>
           </div>
         </div>
@@ -122,7 +122,7 @@
           <p class="eyebrow"><span class="eyebrow-line"></span> Gallery</p>
           <span class="studio-count" aria-live="polite"></span>
         </div>
-        <div class="project-grid studio-grid" id="studio-floating-gallery" role="list" aria-label="Studio gallery"></div>
+        <div class="project-grid studio-grid" id="studio-floating-gallery" role="list" aria-label="Gallery images"></div>
       </section>
 
       <section class="page-view people-view" id="people" aria-label="Team" hidden>
@@ -165,11 +165,12 @@
         <button class="dock-arrow" id="page-next" type="button" aria-label="Next page">→</button>
       </nav>
       <a class="floating-home" href="#home" aria-label="Return to home">
-        <img src="https://lvq0qthrpqzsv7zb.public.blob.vercel-storage.com/niqu/media-library/brand/niqu-brand-icon.png" alt="">
+        <span aria-hidden="true">←</span>
+        <span>Back to home</span>
       </a>
     </main>
 
-    <dialog class="project-dialog" id="project-dialog" aria-label="Studio gallery image viewer">
+    <dialog class="project-dialog" id="project-dialog" aria-label="Gallery image viewer">
       <button class="dialog-close" type="button" aria-label="Close image viewer">×</button>
       <div class="dialog-content" id="dialog-content"></div>
     </dialog>

@@ -7,11 +7,11 @@
     <meta name="robots" content="noindex,nofollow">
     <title>Content manager — NIQU Group</title>
     <link rel="icon" href="https://lvq0qthrpqzsv7zb.public.blob.vercel-storage.com/niqu/media-library/brand/niqu-brand-icon.png">
-    <link rel="stylesheet" href="/styles.css?v=20">
+    <link rel="stylesheet" href="/styles.css?v=22">
     <link rel="stylesheet" href="/admin/admin.css?v=15">
     <script src="/project-store.js?v=7" defer></script>
-    <script src="/site-content-store.js?v=5" defer></script>
-    <script src="/admin/admin.js?v=13" defer></script>
+    <script src="/site-content-store.js?v=6" defer></script>
+    <script src="/admin/admin.js?v=14" defer></script>
   </head>
   <body class="admin-page">
     <a class="skip-link" href="#project-list">Skip to project register</a>
@@ -34,7 +34,7 @@
           <a href="#site-content-section" aria-controls="site-content-section">Site copy</a>
           <a href="#services-section" aria-controls="services-section">Services</a>
           <a href="#staff-section" aria-controls="staff-section">Team</a>
-          <a href="#studio-gallery-section" aria-controls="studio-gallery-section">Studio gallery</a>
+          <a href="#studio-gallery-section" aria-controls="studio-gallery-section">Gallery</a>
         </div>
         <div class="admin-nav-group">
           <span class="admin-nav-category">Admin</span>
@@ -68,7 +68,7 @@
       <section class="admin-section" id="projects-section" aria-labelledby="projects-title">
       <div class="admin-title-row">
         <div>
-          <p class="eyebrow"><span class="eyebrow-line"></span> Studio tools</p>
+          <p class="eyebrow"><span class="eyebrow-line"></span> Content tools</p>
           <h1 id="projects-title">Project <em>register.</em></h1>
           <p class="admin-intro">Manage the project portfolio and the content shown on the public website.</p>
         </div>
@@ -122,7 +122,7 @@
           <div>
             <p class="eyebrow"><span class="eyebrow-line"></span> Public website</p>
             <h2 id="site-content-title">Site <em>content.</em></h2>
-            <p class="admin-intro">Edit the home and studio copy, hero image, and contact details.</p>
+            <p class="admin-intro">Edit the home and gallery copy, hero image, and contact details.</p>
           </div>
         </div>
         <form id="site-content-form">
@@ -139,10 +139,10 @@
             </div>
           </fieldset>
           <fieldset class="content-group">
-            <legend>Studio page</legend>
+            <legend>Gallery page</legend>
             <div class="content-fields">
-              <label class="content-field content-field-wide">Studio headline<textarea name="studioTitle" rows="2" maxlength="200" required></textarea></label>
-              <label class="content-field content-field-wide">Studio description<textarea name="studioDescription" rows="4" maxlength="1200"></textarea></label>
+              <label class="content-field content-field-wide">Gallery headline<textarea name="studioTitle" rows="2" maxlength="200" required></textarea></label>
+              <label class="content-field content-field-wide">Gallery description<textarea name="studioDescription" rows="4" maxlength="1200"></textarea></label>
             </div>
           </fieldset>
           <fieldset class="content-group">
@@ -210,11 +210,11 @@
       <section class="admin-section" id="studio-gallery-section" aria-labelledby="studio-gallery-title">
         <div class="section-heading">
           <div>
-            <p class="eyebrow"><span class="eyebrow-line"></span> Studio images</p>
-            <h2 id="studio-gallery-title">Studio <em>gallery.</em></h2>
-            <p class="admin-intro">Add, edit, or remove images shown in the Studio page gallery. Each image can have a caption shown beneath it.</p>
+            <p class="eyebrow"><span class="eyebrow-line"></span> Gallery images</p>
+            <h2 id="studio-gallery-title">Gallery <em>images.</em></h2>
+            <p class="admin-intro">Add, edit, or remove images shown on the Gallery page. Each image can have a caption shown beneath it.</p>
           </div>
-          <button class="button button-primary" type="button" id="add-studio-image">＋ Add studio image</button>
+          <button class="button button-primary" type="button" id="add-studio-image">＋ Add gallery image</button>
         </div>
         <p class="content-feedback" id="studio-gallery-feedback" role="status" aria-live="polite"></p>
         <div class="studio-gallery-list" id="studio-gallery-list"></div>
@@ -335,7 +335,7 @@
     <dialog class="studio-image-editor" id="studio-image-editor" aria-labelledby="studio-image-editor-title">
       <form id="studio-image-form">
         <header class="editor-header">
-          <div><p class="eyebrow"><span class="eyebrow-line"></span> Studio image</p><h2 id="studio-image-editor-title">Add studio image</h2></div>
+          <div><p class="eyebrow"><span class="eyebrow-line"></span> Gallery image</p><h2 id="studio-image-editor-title">Add gallery image</h2></div>
           <button class="editor-close" type="button" id="studio-image-editor-close" aria-label="Close editor">×</button>
         </header>
         <div class="content-fields">
