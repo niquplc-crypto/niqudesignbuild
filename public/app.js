@@ -79,18 +79,23 @@ function renderSiteContent(settings) {
   const email = settings.contactEmail.trim();
   document.querySelectorAll(".contact-email").forEach((link) => {
     link.textContent = email;
-    link.href = formUrl ? formUrl : (email ? `mailto:${email}` : "#contact");
+    link.href = email ? `mailto:${email}` : "#contact";
   });
-  if (formUrl) {
-    document.querySelectorAll(".project-inquiry-button").forEach((link) => {
-      link.href = formUrl;
-    });
-  }
+  const inquiryUrl = formUrl || (email ? `mailto:${email}` : "#contact");
+  document.querySelectorAll(".project-inquiry-button").forEach((link) => {
+    link.href = inquiryUrl;
+  });
   const phone = settings.contactPhone.trim();
   const phoneLink = document.querySelector("#contact-phone");
   phoneLink.textContent = phone;
   phoneLink.href = phone ? `tel:${phone.replace(/[^\d+]/g, "")}` : "#contact";
-  setMultilineText(document.querySelector("#contact-address"), settings.contactAddress);
+  const address = settings.contactAddress.trim();
+  setMultilineText(document.querySelector("#contact-address"), address);
+  const mapLink = document.querySelector("#contact-map-link");
+  mapLink.hidden = !address;
+  mapLink.href = address
+    ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address.replace(/\s*\r?\n\s*/g, ", "))}`
+    : "#contact";
 }
 
 function renderServices(settings) {
@@ -313,7 +318,7 @@ function renderStaff(staff) {
 
 function projectAddress(project) {
   const parts = project.address ? [project.address] : [];
-  const structured = [project.city, project.region, project.country].filter(Boolean);
+  const structured = [project.city, project.region, project.postalCode, project.country].filter(Boolean);
   const address = (project.address || "").toLocaleLowerCase();
   for (const part of (project.location || "").split(",").map((value) => value.trim()).filter(Boolean)) {
     if (structured.some((value) => value.toLocaleLowerCase() === part.toLocaleLowerCase())) continue;
@@ -367,7 +372,7 @@ function renderProjects() {
     if (!search) return true;
     const searchable = [
       project.title, project.client, project.projectNumber, project.category, project.buildingType,
-      project.address, project.city, project.region, project.country, project.status, project.stage,
+      project.address, project.city, project.region, project.postalCode, project.country, project.status, project.stage,
       project.description, project.scope, project.leadArchitect, project.engineer, project.contractor,
       project.sustainability, project.siteAreaSqm, project.grossFloorAreaSqm, project.netFloorAreaSqm,
       project.constructionCostEstimate, project.costCurrency, project.floorsAboveGround, project.floorsBelowGround,

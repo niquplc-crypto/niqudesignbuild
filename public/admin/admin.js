@@ -142,7 +142,7 @@ function escapeHtml(value) {
 
 function addressOf(project) {
   const parts = project.address ? [project.address] : [];
-  const structured = [project.city, project.region, project.country].filter(Boolean);
+  const structured = [project.city, project.region, project.postalCode, project.country].filter(Boolean);
   const address = project.address.toLocaleLowerCase();
   for (const part of (project.location || "").split(",").map((value) => value.trim()).filter(Boolean)) {
     if (structured.some((value) => value.toLocaleLowerCase() === part.toLocaleLowerCase())) continue;
@@ -357,14 +357,11 @@ function setSiteFeedback(target, message, isError = false) {
 function fillSiteContentForm(settings) {
   for (const [name, value] of Object.entries(settings)) {
     if ([
-      "studioValues", "heroImage", "studioGallery",
+      "heroImage", "studioGallery",
       "servicesEyebrow", "servicesTitle", "servicesAside", "services"
     ].includes(name)) continue;
     siteContentForm.elements.namedItem(name).value = value;
   }
-  settings.studioValues.forEach((value, index) => {
-    siteContentForm.elements.namedItem(`studioValue${index + 1}`).value = value;
-  });
   const savedHeroIsUpload = settings.heroImage.startsWith("data:image/");
   heroImageField.value = savedHeroIsUpload ? "" : settings.heroImage;
   heroImageChanged = false;
@@ -398,7 +395,6 @@ function readSiteSettings() {
     heroImageAlt: value("heroImageAlt"),
     studioTitle: value("studioTitle"),
     studioDescription: value("studioDescription"),
-    studioValues: [value("studioValue1"), value("studioValue2"), value("studioValue3")],
     studioGallery: studioGalleryImages,
     servicesEyebrow: String(new FormData(servicesForm).get("servicesEyebrow") || "").trim(),
     servicesTitle: String(new FormData(servicesForm).get("servicesTitle") || "").trim(),
@@ -469,7 +465,7 @@ function renderStaffList() {
           <button class="delete-staff" type="button" data-delete-staff="${escapeHtml(profile.id)}">Delete</button>
         </div>
       </article>`).join("")
-    : '<p class="staff-empty">No staff profiles yet. Add a profile to show it on the public People page.</p>';
+    : '<p class="staff-empty">No staff profiles yet. Add a profile to show it on the public Team page.</p>';
 }
 
 async function saveSiteData(settings, profiles, feedbackTarget, successMessage) {
@@ -923,22 +919,28 @@ loginForm.addEventListener("submit", async (event) => {
 logoutButton.addEventListener("click", signOut);
 
 // --- Tab navigation ---
+function activateAdminSection(targetId) {
+  if (!ADMIN_SECTIONS.includes(targetId)) return;
+  navLinks.forEach((link) => {
+    const isActive = link.hash === `#${targetId}`;
+    if (isActive) link.setAttribute("aria-current", "page");
+    else link.removeAttribute("aria-current");
+  });
+  sections.forEach((section) => {
+    section.hidden = section.id !== targetId;
+  });
+}
+
 navLinks.forEach((link) => {
   link.addEventListener("click", (event) => {
     event.preventDefault();
     const targetId = link.hash.slice(1);
-    if (!ADMIN_SECTIONS.includes(targetId)) return;
-    navLinks.forEach((l) => {
-      const isActive = l.hash === `#${targetId}`;
-      l.setAttribute("aria-current", isActive ? "page" : null);
-    });
-    sections.forEach((section) => {
-      const isActive = section.id === targetId;
-      section.hidden = !isActive;
-    });
+    activateAdminSection(targetId);
     window.scrollTo({ top: 0, behavior: "smooth" });
   });
 });
+
+activateAdminSection("projects-section");
 
 window.SiteContentStore.load()
   .then(({ settings, staff, source }) => {

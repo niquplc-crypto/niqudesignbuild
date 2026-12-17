@@ -153,6 +153,7 @@ h1 em, h2 em, .contact-title em { font-family: var(--serif); font-weight: 400; l
 .contact-details div { display: flex; flex-direction: column; gap: 10px; }
 .contact-details span { color: rgba(255,255,255,.48); font-size: 9px; letter-spacing: .12em; text-transform: uppercase; }
 .contact-details a, .contact-details p { margin: 0; color: rgba(255,255,255,.9); font-size: 12px; line-height: 1.7; }
+.contact-details .contact-map-link { color: var(--copper); font-size: 10px; text-decoration: underline; text-underline-offset: 3px; }
 .site-footer { min-height: 116px; padding: 24px 6.1%; display: grid; grid-template-columns: 1fr 1fr auto; align-items: center; gap: 20px; background: #192722; color: rgba(255,255,255,.65); }
 .brand-light img { max-height: 42px; }
 .brand-light > span { color: rgba(255,255,255,.68); border-color: rgba(255,255,255,.2); }

@@ -8,7 +8,6 @@
     heroImageAlt: "Architectural visualization of the Awash River Complex",
     studioTitle: "Studio",
     studioDescription: "",
-    studioValues: ["Listen first", "Design with care", "Build for belonging"],
     studioGallery: [],
     servicesEyebrow: "What we do",
     servicesTitle: "Our Services",
@@ -57,10 +56,6 @@
       heroImageAlt: text(item.heroImageAlt, DEFAULT_SETTINGS.heroImageAlt),
       studioTitle: text(item.studioTitle, DEFAULT_SETTINGS.studioTitle),
       studioDescription: text(item.studioDescription, DEFAULT_SETTINGS.studioDescription),
-      studioValues: Array.from({ length: 3 }, (_, index) => {
-        const values = Array.isArray(item.studioValues) ? item.studioValues : [];
-        return text(values[index], DEFAULT_SETTINGS.studioValues[index]);
-      }),
       studioGallery: Array.isArray(item.studioGallery)
         ? item.studioGallery.map((item) => {
             if (typeof item === "string") return { url: item, caption: "" };

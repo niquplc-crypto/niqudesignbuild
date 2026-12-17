@@ -12,7 +12,7 @@ python -m http.server 4173 --directory public
 
 Then open `http://localhost:4173`. The content manager is at `http://localhost:4173/admin/`.
 
-The public site is designed as five fixed-viewport views (Home, Selected work, Studio, People and Contact) with top navigation and no page scrolling. Selected work shows an overlapping, Pinterest-inspired gallery that rotates projects every five seconds; tapping a thumbnail animates it into full-screen details. Search, category filters, sorting and a manual shuffle control are available. Rotation pauses on hover or keyboard focus and follows reduced-motion preferences. The separate `/admin/` workspace scrolls normally and provides project, site-content and staff editors.
+The public site is designed as five fixed-viewport views (Home, Selected work, Studio, Team and Contact) with top navigation and no page scrolling. Selected work shows an overlapping, Pinterest-inspired gallery that rotates projects every five seconds; tapping a thumbnail animates it into full-screen details. Search, category filters, sorting and a manual shuffle control are available. Rotation pauses on hover or keyboard focus and follows reduced-motion preferences. The separate `/admin/` workspace scrolls normally and provides project, site-content and staff editors.
 
 ## Deploy to Vercel
 

@@ -8,10 +8,10 @@
     <title>Content manager — NIQU Group</title>
     <link rel="icon" href="https://lvq0qthrpqzsv7zb.public.blob.vercel-storage.com/niqu/media-library/brand/niqu-brand-icon.png">
     <link rel="stylesheet" href="/styles.css?v=8">
-    <link rel="stylesheet" href="/admin/admin.css?v=12">
+    <link rel="stylesheet" href="/admin/admin.css?v=13">
     <script src="/project-store.js?v=6" defer></script>
     <script src="/site-content-store.js?v=3" defer></script>
-    <script src="/admin/admin.js?v=9" defer></script>
+    <script src="/admin/admin.js?v=10" defer></script>
   </head>
   <body class="admin-page">
     <a class="skip-link" href="#project-list">Skip to project register</a>
@@ -20,16 +20,27 @@
         <img src="https://lvq0qthrpqzsv7zb.public.blob.vercel-storage.com/niqu/media-library/brand/niqu-brand-icon.png" alt="">
         <span>NIQU GROUP <small>CONTENT ADMIN</small></span>
       </a>
+      <div class="admin-header-actions">
+        <a class="admin-back-link" href="/">← Website</a>
+        <button class="admin-logout" type="button" id="admin-logout" title="Sign out">Sign out</button>
+      </div>
       <nav class="admin-nav" aria-label="Admin sections">
-        <a href="#projects-section">Projects</a>
-        <a href="#site-content-section">Site content</a>
-        <a href="#services-section">Services</a>
-        <a href="#staff-section">Staff</a>
-        <a href="#studio-gallery-section">Studio gallery</a>
-        <a href="#settings-section">Settings</a>
+        <div class="admin-nav-group">
+          <span class="admin-nav-category">Portfolio</span>
+          <a href="#projects-section" aria-controls="projects-section" aria-current="page">Projects</a>
+        </div>
+        <div class="admin-nav-group">
+          <span class="admin-nav-category">Website</span>
+          <a href="#site-content-section" aria-controls="site-content-section">Site copy</a>
+          <a href="#services-section" aria-controls="services-section">Services</a>
+          <a href="#staff-section" aria-controls="staff-section">Team</a>
+          <a href="#studio-gallery-section" aria-controls="studio-gallery-section">Studio gallery</a>
+        </div>
+        <div class="admin-nav-group">
+          <span class="admin-nav-category">Admin</span>
+          <a href="#settings-section" aria-controls="settings-section">Setup</a>
+        </div>
       </nav>
-      <a class="admin-back-link" href="/">← Back to website</a>
-      <button class="admin-logout" type="button" id="admin-logout" title="Sign out">Sign out</button>
     </header>
 
     <div class="admin-login-overlay" id="admin-login-overlay">
@@ -132,9 +143,6 @@
             <div class="content-fields">
               <label class="content-field content-field-wide">Studio headline<textarea name="studioTitle" rows="2" maxlength="200" required></textarea></label>
               <label class="content-field content-field-wide">Studio description<textarea name="studioDescription" rows="4" maxlength="1200"></textarea></label>
-              <label class="content-field">Studio value 1<input name="studioValue1" maxlength="80"></label>
-              <label class="content-field">Studio value 2<input name="studioValue2" maxlength="80"></label>
-              <label class="content-field">Studio value 3<input name="studioValue3" maxlength="80"></label>
             </div>
           </fieldset>
           <fieldset class="content-group">
@@ -142,7 +150,7 @@
             <div class="content-fields">
               <label class="content-field">Email address<input name="contactEmail" type="email" maxlength="160"></label>
               <label class="content-field">Phone number<input name="contactPhone" type="tel" maxlength="60"></label>
-              <label class="content-field content-field-wide">Contact address<textarea name="contactAddress" rows="3" maxlength="400"></textarea><small>Use a new line to separate address lines.</small></label>
+              <label class="content-field content-field-wide">Contact address<textarea name="contactAddress" rows="3" maxlength="400"></textarea><small>This address powers the “View in Google Maps” link on the contact page.</small></label>
               <label class="content-field content-field-wide">Contact form URL (Google Form)<input name="contactFormUrl" type="url" maxlength="2000" placeholder="https://docs.google.com/forms/..."></label>
             </div>
           </fieldset>
@@ -189,7 +197,7 @@
       <section class="admin-section" id="staff-section" aria-labelledby="staff-title">
         <div class="section-heading staff-heading">
           <div>
-            <p class="eyebrow"><span class="eyebrow-line"></span> People behind the practice</p>
+            <p class="eyebrow"><span class="eyebrow-line"></span> Team behind the practice</p>
             <h2 id="staff-title">Staff <em>profiles.</em></h2>
             <p class="admin-intro">Edit names, expertise and photos; add or remove team profiles.</p>
           </div>

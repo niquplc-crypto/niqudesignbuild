@@ -10,10 +10,10 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/styles.css?v=18">
+    <link rel="stylesheet" href="/styles.css?v=19">
     <script src="/project-store.js?v=6" defer></script>
     <script src="/site-content-store.js?v=3" defer></script>
-    <script src="/app.js?v=13" defer></script>
+    <script src="/app.js?v=14" defer></script>
   </head>
   <body class="is-home-page">
     <a class="skip-link" href="#main">Skip to content</a>
@@ -29,7 +29,7 @@
         <a href="#work">Selected Works</a>
         <a href="#services">Services</a>
         <a href="#studio">Studio</a>
-        <a href="#people">People</a>
+        <a href="#people">Team</a>
         <a class="nav-contact" href="#contact">Contact <span aria-hidden="true">↗</span></a>
       </nav>
     </header>
@@ -58,7 +58,7 @@
             <a class="home-shortcut" href="#work"><span class="home-shortcut-index">01</span><strong>Selected Works</strong><span class="home-shortcut-detail">Projects and places</span><span class="home-shortcut-arrow" aria-hidden="true">↗</span></a>
             <a class="home-shortcut" href="#services"><span class="home-shortcut-index">02</span><strong>Services</strong><span class="home-shortcut-detail">How we help</span><span class="home-shortcut-arrow" aria-hidden="true">↗</span></a>
             <a class="home-shortcut" href="#studio"><span class="home-shortcut-index">03</span><strong>Studio</strong><span class="home-shortcut-detail">Our approach</span><span class="home-shortcut-arrow" aria-hidden="true">↗</span></a>
-            <a class="home-shortcut" href="#people"><span class="home-shortcut-index">04</span><strong>People</strong><span class="home-shortcut-detail">Meet the team</span><span class="home-shortcut-arrow" aria-hidden="true">↗</span></a>
+            <a class="home-shortcut" href="#people"><span class="home-shortcut-index">04</span><strong>Team</strong><span class="home-shortcut-detail">Meet the team</span><span class="home-shortcut-arrow" aria-hidden="true">↗</span></a>
             <a class="home-shortcut" href="#contact"><span class="home-shortcut-index">05</span><strong>Contact</strong><span class="home-shortcut-detail">Start a conversation</span><span class="home-shortcut-arrow" aria-hidden="true">↗</span></a>
           </div>
         </nav>
@@ -125,16 +125,16 @@
         <div class="project-grid studio-grid" id="studio-floating-gallery" role="list" aria-label="Studio gallery"></div>
       </section>
 
-      <section class="page-view people-view" id="people" aria-label="People" hidden>
+      <section class="page-view people-view" id="people" aria-label="Team" hidden>
         <div class="view-heading">
-          <div><p class="eyebrow"><span class="eyebrow-line"></span> Team</p><h2>People</h2></div>
+          <div><p class="eyebrow"><span class="eyebrow-line"></span> Team</p><h2>Team</h2></div>
         </div>
         <div class="studio-toolbar">
           <p class="eyebrow"><span class="eyebrow-line"></span> Team gallery</p>
           <span class="people-count" aria-live="polite"></span>
-          <button class="gallery-shuffle" type="button" id="people-refresh-btn" aria-label="Show another selection of people" title="Show another selection">↻</button>
+          <button class="gallery-shuffle" type="button" id="people-refresh-btn" aria-label="Show another selection of team members" title="Show another selection">↻</button>
         </div>
-        <div class="project-grid people-grid" id="team-grid" role="list" aria-label="People gallery" aria-live="off"></div>
+        <div class="project-grid people-grid" id="team-grid" role="list" aria-label="Team gallery" aria-live="off"></div>
       </section>
 
       <section class="page-view contact-view" id="contact" aria-label="Contact" hidden>
@@ -143,7 +143,11 @@
         <div class="contact-details">
           <div><span>Write to us</span><a class="contact-email" href="https://docs.google.com/forms/d/e/1FAIpQLSfmxxtV8RewraDUuqI51mXS1Yj-UzI4dK82kX2f4C0oVuBPNw/viewform?usp=sharing&ouid=108350488963498242689">niquplc@gmail.com</a></div>
           <div><span>Call us</span><a id="contact-phone" href="tel:+251911289217">+251 911 289 217</a></div>
-          <div><span>Find us</span><p id="contact-address">22 Djibuti Street<br>Addis Ababa, Ethiopia</p></div>
+          <div>
+            <span>Find us</span>
+            <p id="contact-address">22 Djibuti Street<br>Addis Ababa, Ethiopia</p>
+            <a class="contact-map-link" id="contact-map-link" target="_blank" rel="noopener noreferrer" hidden>View in Google Maps ↗</a>
+          </div>
         </div>
         <div class="contact-footer"><a href="/admin/">Project register ↗</a><span>© <span id="current-year"></span> NIQU Group</span></div>
       </section>
