@@ -2211,3 +2211,94 @@ body.is-home-page .hero-note {
     padding: 0 7% 13vh;
   }
 }
+
+.contact-view {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(320px, .95fr);
+  grid-template-rows: auto auto minmax(0, 1fr) auto;
+  column-gap: clamp(32px, 5vw, 72px);
+  padding: clamp(72px, 8vh, 96px) 7% 58px;
+}
+
+.contact-view .contact-title {
+  grid-column: 1;
+  grid-row: 1;
+  margin: 0 0 clamp(18px, 3vh, 28px);
+}
+
+.contact-view > .project-inquiry-button {
+  grid-column: 1;
+  grid-row: 2;
+  justify-self: start;
+  margin-bottom: clamp(22px, 3vh, 32px);
+}
+
+.contact-view .contact-details {
+  grid-column: 1;
+  grid-row: 3;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-self: start;
+  max-width: none;
+  gap: 26px 22px;
+}
+
+.contact-view .contact-map-section {
+  grid-column: 2;
+  grid-row: 1 / 4;
+  align-self: center;
+  width: 100%;
+  margin: 0;
+  padding: 14px;
+  border: 1px solid rgba(255,255,255,.16);
+  border-radius: 10px;
+  background: rgba(255,255,255,.06);
+}
+
+.contact-view .contact-map-heading {
+  margin-bottom: 10px;
+}
+
+.contact-view .contact-map-section iframe {
+  height: clamp(280px, 42vh, 410px);
+  border-radius: 5px;
+}
+
+.contact-view .contact-footer {
+  grid-column: 1;
+  grid-row: 4;
+  align-self: end;
+}
+
+@media (max-width: 800px) {
+  .contact-view {
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    padding: max(72px, 10vh) 7% 58px;
+  }
+
+  .contact-view .contact-title {
+    margin: 0 0 22px;
+  }
+
+  .contact-view > .project-inquiry-button {
+    margin-bottom: 25px;
+  }
+
+  .contact-view .contact-details {
+    margin-bottom: 24px;
+  }
+
+  .contact-view .contact-map-section {
+    width: 100%;
+    margin: 0 0 24px;
+  }
+
+  .contact-view .contact-map-section iframe {
+    height: clamp(220px, 38vh, 330px);
+  }
+
+  .contact-view .contact-footer {
+    margin-top: auto;
+  }
+}
