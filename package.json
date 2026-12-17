@@ -10,6 +10,7 @@
     "optimize-images": "node --env-file-if-exists=.env.local scripts/optimize-existing-images.js"
   },
   "dependencies": {
+    "@neondatabase/serverless": "^1.2.2",
     "@vercel/blob": "^2.9.0",
     "sharp": "^0.35.6"
   },

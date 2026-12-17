@@ -2,7 +2,7 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import { put } from "@vercel/blob";
 import sharp from "sharp";
-import { readBlobJson, writeBlobJson } from "../api/_lib/blob-content.js";
+import { isContentDatabaseConfigured, readContentDocument, writeContentDocument } from "../api/_lib/content-database.js";
 
 const manifestPath = "public/content/blob-media-manifest.json";
 const contentPaths = [
@@ -78,12 +78,20 @@ for (const filePath of contentPaths) {
   await fs.writeFile(filePath, `${JSON.stringify(content, null, 2)}\n`);
 }
 
-for (const fileName of ["projects.json", "site-content.json"]) {
-  const { value, source } = await readBlobJson(fileName, null);
-  if (source === "blob" && value) {
-    replaceUrls(value, replacements);
-    await writeBlobJson(fileName, value);
+if (isContentDatabaseConfigured()) {
+  for (const [documentKey, fileName] of [
+    ["projects", "projects.json"],
+    ["site-content", "site-content.json"],
+  ]) {
+    const localFallback = JSON.parse(await fs.readFile(`public/content/${fileName}`, "utf8"));
+    const { value, source } = await readContentDocument(documentKey, localFallback);
+    if (source !== "repository") replaceUrls(value, replacements);
+    if (replacements.size || source === "repository") {
+      await writeContentDocument(documentKey, value);
+    }
   }
+} else {
+  console.warn("Live Neon content was not updated; set DATABASE_URL to sync optimized image URLs.");
 }
 
 console.log(`Image optimization complete: ${optimized} optimized, ${skipped} skipped.`);

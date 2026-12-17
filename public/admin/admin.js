@@ -19,9 +19,6 @@ const editorCloseButton = editor.querySelector(".editor-close");
 const cancelProjectEditButton = document.querySelector("#cancel-edit");
 const siteContentForm = document.querySelector("#site-content-form");
 const siteContentFeedback = document.querySelector("#site-content-feedback");
-const mapLocationField = siteContentForm.elements.namedItem("contactMapLocation");
-const contactMapPreview = document.querySelector("#contact-map-preview");
-const contactMapPreviewEmpty = document.querySelector("#contact-map-preview-empty");
 const heroImageUpload = document.querySelector("#hero-image-upload");
 const heroImagePreview = document.querySelector("#hero-image-preview");
 const heroImageField = siteContentForm.elements.namedItem("heroImage");
@@ -73,7 +70,7 @@ let services = [];
 let editingServiceIndex = null;
 let uploadedServiceImage = "";
 let serviceImageChanged = false;
-let contactMapPreviewTimer = null;
+let contentDatabaseConfigured = false;
 
 function setAuthenticated(value) {
   isAuthenticated = value;
@@ -123,6 +120,17 @@ function ensureLoggedOut() {
 
 ensureLoggedOut();
 
+function setEditorEnabled(enabled) {
+  for (const form of [projectForm, siteContentForm, staffForm, studioImageForm, servicesForm]) {
+    for (const field of form.querySelectorAll("input, textarea, select")) {
+      field.disabled = !enabled;
+    }
+    const submitButton = form.querySelector('[type="submit"]');
+    if (submitButton) submitButton.disabled = !enabled;
+  }
+}
+
+setEditorEnabled(false);
 siteContentForm.querySelector('[type="submit"]').disabled = true;
 document.querySelector("#add-staff").disabled = true;
 document.querySelector("#export-site-content").disabled = true;
@@ -132,6 +140,7 @@ document.querySelector("#add-service").disabled = true;
 document.querySelector("#add-project").disabled = true;
 document.querySelector("#export-register").disabled = true;
 document.querySelector("#import-register").disabled = true;
+servicesForm.querySelector('[type="submit"]').disabled = true;
 logoutButton.disabled = true;
 
 function escapeHtml(value) {
@@ -229,10 +238,11 @@ function renderTable() {
       <td>${formatArea(project.siteAreaSqm)}</td>
       <td>${formatArea(project.grossFloorAreaSqm)}</td>
       <td>${formatCost(project)}</td>
-      <td><div class="row-actions"><button type="button" data-edit="${escapeHtml(project.id)}">Edit</button><button type="button" class="delete-project" data-delete="${escapeHtml(project.id)}">Delete</button></div></td>
+      <td><div class="row-actions"><button type="button" data-edit="${escapeHtml(project.id)}" ${contentDatabaseConfigured ? "" : "disabled"}>Edit</button><button type="button" class="delete-project" data-delete="${escapeHtml(project.id)}" ${contentDatabaseConfigured ? "" : "disabled"}>Delete</button></div></td>
     </tr>`).join("");
   emptyMessage.hidden = visible.length > 0;
-  feedback.textContent = `${visible.length} of ${projects.length} projects · JSON in Vercel Blob`;
+  const storageStatus = contentDatabaseConfigured ? "Neon" : "DATABASE_URL not configured";
+  feedback.textContent = `${visible.length} of ${projects.length} projects · ${storageStatus}`;
 }
 
 function showFeedback(message, isError = false) {
@@ -241,6 +251,10 @@ function showFeedback(message, isError = false) {
 }
 
 async function saveProjects(message) {
+  if (!contentDatabaseConfigured) {
+    showFeedback("DATABASE_URL is not configured. Add it to enable saves to Neon.", true);
+    return false;
+  }
   try {
     await window.ProjectStore.save(projects);
     populateCategories();
@@ -260,6 +274,10 @@ function setFormValue(name, value) {
 }
 
 function openEditor(project) {
+  if (!contentDatabaseConfigured) {
+    showFeedback("DATABASE_URL is not configured. Add it to enable edits in Neon.", true);
+    return;
+  }
   projectForm.reset();
   editorError.hidden = true;
   uploadedCover = "";
@@ -337,7 +355,7 @@ function changeProjectUploadCount(change) {
   const isUploading = pendingProjectUploads > 0;
   fileInput.disabled = isUploading;
   galleryFileInput.disabled = isUploading;
-  projectSaveButton.disabled = isUploading;
+  projectSaveButton.disabled = isUploading || !contentDatabaseConfigured;
   editorCloseButton.disabled = isUploading;
   cancelProjectEditButton.disabled = isUploading;
 }
@@ -356,19 +374,6 @@ function setImagePreview(image, path) {
 function setSiteFeedback(target, message, isError = false) {
   target.textContent = message;
   target.classList.toggle("is-error", isError);
-}
-
-function renderContactMapPreview() {
-  const url = window.SiteContentStore.googleMapsEmbedUrl(mapLocationField.value);
-  contactMapPreview.hidden = !url;
-  contactMapPreviewEmpty.hidden = Boolean(url);
-  if (!url) contactMapPreview.removeAttribute("src");
-  else if (contactMapPreview.src !== url) contactMapPreview.src = url;
-}
-
-function scheduleContactMapPreview() {
-  window.clearTimeout(contactMapPreviewTimer);
-  contactMapPreviewTimer = window.setTimeout(renderContactMapPreview, 500);
 }
 
 function fillSiteContentForm(settings) {
@@ -399,7 +404,6 @@ function fillSiteContentForm(settings) {
   renderServicesList();
   studioGalleryImages = [...(settings.studioGallery || [])];
   renderStudioGalleryList();
-  renderContactMapPreview();
 }
 
 function readSiteSettings() {
@@ -421,7 +425,6 @@ function readSiteSettings() {
     contactEmail: value("contactEmail"),
     contactPhone: value("contactPhone"),
     contactAddress: value("contactAddress"),
-    contactMapLocation: value("contactMapLocation"),
     contactFormUrl: value("contactFormUrl"),
   };
 }
@@ -438,8 +441,8 @@ function renderServicesList() {
           ${service.description ? `<small>${escapeHtml(service.description)}</small>` : ""}
         </div>
         <div class="staff-row-actions">
-          <button type="button" data-edit-service="${index}">Edit</button>
-          <button class="delete-staff" type="button" data-delete-service="${index}">Delete</button>
+          <button type="button" data-edit-service="${index}" ${contentDatabaseConfigured ? "" : "disabled"}>Edit</button>
+          <button class="delete-staff" type="button" data-delete-service="${index}" ${contentDatabaseConfigured ? "" : "disabled"}>Delete</button>
         </div>
       </article>`).join("")
     : '<p class="staff-empty">No services yet. Add a service card for the public Services page.</p>';
@@ -480,14 +483,18 @@ function renderStaffList() {
           ${profile.email ? `<small>${escapeHtml(profile.email)}</small>` : ""}
         </div>
         <div class="staff-row-actions">
-          <button type="button" data-edit-staff="${escapeHtml(profile.id)}">Edit</button>
-          <button class="delete-staff" type="button" data-delete-staff="${escapeHtml(profile.id)}">Delete</button>
+          <button type="button" data-edit-staff="${escapeHtml(profile.id)}" ${contentDatabaseConfigured ? "" : "disabled"}>Edit</button>
+          <button class="delete-staff" type="button" data-delete-staff="${escapeHtml(profile.id)}" ${contentDatabaseConfigured ? "" : "disabled"}>Delete</button>
         </div>
       </article>`).join("")
     : '<p class="staff-empty">No staff profiles yet. Add a profile to show it on the public Team page.</p>';
 }
 
 async function saveSiteData(settings, profiles, feedbackTarget, successMessage) {
+  if (!contentDatabaseConfigured) {
+    setSiteFeedback(feedbackTarget, "DATABASE_URL is not configured. Add it to enable saves to Neon.", true);
+    return false;
+  }
   try {
     const saved = await window.SiteContentStore.save(settings, profiles);
     siteSettings = saved.settings;
@@ -541,7 +548,7 @@ function importSiteContentBackup(file) {
         throw new TypeError("The backup contains duplicate staff profile IDs.");
       }
       if (!window.confirm(`Replace the site content and ${staffProfiles.length} staff profiles with the backup?`)) return;
-      if (await saveSiteData(settings, profiles, siteContentFeedback, "Site content and staff backup saved to Vercel Blob.")) {
+      if (await saveSiteData(settings, profiles, siteContentFeedback, "Site content and staff backup saved to Neon.")) {
         setSiteFeedback(staffFeedback, `Imported ${profiles.length} staff profiles.`);
       }
     } catch (error) {
@@ -810,10 +817,8 @@ siteContentForm.addEventListener("submit", async (event) => {
   event.preventDefault();
   if (!siteDataReady || !siteContentForm.reportValidity()) return;
   const settings = window.SiteContentStore.normalizeSettings(readSiteSettings());
-  await saveSiteData(settings, staffProfiles, siteContentFeedback, "Site content saved to Vercel Blob.");
+  await saveSiteData(settings, staffProfiles, siteContentFeedback, "Site content saved to Neon.");
 });
-
-mapLocationField.addEventListener("input", scheduleContactMapPreview);
 
 heroImageField.addEventListener("input", () => {
   heroImageChanged = true;
@@ -964,21 +969,26 @@ navLinks.forEach((link) => {
 activateAdminSection("projects-section");
 
 window.SiteContentStore.load()
-  .then(({ settings, staff, source }) => {
+  .then(({ settings, staff, source, databaseConfigured }) => {
+    contentDatabaseConfigured = databaseConfigured;
+    setEditorEnabled(databaseConfigured);
     siteSettings = settings;
     staffProfiles = staff;
     siteDataReady = true;
     fillSiteContentForm(siteSettings);
     renderStaffList();
-    siteContentForm.querySelector('[type="submit"]').disabled = false;
-    document.querySelector("#add-staff").disabled = false;
+    siteContentForm.querySelector('[type="submit"]').disabled = !databaseConfigured;
+    servicesForm.querySelector('[type="submit"]').disabled = !databaseConfigured;
+    document.querySelector("#add-staff").disabled = !databaseConfigured;
     document.querySelector("#export-site-content").disabled = false;
-    document.querySelector("#import-site-content").disabled = false;
-    document.querySelector("#add-studio-image").disabled = false;
-    document.querySelector("#add-service").disabled = false;
-    if (source === "repository") {
-      setSiteFeedback(siteContentFeedback, "Checked-in content is active. Saving changes will store JSON in Vercel Blob.");
+    document.querySelector("#import-site-content").disabled = !databaseConfigured;
+    document.querySelector("#add-studio-image").disabled = !databaseConfigured;
+    document.querySelector("#add-service").disabled = !databaseConfigured;
+    if (!databaseConfigured) {
+      setSiteFeedback(siteContentFeedback, "DATABASE_URL is not configured. Add it to enable saves to Neon.", true);
       setSiteFeedback(staffFeedback, `${staffProfiles.length} starter profiles loaded.`);
+    } else if (source === "repository") {
+      setSiteFeedback(siteContentFeedback, "Checked-in starter content is active. Saving will create its Neon record.");
     }
   })
   .catch((error) => {
@@ -1005,8 +1015,8 @@ function renderStudioGalleryList() {
             ${caption ? `<span class="studio-gallery-caption">Caption: ${escapeHtml(caption)}</span>` : ""}
           </div>
           <div class="staff-row-actions">
-            <button type="button" data-edit-gallery="${index}">Edit</button>
-            <button class="delete-studio" type="button" data-delete-gallery="${index}">Delete</button>
+            <button type="button" data-edit-gallery="${index}" ${contentDatabaseConfigured ? "" : "disabled"}>Edit</button>
+            <button class="delete-studio" type="button" data-delete-gallery="${index}" ${contentDatabaseConfigured ? "" : "disabled"}>Delete</button>
           </div>
         </article>
       `;
@@ -1120,7 +1130,7 @@ servicesForm.addEventListener("submit", async (event) => {
   event.preventDefault();
   if (!siteDataReady || !servicesForm.reportValidity()) return;
   const settings = window.SiteContentStore.normalizeSettings(readSiteSettings());
-  await saveSiteData(settings, staffProfiles, servicesFeedback, "Services saved to Vercel Blob.");
+  await saveSiteData(settings, staffProfiles, servicesFeedback, "Services saved to Neon.");
 });
 studioImageEditor.addEventListener("click", (event) => {
   if (event.target === studioImageEditor) studioImageEditor.close();
@@ -1142,17 +1152,18 @@ studioGalleryList.addEventListener("click", (event) => {
 });
 
 window.ProjectStore.load()
-  .then(({ projects: items, source }) => {
+  .then(({ projects: items, source, databaseConfigured }) => {
+    contentDatabaseConfigured = databaseConfigured;
+    setEditorEnabled(databaseConfigured);
     projects = items;
     projectsReady = true;
     populateCategories();
-    document.querySelector("#add-project").disabled = false;
+    document.querySelector("#add-project").disabled = !databaseConfigured;
     document.querySelector("#export-register").disabled = false;
-    document.querySelector("#import-register").disabled = false;
-    if (source === "repository") {
-      showFeedback("Checked-in project data is active. Saving changes will store JSON in Vercel Blob.");
-    }
+    document.querySelector("#import-register").disabled = !databaseConfigured;
     renderTable();
+    if (!databaseConfigured) showFeedback("DATABASE_URL is not configured. Add it to enable saves to Neon.", true);
+    else if (source === "repository") showFeedback("Checked-in starter projects are active. Saving will create their Neon record.");
   })
   .catch((error) => {
     console.error(error);

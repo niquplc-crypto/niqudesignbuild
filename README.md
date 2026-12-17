@@ -4,13 +4,13 @@ A lightweight static portfolio built from the supplied WordPress export and the 
 
 ## Preview locally
 
-From the project folder, run:
+For a static-only visual preview, run:
 
 ```powershell
 python -m http.server 4173 --directory public
 ```
 
-Then open `http://localhost:4173`. The content manager is at `http://localhost:4173/admin/`.
+Then open `http://localhost:4173`. This serves the public files only; admin login, API-backed content, and saving require the Vercel development server. After configuring the environment variables below, run `vercel dev` from the project folder and use the local URL it prints.
 
 The public site is designed as five fixed-viewport views (Home, Selected work, Studio, Team and Contact) with top navigation and no page scrolling. Selected work shows an overlapping, Pinterest-inspired gallery that rotates projects every five seconds; tapping a thumbnail animates it into full-screen details. Search, category filters, sorting and a manual shuffle control are available. Rotation pauses on hover or keyboard focus and follows reduced-motion preferences. The separate `/admin/` workspace scrolls normally and provides project, site-content and staff editors.
 
@@ -30,21 +30,32 @@ The public portfolio and `/admin/` project register use the structured record de
 
 The administrator can search across project details, filter by category, sort by name, client, floor area, estimate, status or update date, and add, edit or delete records. The project register displays every matching project without pagination. Cover uploads are optimized in the browser, and project records can be imported or exported as JSON backups.
 
-Run `npm run optimize-images` with `BLOB_READ_WRITE_TOKEN` configured to resize stored JPEG assets to a maximum 1600px edge and convert them to WebP. The script updates the media manifest, checked-in content JSON, and live Blob JSON content when available.
+Run `npm run optimize-images` with `BLOB_READ_WRITE_TOKEN` configured to resize stored JPEG assets to a maximum 1600px edge and convert them to WebP. The script updates the media manifest and checked-in content JSON; when `DATABASE_URL` is configured, it also updates live Neon content.
 
-The site-content editor manages the home headline and intro, hero image, studio headline, description and values, plus contact email, phone and address. The staff editor manages profile names, professional expertise, optional email and profile photos, with add, edit and delete controls. Image uploads are optimized and saved to Vercel Blob. Site content and staff can be imported/exported as a JSON backup.
+The site-content editor manages the home headline and intro, hero image, studio content and gallery, services, plus contact email, phone and address. The Google Maps location is fixed on the public Contact page and is not an admin setting. The Team editor manages profile names, expertise, optional email and profile photos, with add, edit and delete controls. Image uploads are optimized and saved to Vercel Blob. Site content and Team profiles can be imported/exported as a JSON backup.
 
 ## Content storage and admin setup
 
-Projects and site content are JSON documents stored in Vercel Blob. The checked-in JSON files provide the initial fallback; authenticated admin saves update Blob directly and are available immediately, without a GitHub commit or redeploy.
+Projects and site content are JSON documents stored in Neon. Vercel Blob remains the image store only. The checked-in JSON files provide the initial fallback when a Neon document has not yet been created; admin saves write documents to Neon without a Git commit or redeploy.
 
-Configure these Vercel environment variables:
+### Connect Neon
 
-- `ADMIN_PASSWORD` and `ADMIN_SESSION_SECRET` for password-protected admin sessions.
-- `BLOB_READ_WRITE_TOKEN` for server-side Blob uploads and content storage.
-- `NIQUDB_STORE_ID` optionally identifies the Blob store.
+1. Create a Neon project and database.
+2. In the Neon SQL Editor, run the contents of [`database/schema.sql`](./database/schema.sql). This creates the `niqu_content_documents` table required by the APIs.
+3. Copy the database connection string from Neon. Use the pooled connection string if Neon provides one.
+4. Add `DATABASE_URL` to the ignored `.env.local` file for local development and to Vercel's **Production**, **Preview**, and **Development** environment variables.
+5. Add the admin and image variables listed below. `BLOB_READ_WRITE_TOKEN` is used for image uploads only; it is not used for content reads or saves.
+6. Restart `vercel dev` locally. In Vercel, redeploy after saving the environment variables.
+7. Open `/admin/`, sign in, and save a project or a site-content section. Confirm that the save succeeds and the changes appear on the public site.
 
-Keep tokens in Vercel environment variables or the ignored local `.env.local` file. Never commit or share token values.
+Set these variables in Vercel and locally where needed:
+
+- `DATABASE_URL` — Neon connection string, required for admin content saves.
+- `ADMIN_PASSWORD` and `ADMIN_SESSION_SECRET` — password-protected admin sessions.
+- `BLOB_READ_WRITE_TOKEN` — server-side image uploads.
+- `NIQUDB_STORE_ID` — optional Blob store ID for image operations.
+
+Keep credentials in Vercel environment variables or the ignored local `.env.local` file. Never commit or share their values.
 
 ## Content notes
 

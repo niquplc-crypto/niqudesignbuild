@@ -55,7 +55,11 @@
     const data = await response.json().catch(() => ({}));
     if (!response.ok) throw new Error(data.error || `Could not load projects (${response.status}).`);
     if (!Array.isArray(data.projects)) throw new TypeError("The project API returned an invalid list.");
-    return { projects: data.projects.map(normalizeProject), source: data.source || "repository" };
+    return {
+      projects: data.projects.map(normalizeProject),
+      source: data.source || "repository",
+      databaseConfigured: Boolean(data.databaseConfigured),
+    };
   }
 
   async function save(projects) {

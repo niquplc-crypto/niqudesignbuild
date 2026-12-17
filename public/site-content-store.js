@@ -44,7 +44,6 @@
     contactEmail: "niquplc@gmail.com",
     contactPhone: "+251 911 289 217",
     contactAddress: "22 Djibuti Street\nAddis Ababa, Ethiopia",
-    contactMapLocation: "22 Djibuti Street\nAddis Ababa, Ethiopia",
     contactFormUrl: "https://docs.google.com/forms/d/e/1FAIpQLSfmxxtV8RewraDUuqI51mXS1Yj-UzI4dK82kX2f4C0oVuBPNw/viewform?usp=sharing&ouid=108350488963498242689",
   });
   function normalizeSettings(value) {
@@ -88,23 +87,8 @@
       contactEmail: text(item.contactEmail, DEFAULT_SETTINGS.contactEmail),
       contactPhone: text(item.contactPhone, DEFAULT_SETTINGS.contactPhone),
       contactAddress: text(item.contactAddress, DEFAULT_SETTINGS.contactAddress),
-      contactMapLocation: text(item.contactMapLocation, text(item.contactAddress, DEFAULT_SETTINGS.contactMapLocation)),
       contactFormUrl: text(item.contactFormUrl, DEFAULT_SETTINGS.contactFormUrl),
     };
-  }
-
-  function googleMapsQuery(location) {
-    return text(location, "").trim().replace(/\s*\r?\n\s*/g, ", ");
-  }
-
-  function googleMapsEmbedUrl(location) {
-    const query = googleMapsQuery(location);
-    return query ? `https://maps.google.com/maps?q=${encodeURIComponent(query)}&output=embed` : "";
-  }
-
-  function googleMapsSearchUrl(location) {
-    const query = googleMapsQuery(location);
-    return query ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}` : "";
   }
 
   function normalizeStaff(list) {
@@ -136,6 +120,7 @@
       settings: normalizeSettings(data.settings),
       staff: normalizeStaff(data.staff),
       source: data.source || "repository",
+      databaseConfigured: Boolean(data.databaseConfigured),
     };
   }
 
@@ -163,8 +148,6 @@
     save,
     normalizeSettings,
     normalizeStaff,
-    googleMapsEmbedUrl,
-    googleMapsSearchUrl,
     defaultProfileImage: DEFAULT_PROFILE_IMAGE,
   });
 })();

@@ -8,10 +8,10 @@
     <title>Content manager — NIQU Group</title>
     <link rel="icon" href="https://lvq0qthrpqzsv7zb.public.blob.vercel-storage.com/niqu/media-library/brand/niqu-brand-icon.png">
     <link rel="stylesheet" href="/styles.css?v=20">
-    <link rel="stylesheet" href="/admin/admin.css?v=14">
-    <script src="/project-store.js?v=6" defer></script>
-    <script src="/site-content-store.js?v=4" defer></script>
-    <script src="/admin/admin.js?v=11" defer></script>
+    <link rel="stylesheet" href="/admin/admin.css?v=15">
+    <script src="/project-store.js?v=7" defer></script>
+    <script src="/site-content-store.js?v=5" defer></script>
+    <script src="/admin/admin.js?v=12" defer></script>
   </head>
   <body class="admin-page">
     <a class="skip-link" href="#project-list">Skip to project register</a>
@@ -76,7 +76,7 @@
       </div>
       <aside class="local-notice" role="note">
         <span class="notice-mark" aria-hidden="true">i</span>
-        <p><strong>Live content manager.</strong> Projects, site content, staff profiles, and uploaded images are stored in Vercel Blob. Changes publish for all visitors.</p>
+        <p><strong>Live content manager.</strong> Projects, site content, and staff profiles are stored in Neon. Uploaded images use Vercel Blob.</p>
       </aside>
       <div class="admin-toolbar">
         <label class="admin-search"><span aria-hidden="true">⌕</span><span class="sr-only">Search register</span><input id="register-search" type="search" placeholder="Search project, client, address, scope…" autocomplete="off"></label>
@@ -151,13 +151,7 @@
               <label class="content-field">Email address<input name="contactEmail" type="email" maxlength="160"></label>
               <label class="content-field">Phone number<input name="contactPhone" type="tel" maxlength="60"></label>
               <label class="content-field content-field-wide">Contact address<textarea name="contactAddress" rows="3" maxlength="400"></textarea><small>Displayed in the contact details.</small></label>
-              <label class="content-field content-field-wide">Google Maps location<input name="contactMapLocation" maxlength="400" placeholder="Street address, place name, or coordinates"><small>Controls the embedded map and preview. Use an address, place name, or latitude/longitude; no API key is required.</small></label>
               <label class="content-field content-field-wide">Contact form URL (Google Form)<input name="contactFormUrl" type="url" maxlength="2000" placeholder="https://docs.google.com/forms/..."></label>
-            </div>
-            <div class="contact-map-preview">
-              <p>Live Google Maps preview</p>
-              <iframe id="contact-map-preview" title="Google Maps location preview" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen hidden></iframe>
-              <p class="contact-map-preview-empty" id="contact-map-preview-empty" hidden>Enter a location above to preview the map.</p>
             </div>
           </fieldset>
           <div class="content-actions">
@@ -234,7 +228,7 @@
             <p class="admin-intro">Admin credentials are managed in Vercel.</p>
           </div>
         </div>
-        <p class="admin-intro">Set <code>ADMIN_PASSWORD</code>, a random <code>ADMIN_SESSION_SECRET</code>, and <code>BLOB_READ_WRITE_TOKEN</code> in Vercel for Production and Preview, then redeploy.</p>
+        <p class="admin-intro">Set <code>ADMIN_PASSWORD</code>, a random <code>ADMIN_SESSION_SECRET</code>, and <code>DATABASE_URL</code> in Vercel for Production and Preview, then redeploy. <code>BLOB_READ_WRITE_TOKEN</code> is used for image uploads; all editable content is stored in Neon.</p>
       </section>
     </main>
 

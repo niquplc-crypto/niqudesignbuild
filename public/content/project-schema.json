@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "NIQU Project Register",
-  "description": "Structured project record used by the public portfolio, Blob JSON API, and admin register.",
+  "description": "Structured project record used by the public portfolio, Neon content API, and admin register.",
   "type": "object",
   "additionalProperties": false,
   "required": ["schemaVersion", "savedAt", "projects"],

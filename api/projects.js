@@ -1,9 +1,7 @@
 import seedProjects from "../public/content/projects.json" with { type: "json" };
 import { requireAdmin } from "./_lib/auth.js";
-import { BlobContentError, readBlobJson, writeBlobJson } from "./_lib/blob-content.js";
+import { ContentDatabaseError, isContentDatabaseConfigured, readContentDocument, writeContentDocument } from "./_lib/content-database.js";
 import { isSameOrigin, methodNotAllowed, readJson, sendJson } from "./_lib/http.js";
-
-const PROJECTS_FILE = "projects.json";
 
 export default async function handler(request, response) {
   if (request.method === "GET") return getProjects(request, response);
@@ -13,15 +11,16 @@ export default async function handler(request, response) {
 
 async function getProjects(request, response) {
   try {
-    const { value: projects, source } = await readBlobJson(PROJECTS_FILE, seedProjects);
+    const { value: projects, source } = await readContentDocument("projects", seedProjects);
     return sendJson(response, 200, {
       projects,
       source,
+      databaseConfigured: isContentDatabaseConfigured(),
     });
   } catch (error) {
     console.error("Project load failed:", error);
-    const status = error instanceof BlobContentError ? error.status : 502;
-    return sendJson(response, status, { error: error.message || "Could not load projects from Vercel Blob." });
+    const status = error instanceof ContentDatabaseError || error?.status ? error.status : 502;
+    return sendJson(response, status, { error: error.message || "Could not load projects." });
   }
 }
 
@@ -46,14 +45,14 @@ async function updateProjects(request, response) {
       ids.add(project.id);
     }
 
-    await writeBlobJson(PROJECTS_FILE, body.projects);
-    return sendJson(response, 200, { projects: body.projects, source: "blob" });
+    await writeContentDocument("projects", body.projects);
+    return sendJson(response, 200, { projects: body.projects, source: "neon" });
   } catch (error) {
     if (error instanceof RangeError || error instanceof SyntaxError) {
       return sendJson(response, 400, { error: "Invalid project update." });
     }
     console.error("Project save failed:", error);
-    const status = error instanceof BlobContentError ? error.status : 502;
-    return sendJson(response, status, { error: error.message || "Could not save projects to Vercel Blob." });
+    const status = error instanceof ContentDatabaseError || error?.status ? error.status : 502;
+    return sendJson(response, status, { error: error.message || "Could not save projects to Neon." });
   }
 }
