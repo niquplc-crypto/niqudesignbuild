@@ -218,9 +218,6 @@ body.admin-page { width: 100%; height: auto; min-height: 100vh; min-height: 100d
 }
 
 .admin-header {
-  position: sticky;
-  top: 0;
-  z-index: 20;
   min-height: 0;
   padding: 10px 5%;
   display: grid;
@@ -229,7 +226,6 @@ body.admin-page { width: 100%; height: auto; min-height: 100vh; min-height: 100d
   gap: 9px 20px;
   background: rgba(245, 242, 235, .97);
   box-shadow: 0 1px 0 var(--line);
-  backdrop-filter: blur(12px);
 }
 .admin-brand { grid-area: brand; }
 .admin-header-actions { grid-area: actions; display: flex; align-items: center; gap: 12px; }
@@ -301,4 +297,34 @@ body.admin-page { width: 100%; height: auto; min-height: 100vh; min-height: 100d
   .admin-main { padding-top: 26px; }
   .admin-section + .admin-section { margin-top: 28px; padding-top: 23px; }
   .local-notice { margin-top: 17px; }
+}
+
+.contact-map-preview {
+  margin-top: 16px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  background: #fffdf9;
+}
+.contact-map-preview > p:first-child {
+  margin: 0 0 10px;
+  color: var(--green);
+  font-size: 10px;
+  font-weight: 600;
+}
+.contact-map-preview iframe {
+  width: 100%;
+  height: 210px;
+  border: 0;
+  background: #e9ede7;
+}
+.contact-map-preview .contact-map-preview-empty {
+  margin: 0;
+  color: var(--muted);
+  font-size: 10px;
+}
+.contact-map-preview [hidden] { display: none !important; }
+
+@media (max-width: 560px) {
+  .contact-map-preview { padding: 10px; }
+  .contact-map-preview iframe { height: 170px; }
 }

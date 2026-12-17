@@ -19,6 +19,9 @@ const editorCloseButton = editor.querySelector(".editor-close");
 const cancelProjectEditButton = document.querySelector("#cancel-edit");
 const siteContentForm = document.querySelector("#site-content-form");
 const siteContentFeedback = document.querySelector("#site-content-feedback");
+const mapLocationField = siteContentForm.elements.namedItem("contactMapLocation");
+const contactMapPreview = document.querySelector("#contact-map-preview");
+const contactMapPreviewEmpty = document.querySelector("#contact-map-preview-empty");
 const heroImageUpload = document.querySelector("#hero-image-upload");
 const heroImagePreview = document.querySelector("#hero-image-preview");
 const heroImageField = siteContentForm.elements.namedItem("heroImage");
@@ -70,6 +73,7 @@ let services = [];
 let editingServiceIndex = null;
 let uploadedServiceImage = "";
 let serviceImageChanged = false;
+let contactMapPreviewTimer = null;
 
 function setAuthenticated(value) {
   isAuthenticated = value;
@@ -245,7 +249,7 @@ async function saveProjects(message) {
     return true;
   } catch (error) {
     console.error(error);
-    showFeedback(`Could not save your change to Vercel Blob: ${error.message}`, true);
+    showFeedback(`Could not save your change: ${error.message}`, true);
     return false;
   }
 }
@@ -354,6 +358,19 @@ function setSiteFeedback(target, message, isError = false) {
   target.classList.toggle("is-error", isError);
 }
 
+function renderContactMapPreview() {
+  const url = window.SiteContentStore.googleMapsEmbedUrl(mapLocationField.value);
+  contactMapPreview.hidden = !url;
+  contactMapPreviewEmpty.hidden = Boolean(url);
+  if (!url) contactMapPreview.removeAttribute("src");
+  else if (contactMapPreview.src !== url) contactMapPreview.src = url;
+}
+
+function scheduleContactMapPreview() {
+  window.clearTimeout(contactMapPreviewTimer);
+  contactMapPreviewTimer = window.setTimeout(renderContactMapPreview, 500);
+}
+
 function fillSiteContentForm(settings) {
   for (const [name, value] of Object.entries(settings)) {
     if ([
@@ -382,6 +399,7 @@ function fillSiteContentForm(settings) {
   renderServicesList();
   studioGalleryImages = [...(settings.studioGallery || [])];
   renderStudioGalleryList();
+  renderContactMapPreview();
 }
 
 function readSiteSettings() {
@@ -403,6 +421,7 @@ function readSiteSettings() {
     contactEmail: value("contactEmail"),
     contactPhone: value("contactPhone"),
     contactAddress: value("contactAddress"),
+    contactMapLocation: value("contactMapLocation"),
     contactFormUrl: value("contactFormUrl"),
   };
 }
@@ -480,7 +499,7 @@ async function saveSiteData(settings, profiles, feedbackTarget, successMessage) 
     return true;
   } catch (error) {
     console.error(error);
-    setSiteFeedback(feedbackTarget, `Could not save site content to Vercel Blob: ${error.message}`, true);
+    setSiteFeedback(feedbackTarget, `Could not save site content: ${error.message}`, true);
     return false;
   }
 }
@@ -793,6 +812,8 @@ siteContentForm.addEventListener("submit", async (event) => {
   const settings = window.SiteContentStore.normalizeSettings(readSiteSettings());
   await saveSiteData(settings, staffProfiles, siteContentFeedback, "Site content saved to Vercel Blob.");
 });
+
+mapLocationField.addEventListener("input", scheduleContactMapPreview);
 
 heroImageField.addEventListener("input", () => {
   heroImageChanged = true;

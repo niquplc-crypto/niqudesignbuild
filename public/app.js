@@ -91,11 +91,18 @@ function renderSiteContent(settings) {
   phoneLink.href = phone ? `tel:${phone.replace(/[^\d+]/g, "")}` : "#contact";
   const address = settings.contactAddress.trim();
   setMultilineText(document.querySelector("#contact-address"), address);
+  const mapLocation = settings.contactMapLocation.trim();
+  const mapUrl = window.SiteContentStore.googleMapsSearchUrl(mapLocation);
   const mapLink = document.querySelector("#contact-map-link");
-  mapLink.hidden = !address;
-  mapLink.href = address
-    ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address.replace(/\s*\r?\n\s*/g, ", "))}`
-    : "#contact";
+  mapLink.hidden = !mapUrl;
+  mapLink.href = mapUrl || "#contact";
+  const mapSection = document.querySelector("#contact-map-section");
+  const mapFrame = document.querySelector("#contact-map");
+  const embedUrl = window.SiteContentStore.googleMapsEmbedUrl(mapLocation);
+  mapSection.hidden = !embedUrl;
+  if (embedUrl) mapFrame.src = embedUrl;
+  else mapFrame.removeAttribute("src");
+  document.querySelector("#contact-map-open").href = mapUrl || "#contact";
 }
 
 function renderServices(settings) {

@@ -1,6 +1,17 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { readBlobJson, writeBlobJson } from "../api/_lib/blob-content.js";
+import { readBlobJson, safeBlobErrorDetail, writeBlobJson } from "../api/_lib/blob-content.js";
+
+test("Blob write diagnostics expose the provider error without credentials", () => {
+  assert.equal(
+    safeBlobErrorDetail(new Error("Vercel Blob: Access denied, please provide a valid token for this resource.")),
+    "Access denied, please provide a valid token for this resource.",
+  );
+  assert.equal(
+    safeBlobErrorDetail(new Error("Vercel Blob: token=vercel_blob_rw_secret")),
+    "token=[redacted]",
+  );
+});
 
 test("Blob JSON reads fall back to checked-in data before the first save", async (context) => {
   withoutBlobToken(context);

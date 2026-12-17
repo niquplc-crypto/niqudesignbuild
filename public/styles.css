@@ -154,6 +154,11 @@ h1 em, h2 em, .contact-title em { font-family: var(--serif); font-weight: 400; l
 .contact-details span { color: rgba(255,255,255,.48); font-size: 9px; letter-spacing: .12em; text-transform: uppercase; }
 .contact-details a, .contact-details p { margin: 0; color: rgba(255,255,255,.9); font-size: 12px; line-height: 1.7; }
 .contact-details .contact-map-link { color: var(--copper); font-size: 10px; text-decoration: underline; text-underline-offset: 3px; }
+.contact-map-section { width: min(900px, 100%); margin-top: clamp(14px, 2vh, 22px); }
+.contact-map-heading { margin-bottom: 7px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.contact-map-heading > span { color: rgba(255,255,255,.48); font-size: 9px; letter-spacing: .12em; text-transform: uppercase; }
+.contact-map-heading .contact-map-link { font-size: 9px; }
+.contact-map-section iframe { width: 100%; height: clamp(125px, 19vh, 205px); display: block; border: 0; background: #e9ede7; }
 .site-footer { min-height: 116px; padding: 24px 6.1%; display: grid; grid-template-columns: 1fr 1fr auto; align-items: center; gap: 20px; background: #192722; color: rgba(255,255,255,.65); }
 .brand-light img { max-height: 42px; }
 .brand-light > span { color: rgba(255,255,255,.68); border-color: rgba(255,255,255,.2); }
@@ -495,7 +500,7 @@ body { height: 100dvh; }
 .team-card a { margin-top: 15px; font-size: 9px; }
 .people-note { margin-top: auto; padding-top: 13px; display: flex; justify-content: space-between; color: var(--muted); font-size: 8px; letter-spacing: .1em; text-transform: uppercase; }
 
-.contact-view { padding: 7vh 9% 69px; display: flex; flex-direction: column; justify-content: center; background: var(--green-deep); color: #fff; }
+.contact-view { padding: 7vh 9% 69px; display: flex; flex-direction: column; justify-content: flex-start; overflow-y: auto; background: var(--green-deep); color: #fff; }
 .contact-top > p:last-child { font-size: 10px; }
 .contact-title { margin: 4vh 0; font-size: clamp(64px, 9.5vw, 132px); }
 .contact-view .project-inquiry-button { align-self: flex-start; margin: 0 0 clamp(20px, 3vh, 32px); }
@@ -580,6 +585,7 @@ body { height: 100dvh; }
   .contact-details { grid-template-columns: 1fr 1fr; gap: 17px 9px; padding-top: 14px; }
   .contact-details div:last-child { grid-column: 1 / -1; }
   .contact-details a, .contact-details p { font-size: 10px; }
+  .contact-map-section iframe { height: clamp(115px, 17vh, 155px); }
   .contact-footer { font-size: 7px; }
   .project-dialog { width: 100%; }
   .dialog-content { grid-template-columns: 1fr; grid-template-rows: minmax(0, .75fr) minmax(0, 1.25fr); }

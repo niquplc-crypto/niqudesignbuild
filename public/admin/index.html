@@ -7,11 +7,11 @@
     <meta name="robots" content="noindex,nofollow">
     <title>Content manager — NIQU Group</title>
     <link rel="icon" href="https://lvq0qthrpqzsv7zb.public.blob.vercel-storage.com/niqu/media-library/brand/niqu-brand-icon.png">
-    <link rel="stylesheet" href="/styles.css?v=8">
-    <link rel="stylesheet" href="/admin/admin.css?v=13">
+    <link rel="stylesheet" href="/styles.css?v=20">
+    <link rel="stylesheet" href="/admin/admin.css?v=14">
     <script src="/project-store.js?v=6" defer></script>
-    <script src="/site-content-store.js?v=3" defer></script>
-    <script src="/admin/admin.js?v=10" defer></script>
+    <script src="/site-content-store.js?v=4" defer></script>
+    <script src="/admin/admin.js?v=11" defer></script>
   </head>
   <body class="admin-page">
     <a class="skip-link" href="#project-list">Skip to project register</a>
@@ -150,8 +150,14 @@
             <div class="content-fields">
               <label class="content-field">Email address<input name="contactEmail" type="email" maxlength="160"></label>
               <label class="content-field">Phone number<input name="contactPhone" type="tel" maxlength="60"></label>
-              <label class="content-field content-field-wide">Contact address<textarea name="contactAddress" rows="3" maxlength="400"></textarea><small>This address powers the “View in Google Maps” link on the contact page.</small></label>
+              <label class="content-field content-field-wide">Contact address<textarea name="contactAddress" rows="3" maxlength="400"></textarea><small>Displayed in the contact details.</small></label>
+              <label class="content-field content-field-wide">Google Maps location<input name="contactMapLocation" maxlength="400" placeholder="Street address, place name, or coordinates"><small>Controls the embedded map and preview. Use an address, place name, or latitude/longitude; no API key is required.</small></label>
               <label class="content-field content-field-wide">Contact form URL (Google Form)<input name="contactFormUrl" type="url" maxlength="2000" placeholder="https://docs.google.com/forms/..."></label>
+            </div>
+            <div class="contact-map-preview">
+              <p>Live Google Maps preview</p>
+              <iframe id="contact-map-preview" title="Google Maps location preview" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen hidden></iframe>
+              <p class="contact-map-preview-empty" id="contact-map-preview-empty" hidden>Enter a location above to preview the map.</p>
             </div>
           </fieldset>
           <div class="content-actions">

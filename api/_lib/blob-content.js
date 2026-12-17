@@ -14,6 +14,17 @@ export function isBlobContentConfigured() {
   return Boolean(process.env.BLOB_READ_WRITE_TOKEN?.trim());
 }
 
+export function safeBlobErrorDetail(error) {
+  const detail = error instanceof Error
+    ? error.message.replace(/^Vercel Blob:\s*/i, "")
+    : "Unknown Vercel Blob error.";
+  return detail
+    .replace(/\bvercel_blob_[\w-]+\b/gi, "[redacted-token]")
+    .replace(/\bBearer\s+\S+/gi, "Bearer [redacted]")
+    .replace(/\b(token|authorization)\s*[:=]\s*\S+/gi, "$1=[redacted]")
+    .slice(0, 300) || "Unknown Vercel Blob error.";
+}
+
 export async function readBlobJson(fileName, fallback) {
   if (!isBlobContentConfigured()) return { value: fallback, source: "repository" };
 
@@ -55,7 +66,7 @@ export async function writeBlobJson(fileName, value) {
     });
   } catch (error) {
     if (error instanceof BlobContentError) throw error;
-    throw new BlobContentError("Could not save content to Vercel Blob.", 502, { cause: error });
+    throw new BlobContentError(`Could not save content to Vercel Blob: ${safeBlobErrorDetail(error)}`, 502, { cause: error });
   }
 }
 
