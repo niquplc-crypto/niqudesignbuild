@@ -34,6 +34,7 @@ const studioGalleryFeedback = document.querySelector("#studio-gallery-feedback")
 const studioImageEditor = document.querySelector("#studio-image-editor");
 const studioImageForm = document.querySelector("#studio-image-form");
 const studioImageEditorError = document.querySelector("#studio-image-editor-error");
+const studioImageUpload = document.querySelector("#studio-image-upload");
 const servicesForm = document.querySelector("#services-form");
 const servicesFeedback = document.querySelector("#services-feedback");
 const servicesList = document.querySelector("#services-list");
@@ -1026,6 +1027,7 @@ function renderStudioGalleryList() {
 
 function openStudioImageEditor(index) {
   studioImageForm.reset();
+  studioImageUpload.value = "";
   studioImageEditorError.hidden = true;
   studioGalleryEditingIndex = index === undefined ? null : index;
   document.querySelector("#studio-image-editor-title").textContent = index === undefined ? "Add studio image" : "Edit studio image";
@@ -1038,18 +1040,74 @@ function openStudioImageEditor(index) {
   studioImageForm.elements.namedItem("studioImageUrl").focus();
 }
 
-studioImageForm.addEventListener("submit", (event) => {
+async function saveStudioGallery(nextImages, successMessage) {
+  if (!siteDataReady || !contentDatabaseConfigured || !siteSettings) {
+    setSiteFeedback(studioGalleryFeedback, "DATABASE_URL is not configured. Add it to enable saves to Neon.", true);
+    return false;
+  }
+  try {
+    const saved = await window.SiteContentStore.save(
+      { ...siteSettings, studioGallery: nextImages },
+      staffProfiles,
+    );
+    siteSettings = saved.settings;
+    staffProfiles = saved.staff;
+    studioGalleryImages = [...siteSettings.studioGallery];
+    renderStudioGalleryList();
+    setSiteFeedback(studioGalleryFeedback, successMessage);
+    return true;
+  } catch (error) {
+    console.error(error);
+    setSiteFeedback(studioGalleryFeedback, `Could not save Studio gallery: ${error.message}`, true);
+    return false;
+  }
+}
+
+studioImageUpload.addEventListener("change", async () => {
+  const file = studioImageUpload.files?.[0];
+  if (!file) return;
+
+  const submitButton = studioImageForm.querySelector('[type="submit"]');
+  const closeButton = document.querySelector("#studio-image-editor-close");
+  const cancelButton = document.querySelector("#cancel-studio-image-edit");
+  studioImageUpload.disabled = true;
+  submitButton.disabled = true;
+  closeButton.disabled = true;
+  cancelButton.disabled = true;
+  studioImageEditorError.hidden = true;
+  try {
+    const url = await uploadImage(file, { maxDimension: 1600, targetBytes: 650 * 1024 });
+    studioImageForm.elements.namedItem("studioImageUrl").value = url;
+    setSiteFeedback(studioGalleryFeedback, "Image uploaded. Save image to add it to the Studio gallery.");
+  } catch (error) {
+    console.error(error);
+    studioImageEditorError.textContent = `Could not prepare image: ${error.message}`;
+    studioImageEditorError.hidden = false;
+  } finally {
+    studioImageUpload.value = "";
+    studioImageUpload.disabled = !contentDatabaseConfigured;
+    submitButton.disabled = !contentDatabaseConfigured;
+    closeButton.disabled = false;
+    cancelButton.disabled = false;
+  }
+});
+
+studioImageForm.addEventListener("submit", async (event) => {
   event.preventDefault();
   if (!studioImageForm.reportValidity()) return;
   const url = studioImageForm.elements.namedItem("studioImageUrl").value.trim();
   const caption = studioImageForm.elements.namedItem("studioImageCaption").value.trim();
   const item = { url, caption };
+  const nextImages = [...studioGalleryImages];
   if (studioGalleryEditingIndex !== null) {
-    studioGalleryImages[studioGalleryEditingIndex] = item;
+    nextImages[studioGalleryEditingIndex] = item;
   } else {
-    studioGalleryImages.push(item);
+    nextImages.push(item);
   }
-  renderStudioGalleryList();
+  const successMessage = studioGalleryEditingIndex === null
+    ? "Studio image added and saved to Neon."
+    : "Studio image updated in Neon.";
+  if (!await saveStudioGallery(nextImages, successMessage)) return;
   studioImageEditor.close();
   studioGalleryEditingIndex = null;
 });
@@ -1136,7 +1194,7 @@ studioImageEditor.addEventListener("click", (event) => {
   if (event.target === studioImageEditor) studioImageEditor.close();
 });
 
-studioGalleryList.addEventListener("click", (event) => {
+studioGalleryList.addEventListener("click", async (event) => {
   const editButton = event.target.closest("[data-edit-gallery]");
   if (editButton) {
     const index = Number(editButton.dataset.editGallery);
@@ -1147,8 +1205,8 @@ studioGalleryList.addEventListener("click", (event) => {
   if (!deleteButton) return;
   const index = Number(deleteButton.dataset.deleteGallery);
   if (!window.confirm(`Remove studio image ${index + 1}?`)) return;
-  studioGalleryImages.splice(index, 1);
-  renderStudioGalleryList();
+  const nextImages = studioGalleryImages.filter((_, itemIndex) => itemIndex !== index);
+  await saveStudioGallery(nextImages, "Studio image removed from Neon.");
 });
 
 window.ProjectStore.load()

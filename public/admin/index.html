@@ -11,7 +11,7 @@
     <link rel="stylesheet" href="/admin/admin.css?v=15">
     <script src="/project-store.js?v=7" defer></script>
     <script src="/site-content-store.js?v=5" defer></script>
-    <script src="/admin/admin.js?v=12" defer></script>
+    <script src="/admin/admin.js?v=13" defer></script>
   </head>
   <body class="admin-page">
     <a class="skip-link" href="#project-list">Skip to project register</a>
@@ -340,6 +340,7 @@
         </header>
         <div class="content-fields">
           <label class="content-field content-field-wide">Image URL<input name="studioImageUrl" maxlength="2000" placeholder="https://..." required></label>
+          <label class="content-field content-field-wide">Upload an image<input id="studio-image-upload" type="file" accept="image/*"><small>Optimized and uploaded to Vercel Blob. The image URL will be filled in automatically.</small></label>
           <label class="content-field content-field-wide">Caption (shown under image)<input name="studioImageCaption" maxlength="120" placeholder="e.g. Office interior"></label>
         </div>
         <p class="editor-error" id="studio-image-editor-error" role="alert" hidden></p>
